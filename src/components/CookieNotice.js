@@ -41,7 +41,12 @@ export default function CookieNotice({ content = {} }) {
     };
   }, []);
 
+  // The boot script has already set has-cookie-bar correctly for the first
+  // paint; only later changes update it, so a returning visitor's bar does
+  // not flash on for a frame before the stored choice is read.
+  const firstRun = useRef(true);
   useEffect(() => {
+    if (firstRun.current) { firstRun.current = false; return; }
     document.documentElement.classList.toggle("has-cookie-bar", open);
   }, [open]);
 

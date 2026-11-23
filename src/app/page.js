@@ -18,6 +18,7 @@ import { buildStructuredData, jsonLdScript } from "@/lib/structured-data";
 import PlaceCarousel from "@/components/PlaceCarousel";
 import AmenitiesCarousel from "@/components/AmenitiesCarousel";
 import EnquiryDialog from "@/components/EnquiryDialog";
+import { isSvg } from "@/lib/is-svg";
 
 /*
  * Every word and image on this page comes from the admin panel, through
@@ -355,7 +356,7 @@ export default async function Home() {
           <div className="container about__grid">
             <div className="about__head">
               {aboutLogo && (
-                <Image className="about__logo" src={aboutLogo} alt="" width={180} height={90} unoptimized={aboutLogo.endsWith(".svg")} />
+                <Image className="about__logo" src={aboutLogo} alt="" width={180} height={90} unoptimized={isSvg(aboutLogo)} />
               )}
               {plain(about.eyebrow) && <p className="eyebrow" data-reveal="eyebrow"><InlineText value={about.eyebrow} /></p>}
               <h2 className="display-46" data-reveal="heading"><InlineText value={about.heading} /></h2>
@@ -404,7 +405,7 @@ export default async function Home() {
                   alt={plain(footer["permit-qr-alt"]) || (permitNumber ? `${plain(footer["permit-label"])} ${permitNumber}` : "")}
                   width={96}
                   height={96}
-                  unoptimized={permitQr.endsWith(".svg")}
+                  unoptimized={isSvg(permitQr)}
                 />
               )}
             </div>
@@ -431,7 +432,7 @@ export default async function Home() {
                   <div key={i}>
                     <p className="label"><InlineText value={p.label} /></p>
                     {logo ? (
-                      <Image className="footer__partner-logo" src={logo} alt={plain(p.name)} width={140} height={40} unoptimized={logo.endsWith(".svg")} />
+                      <Image className="footer__partner-logo" src={logo} alt={plain(p.name)} width={140} height={40} unoptimized={isSvg(logo)} />
                     ) : (
                       <p className="footer__partner"><InlineText value={p.name} /></p>
                     )}

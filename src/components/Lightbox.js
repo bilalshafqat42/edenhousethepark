@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "@/lib/gsap";
+import { isSvg } from "@/lib/is-svg";
 
 /*
  * Full-screen image viewer: black overlay, one image at a time, previous
@@ -127,7 +128,7 @@ export default function Lightbox({
             alt={image.alt}
             fill
             sizes="90vw"
-            unoptimized={image.src.endsWith(".svg")}
+            unoptimized={isSvg(image.src)}
             draggable={false}
           />
         </div>
