@@ -27,6 +27,15 @@ export const FOOTER_FIELDS = [
     defaultValue: "",
   },
   { key: "permit-qr-alt", label: "Permit QR code description (alt text)", type: "TEXT", defaultValue: "Madmoun QR code for the Trakheesi permit" },
+  // RERA registration, shown beside the QR code under the permit line.
+  { key: "rera-label", label: "RERA: text before the number", type: "TEXT", defaultValue: "RERA no." },
+  {
+    key: "rera-number",
+    label: "RERA number",
+    type: "TEXT",
+    helperText: "Blank: the RERA line is hidden.",
+    defaultValue: "",
+  },
   { key: "explore-heading", label: "Explore column heading", type: "TEXT", defaultValue: "Explore" },
   {
     key: "explore-links",
@@ -73,5 +82,5 @@ export const FOOTER_FIELDS = [
     helperText: "Refine's company privacy policy by default. Use /privacy for this site's own Privacy page instead.",
     defaultValue: "https://refinedubai.com/privacy-policy/",
   },
-  { key: "terms-label", label: "Terms link", type: "TEXT", defaultValue: "Terms & Conditions" },
+  { key: "terms-label", label: "Terms link (not shown in the footer at the moment)", type: "TEXT", defaultValue: "Terms & Conditions" },
 ];

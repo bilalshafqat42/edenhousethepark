@@ -677,10 +677,6 @@ html.is-modal-open { overflow: hidden; background: #000; color-scheme: dark; }
 }
 .footer .logo img { height: 102px; }
 .footer__address { margin: 20px 0 0; max-width: 290px; color: var(--caffe-75); }
-.footer__permit { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 44px; color: var(--caffe-75); font-size: 11px; }
-/* The permit's QR code: under the permit line, or in its place */
-.footer__qr { display: block; width: 96px; height: 96px; margin-top: 16px; }
-.footer__grid > div > .logo + .footer__qr { margin-top: 44px; }
 .footer__col .label { color: var(--caffe-75); margin-bottom: 22px; }
 .footer__col li + li { margin-top: 16px; }
 .footer__col a { display: inline-block; font-size: 15px; line-height: 1.6; transition: color .3s ease; }
@@ -689,15 +685,28 @@ html.is-modal-open { overflow: hidden; background: #000; color-scheme: dark; }
 .footer__partners .label { margin-bottom: 18px; }
 .footer__partner { font-family: var(--display); font-size: 22px; letter-spacing: .02em; line-height: 1; }
 .footer__partner-logo { display: block; width: auto; height: 32px; }
+/* Privacy Policy and Manage Cookies, under the contact details */
+.footer__legal { margin-top: 28px; }
+.footer__col .footer__legal li + li { margin-top: 10px; }
+.footer__legal a, .footer__legal .footer__link { font-size: 13px; color: var(--caffe-75); }
+.footer__legal .footer__link { line-height: 1.6; transition: color .3s ease; }
+.footer__legal .footer__link:hover { color: var(--caffe); text-decoration: underline; text-underline-offset: 4px; }
+/* Two columns: the permit's QR code with the Trakheesi and RERA numbers on
+   the left, the copyright right-aligned on the right */
 .footer__base {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px;
-  margin-top: 52px; color: var(--caffe-75); font-size: 11px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 40px;
+  margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--caffe-25);
+  color: var(--caffe-75); font-size: 11px;
 }
+.footer__permit { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.footer__qr { display: block; flex: none; width: 72px; height: 72px; background: #fff; }
+.footer__numbers { display: grid; gap: 4px; line-height: 1.6; }
+.footer__copyright { margin: 0; text-align: right; }
 /* 24px tall tap area without moving the line (WCAG 2.5.8) */
 .footer__link { font: inherit; color: inherit; cursor: pointer; padding: 4px 0; margin: -4px 0; }
 .footer__base a:hover, .footer__link:hover { color: var(--caffe); text-decoration: underline; }
 /* The dark footer on Privacy and Terms: light text (it was dark grey on dark, 2:1) */
-.footer.bg-caffe .footer__base { color: rgba(243, 241, 234, .78); }
+.footer.bg-caffe .footer__base { margin-top: 0; padding-top: 0; border-top: 0; align-items: center; color: rgba(243, 241, 234, .78); }
 .footer.bg-caffe .footer__base a:hover { color: var(--natural); }
 
 
@@ -824,15 +833,17 @@ html.has-cookie-bar .cookie { display: block; }
   .schedule > li { padding: 16px 12px; }
   .split .figure { font-size: 56px; }
   .footer__grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-  .footer__base { flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-  /* Comfortable tap targets for the small bottom links (WCAG 2.5.8) */
-  .footer__base a, .footer__base .footer__link { display: inline-block; padding: 6px 2px; margin: 0; }
+  /* Comfortable tap targets for the small legal links (WCAG 2.5.8) */
+  .footer__legal a, .footer__legal .footer__link { display: inline-block; padding: 6px 0; margin: 0; }
 }
 
 @media (max-width: 600px) {
   /* Footer: one column on phones, so contact lines do not break mid-number */
   .footer__grid { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
   .footer__partners > div + div { margin-top: 28px; }
+  /* The two bottom columns stack: QR and numbers, then the copyright */
+  .footer__base { grid-template-columns: minmax(0, 1fr); }
+  .footer__copyright { text-align: left; }
   .plans__expand-wrap { top: 77px; }
   .tab { padding: 0 12px; }
   /* Button pairs (exactly two) share the width equally, so they read as a pair */

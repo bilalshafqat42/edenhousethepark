@@ -19,6 +19,7 @@ import { LABELS_FIELDS } from "@/content/sections/labels";
 import { LOCATION_FIELDS } from "@/content/sections/location";
 import { NAVIGATION_FIELDS } from "@/content/sections/navigation";
 import { NOT_FOUND_FIELDS } from "@/content/sections/notFound";
+import { THANK_YOU_FIELDS } from "@/content/sections/thankYou";
 import { PAYMENT_FIELDS } from "@/content/sections/payment";
 import { PLACE_FIELDS } from "@/content/sections/place";
 import { ROBOTS_FIELDS } from "@/content/sections/robotsTxt";
@@ -47,7 +48,7 @@ export const SECTION_REGISTRY = {
   floorPlans: { label: "Floor Plans", group: "content", minRole: "EDITOR", fields: FLOOR_PLANS_FIELDS },
   location: { label: "Location & Map", group: "content", minRole: "EDITOR", fields: LOCATION_FIELDS },
   payment: { label: "Payment Plan", group: "content", minRole: "EDITOR", fields: PAYMENT_FIELDS },
-  brochure: { label: "Brochure", group: "content", minRole: "EDITOR", fields: BROCHURE_FIELDS },
+  brochure: { label: "Brochure & Floor Plans PDFs", group: "content", minRole: "EDITOR", fields: BROCHURE_FIELDS },
   about: { label: "About The Developer", group: "content", minRole: "EDITOR", fields: ABOUT_FIELDS },
   contact: { label: "Contact", group: "content", minRole: "EDITOR", fields: CONTACT_FIELDS },
   contactForm: { label: "Contact Form", group: "content", minRole: "EDITOR", fields: CONTACT_FORM_FIELDS },
@@ -55,6 +56,7 @@ export const SECTION_REGISTRY = {
   cookies: { label: "Cookie Banner", group: "content", minRole: "EDITOR", fields: COOKIES_FIELDS },
   labels: { label: "Viewer & Carousel Labels", group: "content", minRole: "EDITOR", fields: LABELS_FIELDS },
   notFound: { label: "Page Not Found (404)", group: "content", minRole: "EDITOR", fields: NOT_FOUND_FIELDS },
+  thankYou: { label: "Thank You Page", group: "content", minRole: "EDITOR", fields: THANK_YOU_FIELDS },
   chatAgent: { label: "Chat Widget", group: "chat", minRole: "EDITOR", fields: CHAT_AGENT_FIELDS },
   chatTextEn: { label: "Chat Text (English)", group: "chat", minRole: "EDITOR", fields: CHAT_TEXT_EN_FIELDS },
   chatTextAr: { label: "Chat Text (Arabic)", group: "chat", minRole: "EDITOR", fields: CHAT_TEXT_AR_FIELDS },

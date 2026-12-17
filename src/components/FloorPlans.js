@@ -5,14 +5,13 @@ import { useEffect, useRef, useState } from "react";
 import InlineText from "@/components/InlineText";
 import Lightbox from "@/components/Lightbox";
 import { gsap } from "@/lib/gsap";
-import { fillTokens } from "@/lib/fill-tokens";
 
 /*
  * Interiors and floor plans, all from the panel's Floor Plans section (the
  * page resolves images and links before passing them in). Render on the
  * left half; tabs on the right swap it. The scan icon opens the renders full
- * screen, and "View Floor Plan Samples" opens the chosen layout's plans, or
- * follows the button link when that layout has none.
+ * screen, and "View Floor Plan Samples" opens the enquiry form, after which
+ * the thank-you page offers the floor plans PDF.
  */
 export default function FloorPlans({
   eyebrow,
@@ -22,8 +21,6 @@ export default function FloorPlans({
   ctaLabel,
   ctaHref = "#contact",
   layouts = [],
-  planCaption = "{layout} floor plan {n}",
-  plansViewerLabel = "{layout} floor plans",
   expandLabel = "View the image full screen",
   rendersViewerLabel = "Interior renders",
   viewerLabels = {},
@@ -59,11 +56,6 @@ export default function FloorPlans({
   if (!layout) return null;
 
   const renders = layouts.map((l) => ({ ...l.render, caption: l.headingPlain }));
-  const floorPlans = layout.plans.map((src, i) => ({
-    src,
-    alt: fillTokens(planCaption, { layout: layout.headingPlain, n: i + 1 }),
-    caption: fillTokens(planCaption, { layout: layout.headingPlain, n: i + 1 }),
-  }));
 
   return (
     <section className="plans split-section split-section--reverse" id="floor-plans">
@@ -114,17 +106,10 @@ export default function FloorPlans({
               ))}
             </dl>
           )}
-          {floorPlans.length > 0 ? (
-            <button
-              type="button"
-              className="btn btn--fill"
-              onClick={() => setViewer({ images: floorPlans, start: 0, label: fillTokens(plansViewerLabel, { layout: layout.headingPlain }) })}
-            >
-              <InlineText value={ctaLabel} inLink />
-            </button>
-          ) : (
-            <a href={ctaHref} className="btn btn--fill"><InlineText value={ctaLabel} inLink /></a>
-          )}
+          {/* Opens the enquiry form; the floor plans PDF follows on the thank-you page */}
+          <a href={ctaHref} className="btn btn--fill" data-enquire="floor-plans">
+            <InlineText value={ctaLabel} inLink />
+          </a>
         </div>
       </div>
 

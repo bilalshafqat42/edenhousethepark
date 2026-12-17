@@ -12,6 +12,9 @@ import {
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
+export const LEAD_COOKIE_NAME = "eh-lead";
+const LEAD_COOKIE = `${LEAD_COOKIE_NAME}=1; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`;
+
 function reply(status, payload, headers = {}) {
   return Response.json(payload, { status, headers: { ...NO_STORE, ...headers } });
 }
@@ -72,7 +75,9 @@ export async function handleLeadPost(request, { slot = false } = {}) {
       });
     }
 
-    return reply(200, slot ? { success: true } : { success: true, reference });
+    // A delivered enquiry unlocks the brochure and floor plans downloads on
+    // the thank-you page for a day (src/app/thank-you/page.js).
+    return reply(200, slot ? { success: true } : { success: true, reference }, slot ? {} : { "Set-Cookie": LEAD_COOKIE });
   } catch (error) {
     console.error("Lead endpoint error:", error?.message);
     return reply(500, { success: false, message: "We could not submit your enquiry. Please try again." });

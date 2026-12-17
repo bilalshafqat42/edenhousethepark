@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { thankYouHref } from "@/lib/thank-you";
 import InlineText from "@/components/InlineText";
 import { toPlainText } from "@/lib/inline-text";
 import { newSubmissionId } from "@/lib/submission-id";
@@ -27,7 +28,18 @@ const list = (value) => (Array.isArray(value) ? value.filter((item) => item && t
  *
  * Labels and choices come from the panel's Contact Form section.
  */
-export default function ContactForm({ content = {} }) {
+function withEnquiry(href, purpose) {
+  try {
+    const url = new URL(href);
+    url.hash = "";
+    url.searchParams.set("enquiry", purpose);
+    return url.toString();
+  } catch {
+    return href;
+  }
+}
+
+export default function ContactForm({ content = {}, purpose = "enquire" }) {
   const roleOptions = list(content["role-options"]).map((o) => toPlainText(String(o.label ?? "")).trim()).filter(Boolean);
   const residenceOptions = list(content["residence-choices"]).map((o) => toPlainText(String(o.label ?? "")).trim()).filter(Boolean);
   const countryCodes = list(content["country-codes"])
@@ -93,12 +105,16 @@ export default function ContactForm({ content = {} }) {
           email: values.email.trim(),
           consent: values.consent,
           website: values.website,
-          pageUrl: window.location.href,
+          // Which button the visitor came from, for the sales team
+          pageUrl: withEnquiry(window.location.href, purpose),
           submittedAt: new Date().toISOString(),
         }),
       });
       const result = await response.json().catch(() => null);
-      setStatus(response.ok && result?.success === true ? "sent" : "failed");
+      const sent = response.ok && result?.success === true;
+      setStatus(sent ? "sent" : "failed");
+      // The thank-you page; the brochure and floor plans downloads unlock there
+      if (sent) window.location.assign(thankYouHref(purpose));
     } catch {
       setStatus("failed");
     }

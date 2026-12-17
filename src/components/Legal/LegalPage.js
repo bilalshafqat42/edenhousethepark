@@ -58,17 +58,15 @@ export async function SubPageFrame({ children }) {
 
       <footer className="footer bg-caffe">
         <div className="container">
+          {/* Same two columns as the home page: link on the left, copyright on the right */}
           <div className="footer__base fine">
-            <span><InlineText value={c.footer.copyright} /></span>
-            <span>
-              <a
-                href={privacyHref}
-                {...(isExternalHref(privacyHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                <InlineText value={c.footer["privacy-label"]} inLink />
-              </a> ·{" "}
-              <Link href="/terms"><InlineText value={c.footer["terms-label"]} inLink /></Link>
-            </span>
+            <a
+              href={privacyHref}
+              {...(isExternalHref(privacyHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <InlineText value={c.footer["privacy-label"]} inLink />
+            </a>
+            <p className="footer__copyright"><InlineText value={c.footer.copyright} /></p>
           </div>
         </div>
       </footer>

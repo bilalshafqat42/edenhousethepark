@@ -63,10 +63,11 @@ function CountFigure({ figure, count }) {
   return target !== null ? <span data-count={target}><InlineText value={figure} /></span> : <InlineText value={figure} />;
 }
 
-function BrochureLink({ href, className, label }) {
-  const external = isExternalHref(href);
+// "Download Brochure": opens the enquiry form; the PDF is offered on the
+// thank-you page once the enquiry is sent (never linked from this page).
+function BrochureLink({ className, label }) {
   return (
-    <a href={href} className={className} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <a href="#contact" className={className} data-enquire="brochure">
       <InlineText value={label} inLink />
     </a>
   );
@@ -95,7 +96,6 @@ export default async function Home() {
     list(items)
       .map((item) => ({ src: safeImageSrc(item.image, ""), alt: plain(item.alt), w: wholeNumber(item.width) || 316 }))
       .filter((item) => item.src);
-  const brochureHref = safeHref(c.brochure.url, "#contact");
   const slidesOf = (items) => list(items)
     .map((item) => ({
       src: safeImageSrc(item.image, ""),
@@ -162,6 +162,7 @@ export default async function Home() {
   // The permit line and QR code show only once they are filled in (never a placeholder)
   const permitNumber = realValue(plain(footer["permit-number"]));
   const permitQr = safeImageSrc(footer["permit-qr"], "");
+  const reraNumber = realValue(plain(footer["rera-number"]));
 
   // JSON-LD: the developer and the project, from the facts on this page only
   const structuredData = buildStructuredData({
@@ -185,7 +186,7 @@ export default async function Home() {
                 <li key={`${item.href}-${i}`}><a href={item.href}><InlineText value={item.label} inLink /></a></li>
               ))}
             </ul>
-            <a href={safeHref(nav["cta-href"], "#contact")} className="btn btn--fill"><InlineText value={nav["cta-label"]} inLink /></a>
+            <a href={safeHref(nav["cta-href"], "#contact")} className="btn btn--fill" data-enquire="callback"><InlineText value={nav["cta-label"]} inLink /></a>
             <MobileMenu
               links={navLinks}
               ctaLabel={nav["cta-label"]}
@@ -217,7 +218,7 @@ export default async function Home() {
               <span className="hero__line"><span data-hero-line><InlineText value={hero.title} /></span></span>
             </h1>
             <p className="hero__body" data-hero-body><InlineText value={hero.body} /></p>
-            <a href={safeHref(hero["cta-href"], "#floor-plans")} className="btn hero__cta" data-hero-btn>
+            <a href={safeHref(hero["cta-href"], "#floor-plans")} className="btn hero__cta" data-hero-btn data-enquire="prices">
               <InlineText value={hero["cta-label"]} inLink />
             </a>
           </div>
@@ -242,8 +243,8 @@ export default async function Home() {
               ))}
             </ul>
             <div className="btn-row overview__actions">
-              <BrochureLink href={brochureHref} className="btn btn--line" label={intro["brochure-label"]} />
-              <a href={safeHref(intro["request-href"], "#contact")} className="btn btn--line"><InlineText value={intro["request-label"]} inLink /></a>
+              <BrochureLink className="btn btn--line" label={intro["brochure-label"]} />
+              <a href={safeHref(intro["request-href"], "#contact")} className="btn btn--line" data-enquire="request"><InlineText value={intro["request-label"]} inLink /></a>
             </div>
           </div>
         </section>
@@ -275,7 +276,7 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
-              <a href={safeHref(features["cta-href"], "#contact")} className="btn btn--light"><InlineText value={features["cta-label"]} inLink /></a>
+              <a href={safeHref(features["cta-href"], "#contact")} className="btn btn--light" data-enquire="request"><InlineText value={features["cta-label"]} inLink /></a>
             </div>
           </section>
         )}
@@ -313,8 +314,8 @@ export default async function Home() {
               <InlineText value={payment["fine-print"]} />
             </p>
             <div className="btn-row">
-              <BrochureLink href={brochureHref} className="btn btn--line" label={payment["brochure-label"]} />
-              <a href={safeHref(payment["cta-href"], "#contact")} className="btn btn--line"><InlineText value={payment["cta-label"]} inLink /></a>
+              <BrochureLink className="btn btn--line" label={payment["brochure-label"]} />
+              <a href={safeHref(payment["cta-href"], "#contact")} className="btn btn--line" data-enquire="request"><InlineText value={payment["cta-label"]} inLink /></a>
             </div>
           </div>
         </section>
@@ -360,7 +361,7 @@ export default async function Home() {
               )}
               {plain(about.eyebrow) && <p className="eyebrow" data-reveal="eyebrow"><InlineText value={about.eyebrow} /></p>}
               <h2 className="display-46" data-reveal="heading"><InlineText value={about.heading} /></h2>
-              <BrochureLink href={brochureHref} className="btn btn--line" label={about["brochure-label"]} />
+              <BrochureLink className="btn btn--line" label={about["brochure-label"]} />
             </div>
             <div className="about__body" data-reveal="body">
               {list(about.paragraphs).map((p, i) => (
@@ -393,21 +394,6 @@ export default async function Home() {
             <div>
               <Logo ariaLabel={logoLabel} src={footerLogo} />
               {realValue(plain(footer.address)) && <p className="fine footer__address"><InlineText value={footer.address} /></p>}
-              {permitNumber && (
-                <p className="fine footer__permit">
-                  <span><InlineText value={footer["permit-label"]} /> {permitNumber}</span>
-                </p>
-              )}
-              {permitQr && (
-                <Image
-                  className="footer__qr"
-                  src={permitQr}
-                  alt={plain(footer["permit-qr-alt"]) || (permitNumber ? `${plain(footer["permit-label"])} ${permitNumber}` : "")}
-                  width={96}
-                  height={96}
-                  unoptimized={isSvg(permitQr)}
-                />
-              )}
             </div>
             <div className="footer__col">
               <p className="label"><InlineText value={footer["explore-heading"]} /></p>
@@ -423,6 +409,17 @@ export default async function Home() {
                 {contacts.map((d, i) => (
                   <li key={i}><a href={d.href} aria-label={plain(d.label) ? `${plain(d.label)}: ${plain(d.value)}` : undefined}><InlineText value={d.value} inLink /></a></li>
                 ))}
+              </ul>
+              <ul className="footer__legal">
+                <li>
+                  <a
+                    href={privacyHref}
+                    {...(isExternalHref(privacyHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    <InlineText value={footer["privacy-label"]} inLink />
+                  </a>
+                </li>
+                <li><button type="button" className="footer__link" data-manage-cookies><InlineText value={footer["manage-cookies-label"]} inLink /></button></li>
               </ul>
             </div>
             <div className="footer__col footer__partners">
@@ -441,18 +438,27 @@ export default async function Home() {
               })}
             </div>
           </div>
+          {/* Two columns: the permit's QR code with the Trakheesi and RERA numbers, then the copyright */}
           <div className="footer__base fine">
-            <span><InlineText value={footer.copyright} /></span>
-            <span>
-              <button type="button" className="footer__link" data-manage-cookies><InlineText value={footer["manage-cookies-label"]} inLink /></button> ·{" "}
-              <a
-                href={privacyHref}
-                {...(isExternalHref(privacyHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                <InlineText value={footer["privacy-label"]} inLink />
-              </a> ·{" "}
-              <a href="/terms"><InlineText value={footer["terms-label"]} inLink /></a>
-            </span>
+            <div className="footer__permit">
+              {permitQr && (
+                <Image
+                  className="footer__qr"
+                  src={permitQr}
+                  alt={plain(footer["permit-qr-alt"]) || (permitNumber ? `${plain(footer["permit-label"])} ${permitNumber}` : "")}
+                  width={72}
+                  height={72}
+                  unoptimized={isSvg(permitQr)}
+                />
+              )}
+              {(permitNumber || reraNumber) && (
+                <div className="footer__numbers">
+                  {permitNumber && <p><InlineText value={footer["permit-label"]} /> {permitNumber}</p>}
+                  {reraNumber && <p><InlineText value={footer["rera-label"]} /> {reraNumber}</p>}
+                </div>
+              )}
+            </div>
+            <p className="footer__copyright"><InlineText value={footer.copyright} /></p>
           </div>
         </div>
       </footer>

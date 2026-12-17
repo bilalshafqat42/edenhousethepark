@@ -70,7 +70,7 @@ export default function MobileMenu({
             </li>
           ))}
         </ul>
-        <a href={ctaHref} className="btn btn--fill" onClick={() => setOpen(false)}><InlineText value={ctaLabel} inLink /></a>
+        <a href={ctaHref} className="btn btn--fill" data-enquire="callback" onClick={() => setOpen(false)}><InlineText value={ctaLabel} inLink /></a>
       </nav>
     </>
   );
