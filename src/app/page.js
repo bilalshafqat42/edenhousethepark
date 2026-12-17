@@ -161,7 +161,8 @@ export default async function Home() {
   const privacyHref = safeHref(footer["privacy-href"], "/privacy");
   // The permit line and QR code show only once they are filled in (never a placeholder)
   const permitNumber = realValue(plain(footer["permit-number"]));
-  const permitQr = safeImageSrc(footer["permit-qr"], "");
+  // The project's Madmoun QR code (public/images/footer) until one is uploaded in the panel
+  const permitQr = safeImageSrc(footer["permit-qr"], "/images/footer/eden-qr.svg");
   const reraNumber = realValue(plain(footer["rera-number"]));
 
   // JSON-LD: the developer and the project, from the facts on this page only

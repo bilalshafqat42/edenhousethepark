@@ -23,7 +23,7 @@ export const FOOTER_FIELDS = [
     key: "permit-qr",
     label: "Permit QR code (Madmoun)",
     type: "IMAGE",
-    helperText: "The QR code issued with the permit, as a square PNG or SVG. Blank: no QR code is shown.",
+    helperText: "The QR code issued with the permit, as a square PNG or SVG. Blank: the Eden House QR code built into the site is shown.",
     defaultValue: "",
   },
   { key: "permit-qr-alt", label: "Permit QR code description (alt text)", type: "TEXT", defaultValue: "Madmoun QR code for the Trakheesi permit" },

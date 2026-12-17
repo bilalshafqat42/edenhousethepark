@@ -694,7 +694,7 @@ html.is-modal-open { overflow: hidden; background: #000; color-scheme: dark; }
 /* Two columns: the permit's QR code with the Trakheesi and RERA numbers on
    the left, the copyright right-aligned on the right */
 .footer__base {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 40px;
   margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--caffe-25);
   color: var(--caffe-75); font-size: 11px;
 }
