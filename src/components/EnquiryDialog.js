@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import ContactForm from "@/components/ContactForm";
 import InlineText from "@/components/InlineText";
 import { gsap } from "@/lib/gsap";
@@ -26,6 +26,8 @@ export default function EnquiryDialog({ buttonLabel, title, formContent, closeLa
   const panelRef = useRef(null);
   const openerRef = useRef(null);
   const tlRef = useRef(null);
+  // Set by open(): the next layout effect plays the opening animation
+  const animateInRef = useRef(false);
   const [heading, setHeading] = useState(title);
   const [purpose, setPurpose] = useState("enquire");
   // A new form for each opening, so a half-filled earlier one does not linger
@@ -50,18 +52,31 @@ export default function EnquiryDialog({ buttonLabel, title, formContent, closeLa
       gsap.set(panel, { clearProps: "transform,opacity" });
       return;
     }
+    // Starting state at once, in the same task as showModal, so the pop-up is
+    // never painted fully drawn before its animation (it was, for a frame or
+    // more, when the next animation frame came late). The animation itself
+    // starts in the layout effect below, once the new form is in the page.
     // Opacity only on the <dialog> itself: a GSAP transform on it makes GSAP
     // re-attach the element to measure it, which drops it out of the modal
     // top layer (focus and Esc stop working). Movement is on the panel.
-    // The form re-renders for the new opening first, then its fields animate.
-    requestAnimationFrame(() => {
-      const items = panel.querySelectorAll(".enquiry__title, .form > .field, .form > .phone, .form > .form__consent, .form > .form__actions");
-      tlRef.current = gsap.timeline({ defaults: { ease: "expo.out" } })
-        .fromTo(dialog, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0)
-        .fromTo(panel, { y: 48, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.8 }, 0.05)
-        .fromTo(items, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.045 }, 0.2);
-    });
+    gsap.set(dialog, { opacity: 0 });
+    gsap.set(panel, { y: 48, scale: 0.97, opacity: 0 });
+    animateInRef.current = true;
   }, [title]);
+
+  // Runs after React has put the new opening's form in the page and before
+  // the browser paints: the panel rises, then the heading and fields follow.
+  useLayoutEffect(() => {
+    if (!animateInRef.current) return;
+    animateInRef.current = false;
+    const dialog = dialogRef.current;
+    const panel = panelRef.current;
+    const items = panel.querySelectorAll(".enquiry__title, .form > .field, .form > .phone, .form > .form__consent, .form > .form__actions");
+    tlRef.current = gsap.timeline({ defaults: { ease: "expo.out" } })
+      .to(dialog, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0)
+      .to(panel, { y: 0, scale: 1, opacity: 1, duration: 0.8 }, 0.05)
+      .fromTo(items, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.045 }, 0.2);
+  }, [formKey]);
 
   const close = useCallback(() => {
     const dialog = dialogRef.current;
