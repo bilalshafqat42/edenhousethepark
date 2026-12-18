@@ -6,8 +6,12 @@
  * LinkedIn, Slack, Teams...) are always let through: they build a share
  * card, they do not index.
  */
+export function isIndexable({ allowIndexing, staging }) {
+  return allowIndexing === true && !staging;
+}
+
 export function robotsRules({ allowIndexing, staging, siteUrl }) {
-  const indexable = allowIndexing === true && !staging;
+  const indexable = isIndexable({ allowIndexing, staging });
   return {
     rules: [
       { userAgent: "*", ...(indexable ? { allow: "/" } : { disallow: "/" }) },

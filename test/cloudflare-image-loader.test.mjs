@@ -10,7 +10,7 @@ test("JPG/PNG/WebP go through Cloudflare resizing", () => {
   );
   assert.equal(
     loader({ src: "https://media.refinedubai.com/movenpick/a.jpg", width: 1200 }),
-    "/cdn-cgi/image/width=1200,quality=85,format=auto/https://media.refinedubai.com/movenpick/a.jpg"
+    "/cdn-cgi/image/width=1200,quality=90,format=auto/https://media.refinedubai.com/movenpick/a.jpg"
   );
 });
 

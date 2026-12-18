@@ -6,6 +6,7 @@ import { safeImageSrc } from "@/lib/safe-url";
 import { getSiteUrl } from "@/lib/site-url";
 import { shareImage } from "@/lib/share-image";
 import { isStagingSite } from "@/lib/staging";
+import { isIndexable } from "@/lib/robots-rules";
 import { COOKIE_BAR_BOOT_SCRIPT } from "@/lib/consent";
 import { LOADER_BOOT_SCRIPT } from "@/lib/loader";
 import { gtmId } from "@/lib/gtm";
@@ -44,7 +45,7 @@ const BUILT_IN_ICONS = {
  * noindex, nofollow, whatever the panel says.
  */
 export async function generateMetadata() {
-  const { seo: rawSeo, appearance, hero } = await readSections(["seo", "appearance", "hero"]);
+  const { seo: rawSeo, appearance, hero, robots } = await readSections(["seo", "appearance", "hero", "robots"]);
   const seo = plainTextValues(rawSeo);
   const siteUrl = getSiteUrl();
   const title = seo["meta-title"];
@@ -83,7 +84,12 @@ export async function generateMetadata() {
       : /\.svg(\?|$)/i.test(favicon)
         ? { icon: [{ url: favicon, type: "image/svg+xml" }], shortcut: favicon }
         : { icon: favicon, shortcut: favicon, apple: favicon },
-    ...(isStagingSite() ? { robots: { index: false, follow: false } } : {}),
+    // Every page carries noindex until the panel's "Allow search engines"
+    // toggle is on (and never on staging). robots.txt alone is not enough:
+    // Cloudflare's managed robots.txt adds its own "Allow: /" for all bots.
+    ...(isIndexable({ allowIndexing: String(robots["allow-indexing"]) === "true", staging: isStagingSite() })
+      ? {}
+      : { robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } } }),
   };
 }
 

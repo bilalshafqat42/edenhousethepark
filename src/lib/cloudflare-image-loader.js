@@ -23,5 +23,5 @@ export default function cloudflareImageLoader({ src, width, quality }) {
   if (!isCloudflareResizable(src)) {
     return src;
   }
-  return cloudflareImageUrl(src, { width, quality: quality || 85, format: "auto" });
+  return cloudflareImageUrl(src, { width, quality: quality || 90, format: "auto" });
 }
