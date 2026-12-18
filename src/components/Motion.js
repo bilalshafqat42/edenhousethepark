@@ -82,7 +82,10 @@ export default function Motion() {
         .from("[data-header]", { yPercent: -100, opacity: 0, duration: 1, clearProps: "transform,opacity" }, 0)
         // Scale only, no fade: the render stays visible from the first paint,
         // so it counts as the page's main content straight away (LCP).
-        .from("[data-hero-img]", { scale: 1.08, duration: 1.6, ease: "power2.out" }, 0)
+        // clearProps: once settled, no transform is left on the render, so the
+        // browser draws it at full sharpness (Safari can otherwise keep the
+        // lower-detail copy it made while zooming).
+        .from("[data-hero-img]", { scale: 1.08, duration: 1.6, ease: "power2.out", clearProps: "transform" }, 0)
         .from("[data-hero-line]", { yPercent: 112, duration: 0.95, stagger: 0.09 }, 0.35)
         .from("[data-hero-body]", { opacity: 0, y: 14, duration: 0.7 }, 0.75)
         .from("[data-hero-btn]", { opacity: 0, y: 14, duration: 0.7 }, 0.85);

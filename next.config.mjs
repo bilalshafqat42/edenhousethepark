@@ -87,6 +87,8 @@ const nextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // Staging is never indexed: by the address a request came to...
       { source: "/:path*", has: [{ type: "host", value: "stg-.*" }], headers: [NOINDEX] },
+      // ...and on any onrender.com address, which is never the public site.
+      { source: "/:path*", has: [{ type: "host", value: ".*\\.onrender\\.com" }], headers: [NOINDEX] },
       // ...and by the deployment's own SITE_URL (covers its onrender.com address too).
       ...(siteUrlIsStaging() ? [{ source: "/:path*", headers: [NOINDEX] }] : []),
       // Lead and admin endpoints are never cached by a CDN.
@@ -106,7 +108,8 @@ const nextConfig = {
   images: {
     ...(cloudflareImageResizing ? { loader: "custom", loaderFile: "./src/lib/cloudflare-image-loader.js" } : {}),
     remotePatterns: imageHosts.map((hostname) => ({ protocol: "https", hostname })),
-    qualities: [75],
+    // 85: renders keep their fine detail (75 softened them); AVIF keeps it light
+    qualities: [85],
     // Next's standard widths plus 1440 and 1600, so common laptop screens get
     // an image close to their size rather than the 1920 one
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1600, 1920, 2048, 3840],
