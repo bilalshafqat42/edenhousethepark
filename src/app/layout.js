@@ -28,6 +28,9 @@ const PRELOAD_FONTS = [
 // themes and a dark tile for dark ones, the .ico for older browsers and a PNG
 // for the iPhone home screen.
 const DEFAULT_FAVICON = "/favicon.ico";
+// Earlier panel uploads replaced by the built-in pair: a wide logo file that
+// showed as a smudge in the browser tab. Uploading a new favicon still wins.
+const RETIRED_FAVICONS = ["acba079997e656c49a2150bec92d2392"];
 const BUILT_IN_ICONS = {
   icon: [
     { url: "/favicon.ico", sizes: "any" },
@@ -55,7 +58,8 @@ export async function generateMetadata() {
     heroSrc: safeImageSrc(hero.image, HERO_IMAGE_FALLBACK),
     resize: process.env.CLOUDFLARE_IMAGE_RESIZING === "true",
   });
-  const favicon = safeImageSrc(appearance.favicon, DEFAULT_FAVICON);
+  const uploaded = safeImageSrc(appearance.favicon, DEFAULT_FAVICON);
+  const favicon = RETIRED_FAVICONS.some((id) => uploaded.includes(id)) ? DEFAULT_FAVICON : uploaded;
 
   return {
     metadataBase: new URL(siteUrl),
