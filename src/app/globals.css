@@ -395,11 +395,11 @@ ul { list-style: none; }
 /* About (H&H). Figma: white; logo, Ivy Presto 46 heading and button on the
    left; the text from 674px, 648px wide. */
 .about { background: #fff; padding: var(--pad-section) 0; }
-/* Three columns: logo, heading, text with the button under it */
-.about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 2.2fr); gap: clamp(32px, 3.9vw, 56px); align-items: start; }
+/* Three columns, 15% / 15% / 70%: logo, heading, text with the button under it */
+.about__grid { display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 15fr) minmax(0, 70fr); gap: clamp(32px, 3.9vw, 56px); align-items: start; }
 .about__logo { display: block; width: auto; height: 45px; }
 .about__head .display-46 { max-width: 420px; }
-.about__body { padding-top: 12px; max-width: 648px; }
+.about__body { padding-top: 12px; }
 .about__btn { margin-top: var(--gap-actions); }
 .about__body .lead { max-width: none; }
 .about__body .lead + .lead { margin-top: 14px; }
