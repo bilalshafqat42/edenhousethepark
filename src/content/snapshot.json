@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-18T07:06:56.455Z",
+ "generatedAt": "2026-12-18T07:42:05.200Z",
  "sections": {
   "navigation": [
    {
@@ -115,7 +115,7 @@
    {
     "key": "title",
     "type": "TEXT",
-    "value": "Living inside a park, on the Dubai Water Canal",
+    "value": "Living inside a park,<br>on the Dubai Water Canal",
     "imageUrl": null
    },
    {

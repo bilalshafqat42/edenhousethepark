@@ -216,7 +216,10 @@ export default async function Home() {
           <div className="hero__shade" aria-hidden="true" />
           <div className="container hero__content">
             <h1 className="hero__title">
-              <span className="hero__line"><span data-hero-line><InlineText value={hero.title} /></span></span>
+              {/* A line break typed in the panel (<br>) starts a new line; each line rises in turn */}
+              {String(hero.title ?? "").split(/<br\s*\/?>/i).map((line, i) => (
+                <span key={i} className="hero__line"><span data-hero-line><InlineText value={line.trim()} /></span></span>
+              ))}
             </h1>
             <p className="hero__body" data-hero-body><InlineText value={hero.body} /></p>
             <a href={safeHref(hero["cta-href"], "#floor-plans")} className="btn hero__cta" data-hero-btn data-enquire="prices">

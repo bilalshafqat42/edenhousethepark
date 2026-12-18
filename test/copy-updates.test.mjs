@@ -5,7 +5,9 @@ import { applyCopyUpdates, sameCopy } from "@/lib/copy-updates";
 
 test("old wording, typed in any case, becomes the new copy", () => {
   const out = applyCopyUpdates("hero", { title: "Homes along the Dubai Water Canal ", body: "x", image: "/a.jpg" });
-  assert.equal(out.title, "Living inside a park, on the Dubai Water Canal");
+  assert.equal(out.title, "Living inside a park,<br>on the Dubai Water Canal");
+  // The one-line wording from the review table gets the break too
+  assert.equal(applyCopyUpdates("hero", { title: "Living inside a park, on the Dubai Water Canal" }).title, "Living inside a park,<br>on the Dubai Water Canal");
   assert.equal(out.body, "x");
   assert.equal(out.image, "/a.jpg");
 });

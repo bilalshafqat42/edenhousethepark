@@ -284,7 +284,7 @@ ul { list-style: none; }
   color: #fff; margin-bottom: 30px;
 }
 .hero__line { display: block; overflow: hidden; padding-bottom: .04em; }
-.hero__line > span { display: block; }
+.hero__line > span { display: block; text-wrap: balance; } /* no single word left alone on a line */
 /* Figma: Beausite Classic Regular 16/27, #fff */
 .hero__body { font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 27px; letter-spacing: 0; color: #fff; margin-bottom: 32px; }
 /* Figma: 224 x 44, 1px white border, Beausite Classic 11/14, 8% tracking */

@@ -9,6 +9,8 @@
  * were typed by hand ("Life Along the Canal" vs "Life Along The Canal").
  * List rules are tied to an item's position AND its old text.
  *
+ * An "old" value may be a list of wordings, all replaced.
+ *
  * Pure, no dependencies.
  */
 const SIEMENS_OLD =
@@ -20,7 +22,11 @@ const CANAL_OLD_TEXT = "Direct access to the 6.4 km canal promenade, with waterf
 // section -> field -> [old, new]
 const FIELDS = {
   hero: {
-    title: ["Homes Along The Dubai Water Canal", "Living inside a park, on the Dubai Water Canal"],
+    // The one-line version from the review table also gets the line break.
+    title: [
+      ["Homes Along The Dubai Water Canal", "Living inside a park, on the Dubai Water Canal"],
+      "Living inside a park,<br>on the Dubai Water Canal",
+    ],
     body: ["Seven Low-Rise Buildings Beside Al Safa Park, Developed By H&H.", "Seven low-rise buildings beside Al Safa Park, developed by H&H"],
   },
   intro: {
@@ -187,6 +193,10 @@ const LISTS = {
   },
 };
 
+function matchesOld(value, old) {
+  return Array.isArray(old) ? old.some((o) => sameCopy(value, o)) : sameCopy(value, old);
+}
+
 export function sameCopy(a, b) {
   const norm = (v) =>
     String(v ?? "")
@@ -201,10 +211,10 @@ export function sameCopy(a, b) {
 function updateItem(item, rule) {
   if (!item || typeof item !== "object") return item;
   const { onlyIf, ...fields } = rule;
-  if (onlyIf && !Object.entries(onlyIf).every(([key, old]) => sameCopy(item[key], old))) return item;
+  if (onlyIf && !Object.entries(onlyIf).every(([key, old]) => matchesOld(item[key], old))) return item;
   let next = item;
   for (const [key, [oldText, newText]] of Object.entries(fields)) {
-    if (sameCopy(item[key], oldText)) {
+    if (matchesOld(item[key], oldText)) {
       if (next === item) next = { ...item };
       next[key] = newText;
     }
@@ -219,7 +229,7 @@ export function applyCopyUpdates(section, content) {
   if (!content || (!fields && !lists)) return content;
   const next = { ...content };
   for (const [key, [oldText, newText]] of Object.entries(fields ?? {})) {
-    if (sameCopy(next[key], oldText)) next[key] = newText;
+    if (matchesOld(next[key], oldText)) next[key] = newText;
   }
   for (const [key, byIndex] of Object.entries(lists ?? {})) {
     if (!Array.isArray(next[key])) continue;
