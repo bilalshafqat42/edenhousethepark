@@ -22,7 +22,7 @@ test("today's content gives the developer and the project, with no blank or inve
   const data = buildStructuredData(sections());
   assert.equal(data["@context"], "https://schema.org");
   const [org, project] = data["@graph"];
-  assert.deepEqual(org, { "@type": "Organization", "@id": `${SITE}/#developer`, name: "H&H" });
+  assert.deepEqual(org, { "@type": "Organization", "@id": `${SITE}/#developer`, name: "H&H", logo: `${SITE}/images/partners/hh.svg` });
   assert.equal(project["@type"], "ApartmentComplex");
   assert.equal(project.name, "Eden House The Park");
   assert.equal(project.url, `${SITE}/`);

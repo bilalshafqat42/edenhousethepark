@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-11-18T05:27:26.196Z",
+ "generatedAt": "2026-12-18T06:53:04.640Z",
  "sections": {
   "navigation": [
    {
@@ -876,6 +876,12 @@
     "type": "LINK",
     "value": "",
     "imageUrl": null
+   },
+   {
+    "key": "floor-plans-url",
+    "type": "LINK",
+    "value": "",
+    "imageUrl": null
    }
   ],
   "about": [
@@ -1144,6 +1150,18 @@
     "imageUrl": null
    },
    {
+    "key": "rera-label",
+    "type": "TEXT",
+    "value": "RERA no.",
+    "imageUrl": null
+   },
+   {
+    "key": "rera-number",
+    "type": "TEXT",
+    "value": "",
+    "imageUrl": null
+   },
+   {
     "key": "explore-heading",
     "type": "TEXT",
     "value": "Explore",
@@ -1188,17 +1206,17 @@
      {
       "label": "Development By",
       "name": "H&H",
-      "logo": ""
+      "logo": "/images/partners/hh.svg"
      },
      {
       "label": "Owned By",
       "name": "Global Partners",
-      "logo": ""
+      "logo": "/images/partners/global-partners.svg"
      },
      {
       "label": "Sales Partner",
       "name": "Refine",
-      "logo": ""
+      "logo": "/images/partners/refine.svg"
      }
     ]
    },
@@ -1320,6 +1338,50 @@
     "key": "body",
     "type": "TEXT",
     "value": "The page you are looking for does not exist or has moved.",
+    "imageUrl": null
+   },
+   {
+    "key": "home-label",
+    "type": "TEXT",
+    "value": "Back To The Home Page",
+    "imageUrl": null
+   }
+  ],
+  "thankYou": [
+   {
+    "key": "title",
+    "type": "TEXT",
+    "value": "Thank You",
+    "imageUrl": null
+   },
+   {
+    "key": "body",
+    "type": "TEXT",
+    "value": "Thank you for your interest in Eden House The Park. A member of our team will be in touch with you shortly.",
+    "imageUrl": null
+   },
+   {
+    "key": "brochure-text",
+    "type": "TEXT",
+    "value": "Your brochure is downloading. If it does not start, use the button below.",
+    "imageUrl": null
+   },
+   {
+    "key": "brochure-label",
+    "type": "TEXT",
+    "value": "Download Brochure",
+    "imageUrl": null
+   },
+   {
+    "key": "floor-plans-text",
+    "type": "TEXT",
+    "value": "Your floor plans are downloading. If they do not start, use the button below.",
+    "imageUrl": null
+   },
+   {
+    "key": "floor-plans-label",
+    "type": "TEXT",
+    "value": "Download Floor Plans",
     "imageUrl": null
    },
    {
