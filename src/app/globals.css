@@ -549,6 +549,8 @@ div.times__row { cursor: default; }
 /* Full-screen image viewer */
 /* Black also fills the reserved scrollbar space behind the viewer */
 html.is-modal-open { overflow: hidden; background: #000; color-scheme: dark; }
+/* The first-visit loader (EdenHouseLoader) locks scrolling while it is up. */
+html.eh-loading { overflow: hidden; }
 .lightbox {
   position: fixed; inset: 0; z-index: 1000; /* above the chat (999) */
   display: grid; place-items: center;

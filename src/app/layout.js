@@ -7,8 +7,10 @@ import { getSiteUrl } from "@/lib/site-url";
 import { shareImage } from "@/lib/share-image";
 import { isStagingSite } from "@/lib/staging";
 import { COOKIE_BAR_BOOT_SCRIPT } from "@/lib/consent";
+import { LOADER_BOOT_SCRIPT } from "@/lib/loader";
 import { gtmId } from "@/lib/gtm";
 import GoogleTagManager from "@/components/GoogleTagManager";
+import EdenHouseLoader from "@/components/Loader/EdenHouseLoader";
 
 // Brand fonts are declared by name in globals.css (@font-face). These are the
 // faces the first screen needs (hero headline and figures in Ivy Presto
@@ -19,6 +21,21 @@ const PRELOAD_FONTS = [
   "/webfonts/BeausiteClassicWeb-Regular.woff2",
   "/webfonts/BeausiteClassicWeb-Light.woff2",
 ];
+
+// The panel's Favicon field defaults to /favicon.ico. While it is left at that,
+// the built-in Eden House icons are used: a light tile for light browser
+// themes and a dark tile for dark ones, the .ico for older browsers and a PNG
+// for the iPhone home screen.
+const DEFAULT_FAVICON = "/favicon.ico";
+const BUILT_IN_ICONS = {
+  icon: [
+    { url: "/favicon.ico", sizes: "any" },
+    { url: "/icons/favicon-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+    { url: "/icons/favicon-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+  ],
+  shortcut: "/favicon.ico",
+  apple: "/icons/apple-touch-icon.png",
+};
 
 /*
  * Title, description, share card, canonical address and favicon, from the
@@ -37,7 +54,7 @@ export async function generateMetadata() {
     heroSrc: safeImageSrc(hero.image, HERO_IMAGE_FALLBACK),
     resize: process.env.CLOUDFLARE_IMAGE_RESIZING === "true",
   });
-  const favicon = safeImageSrc(appearance.favicon, "/favicon.ico");
+  const favicon = safeImageSrc(appearance.favicon, DEFAULT_FAVICON);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -61,9 +78,11 @@ export async function generateMetadata() {
     // favicon (file-based metadata wins), so the built-in icon lives in public/.
     // An SVG is labelled as one, and is not offered as the iPhone home-screen
     // icon (iOS needs a PNG there).
-    icons: /\.svg(\?|$)/i.test(favicon)
-      ? { icon: [{ url: favicon, type: "image/svg+xml" }], shortcut: favicon }
-      : { icon: favicon, shortcut: favicon, apple: favicon },
+    icons: favicon === DEFAULT_FAVICON
+      ? BUILT_IN_ICONS
+      : /\.svg(\?|$)/i.test(favicon)
+        ? { icon: [{ url: favicon, type: "image/svg+xml" }], shortcut: favicon }
+        : { icon: favicon, shortcut: favicon, apple: favicon },
     ...(isStagingSite() ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -75,12 +94,13 @@ export default async function RootLayout({ children }) {
     // suppressHydrationWarning: the boot script below may add a class to <html> before React loads
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: COOKIE_BAR_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: COOKIE_BAR_BOOT_SCRIPT + LOADER_BOOT_SCRIPT }} />
         {PRELOAD_FONTS.map((href) => (
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
         ))}
       </head>
       <body>
+        <EdenHouseLoader />
         {children}
         {tagManagerId && <GoogleTagManager id={tagManagerId} />}
       </body>

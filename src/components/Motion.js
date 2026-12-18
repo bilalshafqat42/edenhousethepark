@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { isLoaderCovering, LOADER_DONE_EVENT } from "@/lib/loader";
 
 // All content is visible in the server-rendered HTML. Animations only run
 // once GSAP has loaded and reduced motion is off, and every reveal plays
@@ -78,7 +79,8 @@ export default function Motion() {
 
       // Page load: the header slides down from the top, the hero render
       // settles with a slow zoom-out, then the hero copy rises in.
-      gsap.timeline({ defaults: { ease: "power3.out" } })
+      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+      intro
         .from("[data-header]", { yPercent: -100, opacity: 0, duration: 1, clearProps: "transform,opacity" }, 0)
         // Scale only, no fade: the render stays visible from the first paint,
         // so it counts as the page's main content straight away (LCP).
@@ -89,6 +91,15 @@ export default function Motion() {
         .from("[data-hero-line]", { yPercent: 112, duration: 0.95, stagger: 0.09 }, 0.35)
         .from("[data-hero-body]", { opacity: 0, y: 14, duration: 0.7 }, 0.75)
         .from("[data-hero-btn]", { opacity: 0, y: 14, duration: 0.7 }, 0.85);
+
+      // On a first visit the loader covers the page: hold the intro at its
+      // start and play it as the loader fades, so it is not missed.
+      let onLoaderDone = null;
+      if (isLoaderCovering()) {
+        intro.pause(0);
+        onLoaderDone = () => intro.play();
+        window.addEventListener(LOADER_DONE_EVENT, onLoaderDone, { once: true });
+      }
 
       gsap.utils.toArray('[data-reveal="eyebrow"]').forEach((el) => {
         gsap.from(el, { opacity: 0, x: -10, duration: 0.6, ease: "power2.out", scrollTrigger: once(el) });
@@ -117,6 +128,10 @@ export default function Motion() {
           onComplete: () => { el.textContent = target; },
         });
       });
+
+      return () => {
+        if (onLoaderDone) window.removeEventListener(LOADER_DONE_EVENT, onLoaderDone);
+      };
     });
 
     return () => {
