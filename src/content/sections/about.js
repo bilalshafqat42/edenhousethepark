@@ -1,16 +1,15 @@
 /*
  * About the developer: H&H logo, heading and brochure button on the left,
  * the text on the right.
- * TODO(content): the H&H logo file is not supplied yet; until it is
- * uploaded the logo is simply left out.
+ * The built-in H&H logo is used until one is uploaded in the panel.
  */
 export const ABOUT_FIELDS = [
   {
     key: "logo",
     label: "Developer logo (optional)",
     type: "IMAGE",
-    helperText: "SVG preferred, or a transparent PNG. Shown 45px tall.",
-    defaultValue: "",
+    helperText: "SVG preferred, or a transparent PNG. Shown 45px tall. Leave blank to use the built-in H&H logo.",
+    defaultValue: "/images/partners/hh.svg",
   },
   { key: "eyebrow", label: "Small heading (optional)", type: "TEXT", defaultValue: "" },
   { key: "heading", label: "Heading", type: "TEXT", defaultValue: "About H&H" },

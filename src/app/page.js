@@ -91,7 +91,7 @@ export default async function Home() {
   const showFeatures = String(features.visible) === "true";
   const featureItems = list(features.items);
   const showStrip = String(c.imageStrips.visible) === "true";
-  const aboutLogo = safeImageSrc(about.logo, "");
+  const aboutLogo = safeImageSrc(about.logo, "/images/partners/hh.svg");
   const strip = (items) =>
     list(items)
       .map((item) => ({ src: safeImageSrc(item.image, ""), alt: plain(item.alt), w: wholeNumber(item.width) || 316 }))
@@ -358,21 +358,26 @@ export default async function Home() {
 
         {/* About the developer: logo, heading and button left; text right */}
         <section className="section about" id="about">
+          {/* Three columns: the H&H logo, the heading, then the text with the button under it */}
           <div className="container about__grid">
-            <div className="about__head">
+            <div className="about__brand">
               {aboutLogo && (
                 <Image className="about__logo" src={aboutLogo} alt="" width={180} height={90} unoptimized={isSvg(aboutLogo)} />
               )}
+            </div>
+            <div className="about__head">
               {plain(about.eyebrow) && <p className="eyebrow" data-reveal="eyebrow"><InlineText value={about.eyebrow} /></p>}
               <h2 className="display-46" data-reveal="heading"><InlineText value={about.heading} /></h2>
-              <BrochureLink className="btn btn--line" label={about["brochure-label"]} />
             </div>
-            <div className="about__body" data-reveal="body">
-              {list(about.paragraphs).map((p, i) => (
-                <p className="lead" key={i}>
-                  <InlineText value={p.text} />
-                </p>
-              ))}
+            <div className="about__body">
+              <div data-reveal="body">
+                {list(about.paragraphs).map((p, i) => (
+                  <p className="lead" key={i}>
+                    <InlineText value={p.text} />
+                  </p>
+                ))}
+              </div>
+              <BrochureLink className="btn btn--line about__btn" label={about["brochure-label"]} />
             </div>
           </div>
         </section>

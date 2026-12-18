@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-18T07:42:05.200Z",
+ "generatedAt": "2026-12-18T07:53:40.798Z",
  "sections": {
   "navigation": [
    {
@@ -896,7 +896,7 @@
     "key": "logo",
     "type": "IMAGE",
     "value": null,
-    "imageUrl": null
+    "imageUrl": "/images/partners/hh.svg"
    },
    {
     "key": "eyebrow",
