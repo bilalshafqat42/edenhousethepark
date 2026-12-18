@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-18T07:53:40.798Z",
+ "generatedAt": "2026-12-18T08:10:07.733Z",
  "sections": {
   "navigation": [
    {
@@ -33,7 +33,7 @@
    {
     "key": "cta-label",
     "type": "TEXT",
-    "value": "Request Callback",
+    "value": "Request a callback",
     "imageUrl": null
    },
    {
@@ -960,7 +960,7 @@
    {
     "key": "form-title",
     "type": "TEXT",
-    "value": "Register Your Interest",
+    "value": "Register your interest",
     "imageUrl": null
    },
    {
@@ -1191,11 +1191,11 @@
       "href": "#amenities"
      },
      {
-      "label": "Floor Plans",
+      "label": "Floor plans",
       "href": "#floor-plans"
      },
      {
-      "label": "Payment Plan",
+      "label": "Payment plan",
       "href": "#payment-plan"
      }
     ]
@@ -1236,13 +1236,13 @@
    {
     "key": "manage-cookies-label",
     "type": "TEXT",
-    "value": "Manage Cookies",
+    "value": "Manage cookies",
     "imageUrl": null
    },
    {
     "key": "privacy-label",
     "type": "TEXT",
-    "value": "Privacy Policy",
+    "value": "Privacy policy",
     "imageUrl": null
    },
    {
@@ -2546,13 +2546,13 @@
    {
     "key": "meta-title",
     "type": "TEXT",
-    "value": "Eden House The Park by Refine | Low-Rise Living On The Canal",
+    "value": "Eden House The Park | Low-rise living on the Dubai Water Canal",
     "imageUrl": null
    },
    {
     "key": "meta-description",
     "type": "TEXT",
-    "value": "Low-Rise Residences On The Dubai Water Canal, Developed By H&H",
+    "value": "Seven low-rise buildings beside Al Safa Park, developed by H&H. Two, three and four-bedroom residences on the Dubai Water Canal.",
     "imageUrl": null
    },
    {

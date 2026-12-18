@@ -21,7 +21,7 @@ export const NAVIGATION_FIELDS = [
       { label: "Contact", href: "#contact" },
     ],
   },
-  { key: "cta-label", label: "Header button label", type: "TEXT", defaultValue: "Request Callback" },
+  { key: "cta-label", label: "Header button label", type: "TEXT", defaultValue: "Request a callback" },
   { key: "cta-href", label: "Header button link", type: "LINK", defaultValue: "#contact" },
   { key: "skip-link-label", label: "Skip link (keyboard users)", type: "TEXT", defaultValue: "Skip to content" },
   {

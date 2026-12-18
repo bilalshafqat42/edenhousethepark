@@ -7,7 +7,8 @@
  *
  * Matching ignores case, spacing and curly quotes, because the panel copies
  * were typed by hand ("Life Along the Canal" vs "Life Along The Canal").
- * List rules are tied to an item's position AND its old text.
+ * List rules are tied to an item's position AND its old text; "*" rules
+ * (one rule or a list of them) apply to an item in any position.
  *
  * An "old" value may be a list of wordings, all replaced.
  *
@@ -21,6 +22,19 @@ const CANAL_OLD_TEXT = "Direct access to the 6.4 km canal promenade, with waterf
 
 // section -> field -> [old, new]
 const FIELDS = {
+  seo: {
+    "meta-title": ["Eden House The Park by Refine | Low-Rise Living On The Canal", "Eden House The Park | Low-rise living on the Dubai Water Canal"],
+    "meta-description": ["Low-Rise Residences On The Dubai Water Canal, Developed By H&H", "Seven low-rise buildings beside Al Safa Park, developed by H&H. Two, three and four-bedroom residences on the Dubai Water Canal."],
+    "og-title": ["Eden House The Park by Refine | Low-Rise Living On The Canal", "Eden House The Park | Low-rise living on the Dubai Water Canal"],
+    "og-description": ["Low-Rise Residences On The Dubai Water Canal, Developed By H&H", "Seven low-rise buildings beside Al Safa Park, developed by H&H. Two, three and four-bedroom residences on the Dubai Water Canal."],
+  },
+  navigation: {
+    "cta-label": ["Request Callback", "Request a callback"],
+  },
+  footer: {
+    "privacy-label": ["Privacy Policy", "Privacy policy"],
+    "manage-cookies-label": ["Manage Cookies", "Manage cookies"],
+  },
   hero: {
     // The one-line version from the review table also gets the line break.
     title: [
@@ -82,6 +96,7 @@ const FIELDS = {
   },
   contact: {
     heading: ["Register Your Interest", "Register your interest"],
+    "form-title": ["Register Your Interest", "Register your interest"],
     intro: [
       "Explore an exclusive collection of residences, discover the available floor plans and connect with our sales team to find a home that feels distinctly yours.",
       "Share your details and our sales team will send prices, available units and floor plans.",
@@ -92,6 +107,11 @@ const FIELDS = {
 // section -> list -> index -> { field: [old, new] }; `onlyIf` names fields
 // whose OLD value must also match before the item is changed.
 const LISTS = {
+  footer: {
+    "explore-links": {
+      "*": [{ label: ["Floor Plans", "Floor plans"] }, { label: ["Payment Plan", "Payment plan"] }],
+    },
+  },
   intro: {
     stats: {
       3: {
@@ -233,7 +253,10 @@ export function applyCopyUpdates(section, content) {
   }
   for (const [key, byIndex] of Object.entries(lists ?? {})) {
     if (!Array.isArray(next[key])) continue;
-    next[key] = next[key].map((item, i) => (byIndex[i] ? updateItem(item, byIndex[i]) : item));
+    const anywhere = [byIndex["*"] ?? []].flat();
+    next[key] = next[key].map((item, i) =>
+      [...(byIndex[i] ? [byIndex[i]] : []), ...anywhere].reduce((current, rule) => updateItem(current, rule), item),
+    );
   }
   return next;
 }

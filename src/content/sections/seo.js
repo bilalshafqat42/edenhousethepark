@@ -3,8 +3,8 @@
  * show when a link is shared. The canonical address comes from SITE_URL.
  */
 export const SEO_FIELDS = [
-  { key: "meta-title", label: "Page title", type: "TEXT", defaultValue: "Eden House The Park by Refine | Low-Rise Living On The Canal" },
-  { key: "meta-description", label: "Page description", type: "TEXT", long: true, defaultValue: "Low-Rise Residences On The Dubai Water Canal, Developed By H&H" },
+  { key: "meta-title", label: "Page title", type: "TEXT", defaultValue: "Eden House The Park | Low-rise living on the Dubai Water Canal" },
+  { key: "meta-description", label: "Page description", type: "TEXT", long: true, defaultValue: "Seven low-rise buildings beside Al Safa Park, developed by H&H. Two, three and four-bedroom residences on the Dubai Water Canal." },
   {
     key: "og-title",
     label: "Share title (blank: the page title)",

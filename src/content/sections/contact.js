@@ -22,7 +22,7 @@ export const CONTACT_FIELDS = [
       "Share your details and our sales team will send prices, available units and floor plans.",
   },
   { key: "button-label", label: "Button label (opens the enquiry form)", type: "TEXT", defaultValue: "Enquire Now" },
-  { key: "form-title", label: "Enquiry pop-up heading", type: "TEXT", defaultValue: "Register Your Interest" },
+  { key: "form-title", label: "Enquiry pop-up heading", type: "TEXT", defaultValue: "Register your interest" },
   {
     key: "details",
     label: "Contact details",

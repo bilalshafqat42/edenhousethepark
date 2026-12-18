@@ -45,6 +45,28 @@ test("curly and straight quotes match", () => {
 
 test("sections without updates pass straight through", () => {
   const content = { a: 1 };
-  assert.equal(applyCopyUpdates("footer", content), content);
+  assert.equal(applyCopyUpdates("cookies", content), content);
   assert.equal(applyCopyUpdates("hero", null), null);
+});
+
+test("metadata, header button, footer links and pop-up heading take the new wording", () => {
+  const seo = applyCopyUpdates("seo", {
+    "meta-title": "Eden House The Park by Refine | Low-Rise Living On The Canal",
+    "meta-description": "Low-Rise Residences On The Dubai Water Canal, Developed By H&H",
+    "og-title": "",
+  });
+  assert.equal(seo["meta-title"], "Eden House The Park | Low-rise living on the Dubai Water Canal");
+  assert.match(seo["meta-description"], /^Seven low-rise buildings beside Al Safa Park/);
+  assert.equal(seo["og-title"], "", "a blank share title still falls back to the page title");
+  assert.equal(applyCopyUpdates("navigation", { "cta-label": "Request Callback" })["cta-label"], "Request a callback");
+  const footer = applyCopyUpdates("footer", {
+    "explore-links": [{ label: "About", href: "#about" }, { label: "Payment Plan", href: "#payment-plan" }, { label: "Floor Plans", href: "#floor-plans" }],
+    "privacy-label": "Privacy Policy",
+    "manage-cookies-label": "Manage Cookies",
+  });
+  assert.deepEqual(footer["explore-links"].map((l) => l.label), ["About", "Payment plan", "Floor plans"]);
+  assert.equal(footer["explore-links"][1].href, "#payment-plan");
+  assert.equal(footer["privacy-label"], "Privacy policy");
+  assert.equal(footer["manage-cookies-label"], "Manage cookies");
+  assert.equal(applyCopyUpdates("contact", { "form-title": "Register Your Interest" })["form-title"], "Register your interest");
 });
