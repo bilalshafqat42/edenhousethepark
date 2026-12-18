@@ -38,14 +38,14 @@ export const FLOOR_PLANS_FIELDS = [
     defaultValue: `${R}/bedroom.jpg`,
   },
   { key: "image-alt", label: "Image description (alt text)", type: "TEXT", defaultValue: "Bedroom with an oak-panelled wall and a sculpted rug" },
-  { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Interiors To Elevate Your Living" },
-  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "The Comfort Of Space And Privacy" },
+  { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Floor plans" },
+  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Room to live, inside and out" },
   {
     key: "body",
     label: "Intro text",
     type: "TEXT",
     long: true,
-    defaultValue: "Generously proportioned two-bedroom residences with private outdoor spaces and a welcoming sense of comfort.",
+    defaultValue: "Two, three and four-bedroom residences, each with private outdoor space.",
   },
   { key: "tabs-aria-label", label: "Layout buttons, name read by screen readers", type: "TEXT", defaultValue: "Choose a layout" },
   {

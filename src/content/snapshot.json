@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-18T06:53:04.640Z",
+ "generatedAt": "2026-12-18T07:06:56.455Z",
  "sections": {
   "navigation": [
    {
@@ -115,13 +115,13 @@
    {
     "key": "title",
     "type": "TEXT",
-    "value": "Homes Along The Dubai Water Canal",
+    "value": "Living inside a park, on the Dubai Water Canal",
     "imageUrl": null
    },
    {
     "key": "body",
     "type": "TEXT",
-    "value": "Seven Low-Rise Buildings Beside Al Safa Park, Developed By H&H.",
+    "value": "Seven low-rise buildings beside Al Safa Park, developed by H&H",
     "imageUrl": null
    },
    {
@@ -147,13 +147,13 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "The Eden House Experience",
+    "value": "Everyday life, gently looked after",
     "imageUrl": null
    },
    {
     "key": "body",
     "type": "TEXT",
-    "value": "Signature hospitality, personalised services and dedicated care bring a more refined approach to everyday living.",
+    "value": "Eden House hospitality is part of daily life here, from valet arrival to home care, so everything runs with ease.",
     "imageUrl": null
    },
    {
@@ -176,9 +176,9 @@
       "label": "Canal Promenade"
      },
      {
-      "figure": "Eden House",
-      "count": "",
-      "label": "Hospitality"
+      "figure": "7",
+      "count": "7",
+      "label": "Low-rise buildings"
      },
      {
       "figure": "Q3 2027",
@@ -196,7 +196,7 @@
    {
     "key": "request-label",
     "type": "TEXT",
-    "value": "Submit Request",
+    "value": "Request a callback",
     "imageUrl": null
    },
    {
@@ -210,13 +210,13 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "A Considered Sense Of Place",
+    "value": "A park, restored along the canal",
     "imageUrl": null
    },
    {
     "key": "body",
     "type": "TEXT",
-    "value": "A residential setting defined by understated elegance, a connection to nature and a sense of belonging.",
+    "value": "The masterplan honours the original Al Safa Park, with seven low-rise buildings set within private gardens beside the canal.",
     "imageUrl": null
    },
    {
@@ -225,23 +225,23 @@
     "items": [
      {
       "image": "/images/renders/hero-aerial-canal.jpg",
-      "alt": "Aerial view of the buildings along the Dubai Water Canal",
-      "title": "",
-      "text": "",
+      "alt": "Life along the canal",
+      "title": "Life along the canal",
+      "text": "Direct access to the 6.4 km canal promenade, straight from the community.",
       "position": "22% 50%"
      },
      {
       "image": "/images/renders/canal-skyline.jpg",
-      "alt": "Canal promenade beside the buildings, with the city skyline behind",
-      "title": "Life Along The Canal",
-      "text": "Direct access to the 6.4 km canal promenade, with waterfront views and walkable surroundings.",
+      "alt": "Views to the city",
+      "title": "Views to the city",
+      "text": "Open views to the canal, the private gardens and Burj Khalifa.",
       "position": ""
      },
      {
       "image": "/images/renders/garden-path.jpg",
-      "alt": "Garden path between the buildings",
-      "title": "Rooted In The Greenery",
-      "text": "",
+      "alt": "Rooted in the greenery",
+      "title": "Rooted in the greenery",
+      "text": "Beside Al Safa Park, seven low-rise buildings sit within landscaped private gardens.",
       "position": ""
      }
     ]
@@ -354,13 +354,13 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "A Life Exceptionally Well Catered For",
+    "value": "Life grows at the park",
     "imageUrl": null
    },
    {
     "key": "body",
     "type": "TEXT",
-    "value": "From bespoke in-residence services to private wellness facilities and landscaped retreats, every aspect of life is supported by the signature care of Eden House.",
+    "value": "A car-free park runs through the centre, with pools, wellness and resident spaces across the seven buildings.",
     "imageUrl": null
    },
    {
@@ -368,40 +368,40 @@
     "type": "LIST",
     "items": [
      {
-      "title": "Personalised In-Residence Services",
-      "text": "Private chefs, butlers, housekeeping and tailored home care, arranged around your individual needs.",
-      "image": "/images/renders/residents-lounge.jpg",
-      "alt": "Residents' lounge with seating and a long dining table"
+      "title": "Services on request",
+      "text": "Private chefs, in-home butlers, housekeeping and home care, arranged à la carte.",
+      "image": "/images/renders/arrival-court.jpg",
+      "alt": "Services on request"
      },
      {
-      "title": "Five Pools Across The Community",
+      "title": "Five pools, two for children",
       "text": "Three adult swimming pools and two children's pools, complemented by indoor pool lounges and jacuzzis.",
       "image": "/images/renders/garden-path.jpg",
-      "alt": "Landscaped garden path between the buildings"
+      "alt": "Five pools, two for children"
      },
      {
-      "title": "The Park At The Centre",
-      "text": "A car-free park sits at the centre of the community, with playgrounds and gardens between the buildings.",
+      "title": "Wellness, close to home",
+      "text": "Treatment suites, saunas, steam rooms and jacuzzis with cold plunge pools.",
       "image": "/images/renders/park-pavilion.jpg",
-      "alt": "Landscaped park with a pavilion beneath a footbridge"
+      "alt": "Wellness, close to home"
      },
      {
-      "title": "Wellness Close To Home",
-      "text": "Gyms, movement studios, saunas and steam rooms, and 5 pools, 2 of them for children.",
+      "title": "Spaces for residents",
+      "text": "Residents' lounges, shared working spaces and children's playrooms across the buildings.",
+      "image": "/images/renders/residents-lounge.jpg",
+      "alt": "Spaces for residents"
+     },
+     {
+      "title": "Gyms and movement studios",
+      "text": "Gyms and movement studios in the buildings, with in-residence personal training on request.",
       "image": "/images/renders/gym.jpg",
-      "alt": "Gym with weights and garden views"
+      "alt": "Gyms and movement studios"
      },
      {
-      "title": "Looked After On Site",
-      "text": "An Eden House team on site, with 24-hour security and 24-hour maintenance across the community.",
-      "image": "/images/renders/arrival-court.jpg",
-      "alt": "Landscaped arrival court between the buildings at dusk"
-     },
-     {
-      "title": "Life On The Canal",
-      "text": "The 6.4 km canal promenade is there for a morning walk or an evening run along the water.",
+      "title": "Everyday living, looked after",
+      "text": "A dedicated Eden House team, concierge, valet parking and 24-hour on-property maintenance support.",
       "image": "/images/renders/aerial-canal.jpg",
-      "alt": "Aerial view of the buildings along the Dubai Water Canal"
+      "alt": "Everyday living, looked after"
      }
     ]
    }
@@ -410,13 +410,13 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "An Expression Of Understated Luxury",
+    "value": "Natural materials, chosen for warmth",
     "imageUrl": null
    },
    {
     "key": "body",
     "type": "TEXT",
-    "value": "A refined approach to architecture and interiors, bringing together natural warmth, contemporary elegance and an enduring sense of home.",
+    "value": "Architecture by dxb lab and interiors by H&H, in limestone, oak, timber and textured plaster.",
     "imageUrl": null
    },
    {
@@ -424,24 +424,31 @@
     "type": "LIST",
     "items": [
      {
-      "image": "/images/renders/marble-corridor.jpg",
-      "alt": "Corridor with green marble walls",
-      "title": "",
-      "text": "",
-      "position": ""
-     },
-     {
-      "image": "/images/renders/residents-lounge.jpg",
-      "alt": "Lounge with a long dining table, oak panelling and soft seating",
-      "title": "Interiors By H&H",
-      "text": "Open-grained oak, Crema d'Orcia stone and bronze-accented wardrobes create an elegant residential palette.",
+      "image": "/images/renders/canal-skyline.jpg",
+      "alt": "Architecture by dxb lab",
+      "title": "Architecture by dxb lab",
+      "text": "Seven low-rise buildings defined by natural modernist forms, limestone, warm timber and textured plaster.",
       "position": ""
      },
      {
       "image": "/images/renders/bedroom.jpg",
-      "alt": "Bedroom with an oak-panelled wall and a sculpted rug",
-      "title": "",
-      "text": "",
+      "alt": "Finishes and kitchens",
+      "title": "Finishes and kitchens",
+      "text": "Porcelain tile flooring, natural wood-textured wall panelling, bespoke kitchens and integrated Siemens (or similar) appliances.",
+      "position": ""
+     },
+     {
+      "image": "/images/renders/marble-corridor.jpg",
+      "alt": "Shared interiors",
+      "title": "Shared interiors",
+      "text": "Green fusion marble, sculptural seating and atmospheric lighting lend character to the communal interiors.",
+      "position": ""
+     },
+     {
+      "image": "/images/renders/residents-lounge.jpg",
+      "alt": "Interiors by H&H",
+      "title": "Interiors by H&H",
+      "text": "Open-grained oak, Crema d’Orcia stone and bronze-accented wardrobes create an elegant residential palette.",
       "position": ""
      }
     ]
@@ -463,19 +470,19 @@
    {
     "key": "eyebrow",
     "type": "TEXT",
-    "value": "Interiors To Elevate Your Living",
+    "value": "Floor plans",
     "imageUrl": null
    },
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "The Comfort Of Space And Privacy",
+    "value": "Room to live, inside and out",
     "imageUrl": null
    },
    {
     "key": "body",
     "type": "TEXT",
-    "value": "Generously proportioned two-bedroom residences with private outdoor spaces and a welcoming sense of comfort.",
+    "value": "Two, three and four-bedroom residences, each with private outdoor space.",
     "imageUrl": null
    },
    {
@@ -632,7 +639,7 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "A Rare Address Between Park And Canal",
+    "value": "Between the park, the canal and the city",
     "imageUrl": null
    },
    {
@@ -786,7 +793,7 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "Favourable Payment Plan For A Distinctive Home",
+    "value": "A simple 30/70 payment plan",
     "imageUrl": null
    },
    {
@@ -848,7 +855,7 @@
    {
     "key": "fine-print",
     "type": "TEXT",
-    "value": "A clearly structured payment schedule, offering greater financial flexibility as your future home takes shape.",
+    "value": "30% in four instalments before handover, then 70% on handover. The 4% DLD fee and admin fee are paid on booking.",
     "imageUrl": null
    },
    {
@@ -860,7 +867,7 @@
    {
     "key": "cta-label",
     "type": "TEXT",
-    "value": "Submit Request",
+    "value": "Request a callback",
     "imageUrl": null
    },
    {
@@ -900,7 +907,7 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "H&H — A Legacy Of Design Excellence",
+    "value": "About H&H",
     "imageUrl": null
    },
    {
@@ -914,7 +921,7 @@
     "type": "LIST",
     "items": [
      {
-      "text": "Established in Dubai in 2007, H&H is a developer and asset manager recognised for its commitment to exceptional craftsmanship, architectural integrity and enduring quality. Its distinguished portfolio includes collaborations with globally renowned names such as Four Seasons, Aman and Rosewood, alongside its own residential hospitality brand, Eden House. Through a carefully curated approach to development, H&H continues to create distinctive addresses that bring together design, quality and a refined way of living."
+      "text": "Established in Dubai in 2007, H&H is a developer and asset manager. Its portfolio includes projects with Four Seasons, Aman and Rosewood, alongside its own residential hospitality brand, Eden House."
      }
     ]
    }
@@ -935,13 +942,13 @@
    {
     "key": "heading",
     "type": "TEXT",
-    "value": "Register Your Interest",
+    "value": "Register your interest",
     "imageUrl": null
    },
    {
     "key": "intro",
     "type": "TEXT",
-    "value": "Explore an exclusive collection of residences, discover the available floor plans and connect with our sales team to find a home that feels distinctly yours.",
+    "value": "Share your details and our sales team will send prices, available units and floor plans.",
     "imageUrl": null
    },
    {

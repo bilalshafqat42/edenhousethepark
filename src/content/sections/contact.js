@@ -1,5 +1,5 @@
 /*
- * Register Your Interest: a full-width render with a heading, text and an
+ * Register your interest: a full-width render with a heading, text and an
  * "Enquire Now" button that opens the enquiry form in a pop-up. The contact
  * details are listed in the footer's Contact column.
  */
@@ -12,14 +12,14 @@ export const CONTACT_FIELDS = [
     defaultValue: "/images/renders/hero-aerial-canal.jpg",
   },
   { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Reach Out To Us" },
-  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Register Your Interest" },
+  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Register your interest" },
   {
     key: "intro",
     label: "Text",
     type: "TEXT",
     long: true,
     defaultValue:
-      "Explore an exclusive collection of residences, discover the available floor plans and connect with our sales team to find a home that feels distinctly yours.",
+      "Share your details and our sales team will send prices, available units and floor plans.",
   },
   { key: "button-label", label: "Button label (opens the enquiry form)", type: "TEXT", defaultValue: "Enquire Now" },
   { key: "form-title", label: "Enquiry pop-up heading", type: "TEXT", defaultValue: "Register Your Interest" },

@@ -10,7 +10,7 @@ import { fillTokens } from "@/lib/fill-tokens";
 gsap.registerPlugin(Draggable);
 
 /*
- * "A Considered Sense Of Place": a looping, draggable carousel with the
+ * "A park, restored along the canal": a looping, draggable carousel with the
  * active slide centred and its neighbours peeking in at the sides.
  *
  * The slides are rendered three times (the outer two sets are hidden

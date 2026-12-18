@@ -1,7 +1,7 @@
 // Payment Plan: the 30/70 split, the instalment schedule and the fine print.
 export const PAYMENT_FIELDS = [
   { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Payment Plan" },
-  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Favourable Payment Plan For A Distinctive Home" },
+  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "A simple 30/70 payment plan" },
   { key: "summary", label: "Summary line (optional)", type: "TEXT", defaultValue: "" },
   { key: "before-percent", label: "Before handover: percentage (number only)", type: "TEXT", defaultValue: "30" },
   { key: "before-label", label: "Before handover: label", type: "TEXT", defaultValue: "Before Handover" },
@@ -30,9 +30,9 @@ export const PAYMENT_FIELDS = [
     label: "Fine print",
     type: "TEXT",
     long: true,
-    defaultValue: "A clearly structured payment schedule, offering greater financial flexibility as your future home takes shape.",
+    defaultValue: "30% in four instalments before handover, then 70% on handover. The 4% DLD fee and admin fee are paid on booking.",
   },
   { key: "brochure-label", label: "Brochure button label", type: "TEXT", defaultValue: "Download Brochure" },
-  { key: "cta-label", label: "Second button label", type: "TEXT", defaultValue: "Submit Request" },
+  { key: "cta-label", label: "Second button label", type: "TEXT", defaultValue: "Request a callback" },
   { key: "cta-href", label: "Second button link", type: "LINK", defaultValue: "#contact" },
 ];

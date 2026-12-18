@@ -14,7 +14,7 @@ const ICONS = ["park", "shopping", "business", "airport", "beach", "landmark"];
 
 export const LOCATION_FIELDS = [
   { key: "eyebrow", label: "Small heading (optional)", type: "TEXT", defaultValue: "" },
-  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "A Rare Address Between Park And Canal" },
+  { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Between the park, the canal and the city" },
   {
     key: "body",
     label: "Text",
