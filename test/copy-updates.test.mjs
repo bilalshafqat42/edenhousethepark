@@ -1,0 +1,48 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+import { applyCopyUpdates, sameCopy } from "@/lib/copy-updates";
+
+test("old wording, typed in any case, becomes the new copy", () => {
+  const out = applyCopyUpdates("hero", { title: "Homes along the Dubai Water Canal ", body: "x", image: "/a.jpg" });
+  assert.equal(out.title, "Living inside a park, on the Dubai Water Canal");
+  assert.equal(out.body, "x");
+  assert.equal(out.image, "/a.jpg");
+});
+
+test("anything an editor has changed is left alone", () => {
+  const content = { heading: "Our own heading" };
+  assert.deepEqual(applyCopyUpdates("intro", content), content);
+  assert.equal(applyCopyUpdates("location", { heading: "Something new" }).heading, "Something new");
+});
+
+test("list items change by position and old text, keeping their images", () => {
+  const canal = "Direct access to the 6.4 km canal promenade, with waterfront views and walkable surroundings.";
+  const slides = [
+    { image: "https://media.refinedubai.com/a.jpg", title: "Life Along the Canal", text: canal, alt: "Aerial view of the buildings along the Dubai Water Canal" },
+    { image: "https://media.refinedubai.com/b.jpg", title: "Life Along the Canal", text: canal, alt: "Something an editor wrote" },
+    { image: "https://media.refinedubai.com/c.jpg", title: "Rooted in the Greenery", text: "Beside Al Safa Park, seven low-rise buildings sit within a richly landscaped setting.", alt: "Rooted in the Greenery" },
+  ];
+  const out = applyCopyUpdates("place", { slides }).slides;
+  assert.deepEqual(out.map((s) => s.title), ["Life along the canal", "Views to the city", "Rooted in the greenery"]);
+  assert.equal(out[1].alt, "Something an editor wrote");
+  assert.deepEqual(out.map((s) => s.image), slides.map((s) => s.image));
+  assert.equal(slides[0].title, "Life Along the Canal", "the panel's data is not changed in place");
+});
+
+test("the hospitality figure becomes 7 low-rise buildings only when it is still the old figure", () => {
+  const stats = [{}, {}, {}, { figure: "Eden House", count: "", label: "Hospitality" }];
+  assert.deepEqual(applyCopyUpdates("intro", { stats }).stats[3], { figure: "7", count: "7", label: "Low-rise buildings" });
+  const edited = [{}, {}, {}, { figure: "12", count: "", label: "Hospitality" }];
+  assert.deepEqual(applyCopyUpdates("intro", { stats: edited }).stats[3], edited[3]);
+});
+
+test("curly and straight quotes match", () => {
+  assert.ok(sameCopy("Crema d’Orcia", "crema d'orcia"));
+});
+
+test("sections without updates pass straight through", () => {
+  const content = { a: 1 };
+  assert.equal(applyCopyUpdates("footer", content), content);
+  assert.equal(applyCopyUpdates("hero", null), null);
+});

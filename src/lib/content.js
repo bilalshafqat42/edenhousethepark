@@ -4,6 +4,7 @@ import { mergeRowsOverDefaults } from "@/lib/section-defaults";
 import snapshot from "@/content/snapshot.json";
 import { SECTION_REGISTRY } from "@/content/sections";
 import { hasInlineMarkup, sanitiseInline } from "@/lib/inline-html";
+import { applyCopyUpdates } from "@/lib/copy-updates";
 
 export { buildDefaultsFromFields } from "@/lib/section-defaults";
 
@@ -102,7 +103,8 @@ function sanitiseTextFields(section, content) {
 }
 
 export async function getSectionContent(section, sectionDefaults) {
-  return sanitiseTextFields(section, await readSectionContent(section, sectionDefaults));
+  // Panel fields still holding the pre-December wording show the new copy.
+  return sanitiseTextFields(section, applyCopyUpdates(section, await readSectionContent(section, sectionDefaults)));
 }
 
 async function readSectionContent(section, sectionDefaults) {

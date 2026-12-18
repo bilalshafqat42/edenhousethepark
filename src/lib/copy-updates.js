@@ -1,0 +1,229 @@
+/*
+ * December 2026 copy review. A panel field that still holds the exact old
+ * wording shows the new wording instead; anything an editor has changed
+ * since is left alone, so the panel stays in charge. Images are never
+ * touched. Once every panel has been re-saved with the new copy, this file
+ * does nothing and can be removed.
+ *
+ * Matching ignores case, spacing and curly quotes, because the panel copies
+ * were typed by hand ("Life Along the Canal" vs "Life Along The Canal").
+ * List rules are tied to an item's position AND its old text.
+ *
+ * Pure, no dependencies.
+ */
+const SIEMENS_OLD =
+  "Porcelain tile flooring, natural wood-textured wall panelling, bespoke kitchens and integrated Siemens-or-similar appliances.";
+const SIEMENS_NEW =
+  "Porcelain tile flooring, natural wood-textured wall panelling, bespoke kitchens and integrated Siemens (or similar) appliances.";
+const CANAL_OLD_TEXT = "Direct access to the 6.4 km canal promenade, with waterfront views and walkable surroundings.";
+
+// section -> field -> [old, new]
+const FIELDS = {
+  hero: {
+    title: ["Homes Along The Dubai Water Canal", "Living inside a park, on the Dubai Water Canal"],
+    body: ["Seven Low-Rise Buildings Beside Al Safa Park, Developed By H&H.", "Seven low-rise buildings beside Al Safa Park, developed by H&H"],
+  },
+  intro: {
+    heading: ["The Eden House Experience", "Everyday life, gently looked after"],
+    body: [
+      "Signature hospitality, personalised services and dedicated care bring a more refined approach to everyday living.",
+      "Eden House hospitality is part of daily life here, from valet arrival to home care, so everything runs with ease.",
+    ],
+    "request-label": ["Submit Request", "Request a callback"],
+  },
+  place: {
+    heading: ["A Considered Sense Of Place", "A park, restored along the canal"],
+    body: [
+      "A residential setting defined by understated elegance, a connection to nature and a sense of belonging.",
+      "The masterplan honours the original Al Safa Park, with seven low-rise buildings set within private gardens beside the canal.",
+    ],
+  },
+  floorPlans: {
+    eyebrow: ["Interiors To Elevate Your Living", "Floor plans"],
+    heading: ["The Comfort Of Space And Privacy", "Room to live, inside and out"],
+    body: [
+      "Generously proportioned two-bedroom residences with private outdoor spaces and a welcoming sense of comfort.",
+      "Two, three and four-bedroom residences, each with private outdoor space.",
+    ],
+  },
+  payment: {
+    heading: ["Favourable Payment Plan For A Distinctive Home", "A simple 30/70 payment plan"],
+    "fine-print": [
+      "A clearly structured payment schedule, offering greater financial flexibility as your future home takes shape.",
+      "30% in four instalments before handover, then 70% on handover. The 4% DLD fee and admin fee are paid on booking.",
+    ],
+    "cta-label": ["Submit Request", "Request a callback"],
+  },
+  gallery: {
+    heading: ["A Life Exceptionally Well Catered For", "Life grows at the park"],
+    body: [
+      "From bespoke in-residence services to private wellness facilities and landscaped retreats, every aspect of life is supported by the signature care of Eden House.",
+      "A car-free park runs through the centre, with pools, wellness and resident spaces across the seven buildings.",
+    ],
+  },
+  interiors: {
+    heading: ["An Expression Of Understated Luxury", "Natural materials, chosen for warmth"],
+    body: [
+      "A refined approach to architecture and interiors, bringing together natural warmth, contemporary elegance and an enduring sense of home.",
+      "Architecture by dxb lab and interiors by H&H, in limestone, oak, timber and textured plaster.",
+    ],
+  },
+  location: {
+    heading: ["A Rare Address Between Park And Canal", "Between the park, the canal and the city"],
+  },
+  about: {
+    heading: ["H&H — A Legacy Of Design Excellence", "About H&H"],
+  },
+  contact: {
+    heading: ["Register Your Interest", "Register your interest"],
+    intro: [
+      "Explore an exclusive collection of residences, discover the available floor plans and connect with our sales team to find a home that feels distinctly yours.",
+      "Share your details and our sales team will send prices, available units and floor plans.",
+    ],
+  },
+};
+
+// section -> list -> index -> { field: [old, new] }; `onlyIf` names fields
+// whose OLD value must also match before the item is changed.
+const LISTS = {
+  intro: {
+    stats: {
+      3: {
+        onlyIf: { figure: "Eden House" },
+        figure: ["Eden House", "7"],
+        count: ["", "7"],
+        label: ["Hospitality", "Low-rise buildings"],
+      },
+    },
+  },
+  place: {
+    slides: {
+      0: {
+        title: ["Life Along The Canal", "Life along the canal"],
+        text: [CANAL_OLD_TEXT, "Direct access to the 6.4 km canal promenade, straight from the community."],
+        alt: ["Aerial view of the buildings along the Dubai Water Canal", "Life along the canal"],
+      },
+      1: {
+        title: ["Life Along The Canal", "Views to the city"],
+        text: [CANAL_OLD_TEXT, "Open views to the canal, the private gardens and Burj Khalifa."],
+        alt: ["Canal promenade beside the buildings, with the city skyline behind", "Views to the city"],
+      },
+      2: {
+        title: ["Rooted In The Greenery", "Rooted in the greenery"],
+        text: [
+          "Beside Al Safa Park, seven low-rise buildings sit within a richly landscaped setting.",
+          "Beside Al Safa Park, seven low-rise buildings sit within landscaped private gardens.",
+        ],
+        alt: ["Rooted In The Greenery", "Rooted in the greenery"],
+      },
+    },
+  },
+  gallery: {
+    items: {
+      0: {
+        title: ["Personalised In-Residence Services", "Services on request"],
+        text: [
+          "Private chefs, butlers, housekeeping and tailored home care, arranged around your individual needs.",
+          "Private chefs, in-home butlers, housekeeping and home care, arranged à la carte.",
+        ],
+        alt: ["Personalised In-Residence Services", "Services on request"],
+      },
+      1: {
+        title: ["Five Pools Across The Community", "Five pools, two for children"],
+        alt: ["Five Pools Across The Community", "Five pools, two for children"],
+      },
+      2: {
+        title: ["A Dedicated Wellness Retreat", "Wellness, close to home"],
+        text: [
+          "A car-free park sits at the centre of the community, with playgrounds and gardens between the buildings.",
+          "Treatment suites, saunas, steam rooms and jacuzzis with cold plunge pools.",
+        ],
+        alt: ["A Dedicated Wellness Retreat", "Wellness, close to home"],
+      },
+      3: {
+        title: ["Spaces Reserved For Residents", "Spaces for residents"],
+        text: [
+          "Elegant residents' lounges and shared working spaces offer privacy, comfort and opportunities to connect.",
+          "Residents' lounges, shared working spaces and children's playrooms across the buildings.",
+        ],
+        alt: ["Spaces Reserved For Residents", "Spaces for residents"],
+      },
+      4: {
+        title: ["Movement Beyond The Ordinary", "Gyms and movement studios"],
+        text: [
+          "Curated movement studios, state-of-the-art fitness suites and one-on-one training suited to your routine.",
+          "Gyms and movement studios in the buildings, with in-residence personal training on request.",
+        ],
+        alt: ["Movement Beyond The Ordinary", "Gyms and movement studios"],
+      },
+      5: {
+        title: ["Everyday Living, Attentively Cared For.", "Everyday living, looked after"],
+        alt: ["Everyday Living, Attentively Cared For.", "Everyday living, looked after"],
+      },
+    },
+  },
+  interiors: {
+    slides: {
+      1: {
+        title: ["Finishes Of Distinction", "Finishes and kitchens"],
+        text: [SIEMENS_OLD, SIEMENS_NEW],
+        alt: [SIEMENS_OLD, "Finishes and kitchens"],
+      },
+      2: {
+        title: ["A Refined Material Palette", "Shared interiors"],
+        alt: ["A Refined Material Palette", "Shared interiors"],
+      },
+    },
+  },
+  about: {
+    paragraphs: {
+      0: {
+        text: [
+          "Established in Dubai in 2007, H&H is a developer and asset manager recognised for its commitment to exceptional craftsmanship, architectural integrity and enduring quality. Its distinguished portfolio includes collaborations with globally renowned names such as Four Seasons, Aman and Rosewood, alongside its own residential hospitality brand, Eden House. Through a carefully curated approach to development, H&H continues to create distinctive addresses that bring together design, quality and a refined way of living.",
+          "Established in Dubai in 2007, H&H is a developer and asset manager. Its portfolio includes projects with Four Seasons, Aman and Rosewood, alongside its own residential hospitality brand, Eden House.",
+        ],
+      },
+    },
+  },
+};
+
+export function sameCopy(a, b) {
+  const norm = (v) =>
+    String(v ?? "")
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  return norm(a) === norm(b);
+}
+
+function updateItem(item, rule) {
+  if (!item || typeof item !== "object") return item;
+  const { onlyIf, ...fields } = rule;
+  if (onlyIf && !Object.entries(onlyIf).every(([key, old]) => sameCopy(item[key], old))) return item;
+  let next = item;
+  for (const [key, [oldText, newText]] of Object.entries(fields)) {
+    if (sameCopy(item[key], oldText)) {
+      if (next === item) next = { ...item };
+      next[key] = newText;
+    }
+  }
+  return next;
+}
+
+/** The section's content with any still-old wording swapped for the new. */
+export function applyCopyUpdates(section, content) {
+  const fields = FIELDS[section];
+  const lists = LISTS[section];
+  if (!content || (!fields && !lists)) return content;
+  const next = { ...content };
+  for (const [key, [oldText, newText]] of Object.entries(fields ?? {})) {
+    if (sameCopy(next[key], oldText)) next[key] = newText;
+  }
+  for (const [key, byIndex] of Object.entries(lists ?? {})) {
+    if (!Array.isArray(next[key])) continue;
+    next[key] = next[key].map((item, i) => (byIndex[i] ? updateItem(item, byIndex[i]) : item));
+  }
+  return next;
+}
