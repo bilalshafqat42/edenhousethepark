@@ -153,14 +153,27 @@ ul { list-style: none; }
   font-family: var(--sans); font-weight: 400;
   font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
   border: 1px solid var(--caffe);
-  transition: background-color .3s ease, color .3s ease;
+  position: relative; isolation: isolate; overflow: hidden;
+  transition: color .5s cubic-bezier(.65, 0, .35, 1), border-color .5s cubic-bezier(.65, 0, .35, 1);
 }
-.btn--fill { background: var(--caffe); color: var(--natural); }
-.btn--fill:hover { background: var(--caffe-75); border-color: var(--caffe-75); }
-.btn--line { color: var(--caffe); }
-.btn--line:hover { background: var(--caffe); color: var(--natural); }
-.btn--light { border-color: var(--natural); color: var(--natural); }
-.btn--light:hover { background: var(--natural); color: var(--caffe); }
+/* Hover: a fill sweeps in from the left and back out to the right. Each
+   button sets its fill (--sweep) and text colour on hover. */
+.btn::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1;
+  background: var(--sweep, var(--caffe));
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform .5s cubic-bezier(.65, 0, .35, 1);
+}
+@media (hover: hover) {
+  .btn:hover::before { transform: scaleX(1); transform-origin: left center; }
+}
+.btn:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
+.btn--fill { background: var(--caffe); color: var(--natural); --sweep: var(--caffe-75); }
+.btn--fill:hover { border-color: var(--caffe-75); }
+.btn--line { color: var(--caffe); --sweep: var(--caffe); }
+.btn--line:hover { color: var(--natural); }
+.btn--light { border-color: var(--natural); color: var(--natural); --sweep: var(--natural); }
+.btn--light:hover { color: var(--caffe); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Optical centring for every button, tab and chip (measured from the
@@ -235,7 +248,8 @@ ul { list-style: none; }
   background: #373530; border-color: #373530;
   font-family: var(--sans); font-size: 11px; letter-spacing: .08em;
 }
-.header .btn:hover { background: var(--caffe-75); border-color: var(--caffe-75); }
+.header .btn { --sweep: var(--caffe-75); }
+.header .btn:hover { border-color: var(--caffe-75); }
 
 /* Split sections (floor plans): copy aligned to the page container,
    a render filling the other half of the screen to its edge. Same columns
@@ -293,7 +307,8 @@ ul { list-style: none; }
   border: 1px solid #fff; color: #fff; background: transparent;
   font-family: var(--sans); font-size: 11px; letter-spacing: .08em;
 }
-.hero__cta:hover { background: #fff; color: var(--caffe); }
+.hero__cta { --sweep: #fff; }
+.hero__cta:hover { color: var(--caffe); }
 
 /* Project overview. Figma: eyebrow Beausite 11, title Ivy Presto 40,
    body Beausite 16, figures Ivy Presto 28, labels Beausite 11, all centred */
@@ -615,7 +630,8 @@ html.eh-loading { overflow: hidden; }
 .register .display-46 { margin-bottom: var(--gap-lead); }
 .register .lead { max-width: 720px; margin: 0 auto var(--gap-actions); color: #fff; }
 .register__btn { min-width: 141px; border-color: #fff; color: #fff; background: transparent; }
-.register__btn:hover { background: #fff; color: var(--caffe); }
+.register__btn { --sweep: #fff; }
+.register__btn:hover { color: var(--caffe); }
 
 /* Enquiry pop-up (native <dialog>) holding the contact form */
 .enquiry {
