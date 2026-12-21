@@ -34,6 +34,9 @@ const FIELDS = {
   footer: {
     "privacy-label": ["Privacy Policy", "Privacy policy"],
     "manage-cookies-label": ["Manage Cookies", "Manage cookies"],
+    // December footer sample: DLD permit wording
+    "permit-label": ["Trakheesi permit no.", "DLD Permit No."],
+    "rera-label": ["RERA no.", "RERA Project No."],
   },
   hero: {
     // The one-line version from the review table also gets the line break.

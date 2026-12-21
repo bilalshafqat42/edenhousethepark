@@ -764,7 +764,7 @@ html.eh-loading { overflow: hidden; }
 .footer__legal a, .footer__legal .footer__link { font-size: 13px; color: var(--caffe-75); }
 .footer__legal .footer__link { line-height: 1.6; transition: color .3s ease; }
 .footer__legal .footer__link:hover { color: var(--caffe); text-decoration: underline; text-underline-offset: 4px; }
-/* Two columns: the permit's QR code with the Trakheesi and RERA numbers on
+/* Two columns: the permit's QR code with the DLD line and the numbers on
    the left, the copyright right-aligned on the right */
 .footer__base {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 40px;
@@ -772,8 +772,9 @@ html.eh-loading { overflow: hidden; }
   color: var(--caffe-75); font-size: 11px;
 }
 .footer__permit { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.footer__qr { display: block; flex: none; width: 72px; height: 72px; background: #fff; }
+.footer__qr { display: block; flex: none; box-sizing: border-box; width: 80px; height: 80px; padding: 4px; background: #fff; } /* white quiet zone so phones read it */
 .footer__numbers { display: grid; gap: 4px; line-height: 1.6; }
+.footer__num { white-space: nowrap; } /* a label stays with its number; lines break at the | */
 .footer__copyright { margin: 0; text-align: right; }
 /* 24px tall tap area without moving the line (WCAG 2.5.8) */
 .footer__link { font: inherit; color: inherit; cursor: pointer; padding: 4px 0; margin: -4px 0; }

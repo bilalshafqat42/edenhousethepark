@@ -75,7 +75,7 @@ export function SiteFooter({ c, home = false }) {
   // The permit line and QR code show only once they are filled in (never a placeholder)
   const permitNumber = realValue(plain(footer["permit-number"]));
   // The project's Madmoun QR code (public/images/footer) until one is uploaded in the panel
-  const permitQr = safeImageSrc(footer["permit-qr"], "/images/footer/eden-qr.svg");
+  const permitQr = safeImageSrc(footer["permit-qr"], "/images/footer/eden-qr.jpg");
   const reraNumber = realValue(plain(footer["rera-number"]));
 
   return (
@@ -129,7 +129,7 @@ export function SiteFooter({ c, home = false }) {
             })}
           </div>
         </div>
-        {/* Two columns: the permit's QR code with the Trakheesi and RERA numbers, then the copyright */}
+        {/* Two columns: the permit's QR code with the DLD line and the permit and RERA numbers, then the copyright */}
         <div className="footer__base fine">
           <div className="footer__permit">
             {permitQr && (
@@ -137,15 +137,20 @@ export function SiteFooter({ c, home = false }) {
                 className="footer__qr"
                 src={permitQr}
                 alt={plain(footer["permit-qr-alt"]) || (permitNumber ? `${plain(footer["permit-label"])} ${permitNumber}` : "")}
-                width={72}
-                height={72}
-                unoptimized={isSvg(permitQr)}
+                width={80}
+                height={80}
+                // Served as uploaded: re-compressing a QR code blurs its squares
+                unoptimized
               />
             )}
             {(permitNumber || reraNumber) && (
               <div className="footer__numbers">
-                {permitNumber && <p><InlineText value={footer["permit-label"]} /> {permitNumber}</p>}
-                {reraNumber && <p><InlineText value={footer["rera-label"]} /> {reraNumber}</p>}
+                {permitNumber && realValue(plain(footer["verified-text"])) && <p><InlineText value={footer["verified-text"]} /></p>}
+                <p>
+                  {permitNumber && <span className="footer__num"><InlineText value={footer["permit-label"]} /> {permitNumber}</span>}
+                  {permitNumber && reraNumber && <span className="footer__sep" aria-hidden="true"> | </span>}
+                  {reraNumber && <span className="footer__num"><InlineText value={footer["rera-label"]} /> {reraNumber}</span>}
+                </p>
               </div>
             )}
           </div>

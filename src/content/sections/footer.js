@@ -9,32 +9,39 @@ export const FOOTER_FIELDS = [
   /*
    * Trakheesi permit (replaces the old "permit-text" and "qr-text" fields,
    * whose defaults were placeholders). The permit line shows only once a
-   * number is filled in, and the QR code only once an image is uploaded.
+   * number is filled in. The QR code falls back to the bundled Madmoun code.
    */
-  { key: "permit-label", label: "Trakheesi permit: text before the number", type: "TEXT", defaultValue: "Trakheesi permit no." },
+  {
+    key: "verified-text",
+    label: "DLD verification line (above the permit number)",
+    type: "TEXT",
+    helperText: "Shown only once the permit number is filled in.",
+    defaultValue: "This listing has been verified by the Dubai Land Department.",
+  },
+  { key: "permit-label", label: "Trakheesi permit: text before the number", type: "TEXT", defaultValue: "DLD Permit No." },
   {
     key: "permit-number",
     label: "Trakheesi permit number",
     type: "TEXT",
-    helperText: "TO CONFIRM before launch. Blank: the permit line is hidden.",
-    defaultValue: "",
+    helperText: "Blank: the permit line and the DLD verification line are hidden.",
+    defaultValue: "677961",
   },
   {
     key: "permit-qr",
     label: "Permit QR code (Madmoun)",
     type: "IMAGE",
-    helperText: "The QR code issued with the permit, as a square PNG or SVG. Blank: the Eden House QR code built into the site is shown.",
+    helperText: "The QR code issued with the permit, as a square PNG, JPG or SVG. Blank: the Eden House QR code built into the site is shown.",
     defaultValue: "",
   },
   { key: "permit-qr-alt", label: "Permit QR code description (alt text)", type: "TEXT", defaultValue: "Madmoun QR code for the Trakheesi permit" },
-  // RERA registration, shown beside the QR code under the permit line.
-  { key: "rera-label", label: "RERA: text before the number", type: "TEXT", defaultValue: "RERA no." },
+  // RERA registration, shown after the permit number on the same line.
+  { key: "rera-label", label: "RERA: text before the number", type: "TEXT", defaultValue: "RERA Project No." },
   {
     key: "rera-number",
     label: "RERA number",
     type: "TEXT",
-    helperText: "Blank: the RERA line is hidden.",
-    defaultValue: "",
+    helperText: "Blank: the RERA number is hidden.",
+    defaultValue: "3382",
   },
   { key: "explore-heading", label: "Explore column heading", type: "TEXT", defaultValue: "Explore" },
   {

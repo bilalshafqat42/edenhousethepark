@@ -19,9 +19,10 @@ test("real values are kept, trimmed", () => {
   assert.equal(realValue(null), "");
 });
 
-test("the footer's permit number and QR code start blank, so nothing invented shows", () => {
+test("the footer carries the confirmed DLD permit and RERA numbers; the QR falls back to the bundled code", () => {
   const footer = buildDefaultsFromFields(SECTION_REGISTRY.footer.fields);
-  assert.equal(footer["permit-number"], "");
+  assert.equal(footer["permit-number"], "677961");
+  assert.equal(footer["rera-number"], "3382");
   assert.equal(footer["permit-qr"], "");
   assert.equal(footer["permit-text"], undefined, "the old placeholder field is gone");
 });

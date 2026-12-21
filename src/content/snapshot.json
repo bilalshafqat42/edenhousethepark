@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-21T10:50:57.164Z",
+ "generatedAt": "2026-12-21T12:41:49.937Z",
  "sections": {
   "navigation": [
    {
@@ -1190,15 +1190,21 @@
     "imageUrl": null
    },
    {
+    "key": "verified-text",
+    "type": "TEXT",
+    "value": "This listing has been verified by the Dubai Land Department.",
+    "imageUrl": null
+   },
+   {
     "key": "permit-label",
     "type": "TEXT",
-    "value": "Trakheesi permit no.",
+    "value": "DLD Permit No.",
     "imageUrl": null
    },
    {
     "key": "permit-number",
     "type": "TEXT",
-    "value": "",
+    "value": "677961",
     "imageUrl": null
    },
    {
@@ -1216,13 +1222,13 @@
    {
     "key": "rera-label",
     "type": "TEXT",
-    "value": "RERA no.",
+    "value": "RERA Project No.",
     "imageUrl": null
    },
    {
     "key": "rera-number",
     "type": "TEXT",
-    "value": "",
+    "value": "3382",
     "imageUrl": null
    },
    {
