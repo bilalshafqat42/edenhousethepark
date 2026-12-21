@@ -22,9 +22,11 @@ import {
 } from "@/lib/validation/edenLead";
 import { createWhatsAppLink } from "@/lib/whatsapp/createWhatsAppLink";
 import { newSubmissionId } from "@/lib/submission-id";
+import { CONSENT_EVENT, readConsent } from "@/lib/consent";
 
 import ChatMessage from "./ChatMessage";
 import {
+  AUTO_OPEN,
   BROKER_LINKS,
   BUDGET_BRACKETS,
   BUSINESS_HOURS,
@@ -392,6 +394,8 @@ export default function Chat({
 
   const isFirstRenderRef = useRef(true);
   const previousWidgetStateRef = useRef(WIDGET_STATE.CLOSED);
+  // Set once the visitor opens or closes the chat: it then never opens by itself
+  const visitorTouchedChatRef = useRef(false);
 
   const isOpen = widgetState !== WIDGET_STATE.CLOSED;
   const showComposer = TEXT_INPUT_STEPS.includes(chatStep);
@@ -496,13 +500,12 @@ export default function Chat({
     }
   }, [language, chatStep, fillProject, allStrings]);
 
+  // The launcher opens straight into the first question (Mövenpick steps)
   const handleToggleClick = useCallback(() => {
-    setWidgetState((currentState) => {
-      if (currentState === WIDGET_STATE.CLOSED) {
-        return WIDGET_STATE.INTRO;
-      }
-      return WIDGET_STATE.CLOSED;
-    });
+    visitorTouchedChatRef.current = true;
+    setWidgetState((currentState) =>
+      currentState === WIDGET_STATE.CLOSED ? WIDGET_STATE.CHAT : WIDGET_STATE.CLOSED,
+    );
   }, []);
 
   const openChat = useCallback(() => {
@@ -514,6 +517,7 @@ export default function Chat({
   }, []);
 
   const closeWidget = useCallback(() => {
+    visitorTouchedChatRef.current = true;
     if (
       introRef.current?.contains(document.activeElement) ||
       chatRef.current?.contains(document.activeElement)
@@ -587,9 +591,63 @@ export default function Chat({
   }, []);
 
   const handleTeaserClick = useCallback(() => {
+    visitorTouchedChatRef.current = true;
     setShowTeaser(false);
     setTeaserDismissed(true);
-    setWidgetState(WIDGET_STATE.INTRO);
+    setWidgetState(WIDGET_STATE.CHAT);
+  }, []);
+
+  /*
+   * Opens the chat by itself, once, AUTO_OPEN.delaySeconds after the page
+   * loads, or on a first visit after the cookie answer (never while the
+   * cookie bar is unanswered). Skipped when the visitor has already opened or
+   * closed it, while the loader is up, when another dialog or the menu is
+   * open, and while they are typing in a field. Focus does not move.
+   */
+  useEffect(() => {
+    let timer;
+
+    const open = () => {
+      const root = document.documentElement;
+      const active = document.activeElement;
+      const typing =
+        active instanceof HTMLElement &&
+        (active.matches("input, textarea, select") || active.isContentEditable);
+
+      if (root.classList.contains("eh-loading")) {
+        timer = window.setTimeout(open, 1000);
+        return;
+      }
+
+      if (
+        visitorTouchedChatRef.current ||
+        typing ||
+        document.querySelector("dialog[open], [aria-modal='true'], .mobile-menu.is-open")
+      ) {
+        return;
+      }
+
+      setShowTeaser(false);
+      setWidgetState((currentState) =>
+        currentState === WIDGET_STATE.CLOSED ? WIDGET_STATE.CHAT : currentState,
+      );
+    };
+
+    const start = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(open, AUTO_OPEN.delaySeconds * 1000);
+    };
+
+    if (readConsent()) {
+      start();
+    } else {
+      window.addEventListener(CONSENT_EVENT, start, { once: true });
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(CONSENT_EVENT, start);
+    };
   }, []);
 
   useLayoutEffect(() => {

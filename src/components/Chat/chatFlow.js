@@ -28,6 +28,15 @@ export const PINNED_PHONE_CALLING_CODES = {
   EG: "20",
 };
 
+/*
+ * The chat opens by itself this long after every page load (after the
+ * cookie answer on a first visit), straight into the first question, the
+ * same steps as the Mövenpick chat.
+ */
+export const AUTO_OPEN = {
+  delaySeconds: 6,
+};
+
 export const TEASER = {
   enabled: true,
   delaySeconds: 15,
