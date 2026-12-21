@@ -61,16 +61,17 @@ export default function MobileMenu({
         ref={panelRef}
         className={open ? "mobile-menu is-open" : "mobile-menu"}
         aria-label={menuLabel}
-        hidden={!open}
+        // Stays rendered so it can animate; closed, it is hidden in CSS and inert
+        inert={!open}
       >
         <ul>
           {links.map((item, i) => (
-            <li key={`${item.href}-${i}`}>
+            <li key={`${item.href}-${i}`} style={{ "--i": i }}>
               <a href={item.href} onClick={() => setOpen(false)}><InlineText value={item.label} inLink /></a>
             </li>
           ))}
         </ul>
-        <a href={ctaHref} className="btn btn--fill" data-enquire="callback" onClick={() => setOpen(false)}><InlineText value={ctaLabel} inLink /></a>
+        <a href={ctaHref} className="btn btn--fill" style={{ "--i": links.length }} data-enquire="callback" onClick={() => setOpen(false)}><InlineText value={ctaLabel} inLink /></a>
       </nav>
     </>
   );

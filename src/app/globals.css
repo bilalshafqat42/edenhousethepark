@@ -799,12 +799,31 @@ html.has-cookie-bar .cookie { display: block; }
   .menu-toggle__icon.is-open::before { transform: translateY(6px) rotate(45deg); }
   .menu-toggle__icon.is-open::after { transform: translateY(-6px) rotate(-45deg); }
   .nav { gap: 12px; }
-  .mobile-menu.is-open {
+  /* Closed: rolled up and hidden (visibility waits for the roll-up to end).
+     Open: unrolls from the header, then the links rise in one by one. */
+  .mobile-menu {
     display: block;
     position: absolute; top: 100%; left: 0; right: 0;
     padding: 12px var(--gutter) 32px;
     background: var(--natural); border-bottom: 1px solid var(--line);
     max-height: calc(100dvh - 100%); overflow-y: auto;
+    visibility: hidden; pointer-events: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .45s cubic-bezier(.65, 0, .35, 1), visibility 0s linear .45s;
+  }
+  .mobile-menu.is-open {
+    visibility: visible; pointer-events: auto;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path .6s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  }
+  .mobile-menu li, .mobile-menu .btn {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .2s ease, transform .3s ease;
+  }
+  .mobile-menu.is-open li, .mobile-menu.is-open .btn {
+    opacity: 1; transform: none;
+    transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: calc(.12s + var(--i, 0) * .05s);
   }
   .mobile-menu li { border-bottom: 1px solid var(--line); }
   .mobile-menu li a {
