@@ -37,6 +37,9 @@ const FIELDS = {
     // December footer sample: DLD permit wording
     "permit-label": ["Trakheesi permit no.", "DLD Permit No."],
     "rera-label": ["RERA no.", "RERA Project No."],
+    // Confirmed numbers: a panel field saved blank shows them; a typed number wins
+    "permit-number": ["", "677961"],
+    "rera-number": ["", "3382"],
   },
   hero: {
     // The one-line version from the review table also gets the line break.
