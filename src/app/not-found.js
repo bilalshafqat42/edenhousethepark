@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import InlineText from "@/components/InlineText";
 import { SubPageFrame } from "@/components/Legal/LegalPage";
+import { StatusLogo, StatusRise } from "@/components/StatusPage";
 import { readSections } from "@/lib/page-content";
 import { plainTextValues } from "@/lib/inline-text";
 
@@ -16,13 +17,15 @@ export default async function NotFound() {
 
   return (
     <SubPageFrame>
-      <main id="main" className="section about legal-main">
-        <div className="container">
-          <h1 className="h2"><InlineText value={page.title} /></h1>
-          <p className="lead legal-body"><InlineText value={page.body} /></p>
-          <div className="not-found__actions">
+      <main id="main" className="section about legal-main status not-found">
+        <div className="container status__inner">
+          <StatusLogo />
+          <StatusRise step={0} as="p" className="status__code">404</StatusRise>
+          <StatusRise step={1} as="h1" className="h2"><InlineText value={page.title} /></StatusRise>
+          <StatusRise step={2} as="p" className="lead legal-body"><InlineText value={page.body} /></StatusRise>
+          <StatusRise step={3} className="not-found__actions">
             <Link href="/" className="btn btn--line"><InlineText value={page["home-label"]} inLink /></Link>
-          </div>
+          </StatusRise>
         </div>
       </main>
     </SubPageFrame>

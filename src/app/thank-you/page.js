@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import AutoDownload from "@/components/AutoDownload";
 import InlineText from "@/components/InlineText";
 import { SubPageFrame } from "@/components/Legal/LegalPage";
+import { StatusLogo, StatusRise } from "@/components/StatusPage";
 import { bundledDownload } from "@/lib/bundled-download";
 import { readSections } from "@/lib/page-content";
 import { plainTextValues } from "@/lib/inline-text";
@@ -43,20 +44,21 @@ export default async function ThankYou({ searchParams }) {
 
   return (
     <SubPageFrame>
-      <main id="main" className="section about legal-main thank-you">
-        <div className="container">
-          <h1 className="h2"><InlineText value={page.title} /></h1>
-          <p className="lead legal-body"><InlineText value={page.body} /></p>
-          {fileHref && <p className="lead legal-body thank-you__file"><InlineText value={page[wanted.text]} /></p>}
+      <main id="main" className="section about legal-main status thank-you">
+        <div className="container status__inner">
+          <StatusLogo />
+          <StatusRise step={0} as="h1" className="h2"><InlineText value={page.title} /></StatusRise>
+          <StatusRise step={1} as="p" className="lead legal-body"><InlineText value={page.body} /></StatusRise>
+          {fileHref && <StatusRise step={2} as="p" className="lead legal-body thank-you__file"><InlineText value={page[wanted.text]} /></StatusRise>}
           {fileHref && <AutoDownload href={fileHref} />}
-          <div className="not-found__actions btn-row">
+          <StatusRise step={3} className="not-found__actions btn-row">
             {fileHref && (
               <a href={fileHref} className="btn btn--fill" download>
                 <InlineText value={page[wanted.label]} inLink />
               </a>
             )}
             <Link href="/" className="btn btn--line"><InlineText value={page["home-label"]} inLink /></Link>
-          </div>
+          </StatusRise>
         </div>
       </main>
     </SubPageFrame>
