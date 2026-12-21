@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
+import { LOGO_PATH } from "@/components/Loader/logo-path";
 import InlineText from "@/components/InlineText";
 import { gsap } from "@/lib/gsap";
 
@@ -21,7 +23,8 @@ import { gsap } from "@/lib/gsap";
  */
 const PURPOSE = /^[a-z-]{1,40}$/;
 
-export default function EnquiryDialog({ buttonLabel, title, formContent, closeLabel = "Close" }) {
+export default function EnquiryDialog({ buttonLabel, title, eyebrow, intro, pointsTitle, points, sideImage, formContent, closeLabel = "Close" }) {
+  const pointList = (Array.isArray(points) ? points : []).map((p) => p?.text).filter(Boolean);
   const dialogRef = useRef(null);
   const panelRef = useRef(null);
   const openerRef = useRef(null);
@@ -131,11 +134,28 @@ export default function EnquiryDialog({ buttonLabel, title, formContent, closeLa
         onClick={(e) => { if (e.target === e.currentTarget) close(); }}
       >
         <div className="enquiry__panel" ref={panelRef}>
-          <button type="button" className="enquiry__close" onClick={close} aria-label={closeLabel}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
-          </button>
-          <h2 className="display-40 enquiry__title" id="enquiry-title"><InlineText value={heading} /></h2>
-          <ContactForm key={formKey} content={formContent} purpose={purpose} />
+          {/* Wide screens: the hero image, darkened, with the logo and what the visitor receives */}
+          <aside className="enquiry__side">
+            {sideImage && <Image src={sideImage} alt="" fill sizes="420px" className="enquiry__side-img" />}
+            <svg className="enquiry__logo" viewBox="0 0 140 100" role="img" aria-label="Eden House The Park"><path d={LOGO_PATH} /></svg>
+            {(pointsTitle || pointList.length > 0) && (
+              <div className="enquiry__points">
+                {pointsTitle && <p className="enquiry__points-title"><InlineText value={pointsTitle} /></p>}
+                <ul>
+                  {pointList.map((text, i) => <li key={i}><InlineText value={text} /></li>)}
+                </ul>
+              </div>
+            )}
+          </aside>
+          <div className="enquiry__main">
+            <button type="button" className="enquiry__close" onClick={close} aria-label={closeLabel}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+            </button>
+            {eyebrow && <p className="eyebrow enquiry__eyebrow"><InlineText value={eyebrow} /></p>}
+            <h2 className="display-40 enquiry__title" id="enquiry-title"><InlineText value={heading} /></h2>
+            {intro && <p className="body-sm enquiry__intro"><InlineText value={intro} /></p>}
+            <ContactForm key={formKey} content={formContent} purpose={purpose} />
+          </div>
         </div>
       </dialog>
     </>

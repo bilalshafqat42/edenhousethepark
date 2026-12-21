@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-18T08:10:07.733Z",
+ "generatedAt": "2026-12-21T10:41:44.002Z",
  "sections": {
   "navigation": [
    {
@@ -962,6 +962,39 @@
     "type": "TEXT",
     "value": "Register your interest",
     "imageUrl": null
+   },
+   {
+    "key": "form-eyebrow",
+    "type": "TEXT",
+    "value": "Eden House The Park",
+    "imageUrl": null
+   },
+   {
+    "key": "form-intro",
+    "type": "TEXT",
+    "value": "Receive the brochure, floor plans and price list.",
+    "imageUrl": null
+   },
+   {
+    "key": "form-points-title",
+    "type": "TEXT",
+    "value": "What you will receive",
+    "imageUrl": null
+   },
+   {
+    "key": "form-points",
+    "type": "LIST",
+    "items": [
+     {
+      "text": "The full brochure and floor plans"
+     },
+     {
+      "text": "Current availability and price list"
+     },
+     {
+      "text": "A call or WhatsApp from our sales team"
+     }
+    ]
    },
    {
     "key": "details",

@@ -162,24 +162,28 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
         <label className="label" htmlFor="f-lastName"><InlineText value={content["last-name-label"]} inLink /></label>
         <input type="text" autoComplete="family-name" maxLength={100} {...bind("lastName")} />
       </div>
-      <div className={fieldClass("role")}>
-        <label className="label" htmlFor="f-role"><InlineText value={content["role-label"]} inLink /></label>
-        <select {...bind("role")}>
-          <option value="" disabled hidden></option>
+      <fieldset className={"choices" + (errors.includes("role") ? " has-error" : "")} aria-invalid={errors.includes("role") || undefined}>
+        <legend className="label"><InlineText value={content["role-label"]} inLink /></legend>
+        <div className="choice-list">
           {roleOptions.map((option, i) => (
-            <option key={i}>{option}</option>
+            <label key={i} className="choice">
+              <input type="radio" name="role" value={option} checked={values.role === option} onChange={update} />
+              <span>{option}</span>
+            </label>
           ))}
-        </select>
-      </div>
-      <div className={fieldClass("residence")}>
-        <label className="label" htmlFor="f-residence"><InlineText value={content["residence-label"]} inLink /></label>
-        <select {...bind("residence")}>
-          <option value="" disabled hidden></option>
+        </div>
+      </fieldset>
+      <fieldset className={"choices" + (errors.includes("residence") ? " has-error" : "")} aria-invalid={errors.includes("residence") || undefined}>
+        <legend className="label"><InlineText value={content["residence-label"]} inLink /></legend>
+        <div className="choice-list">
           {residenceOptions.map((option, i) => (
-            <option key={i}>{option}</option>
+            <label key={i} className="choice">
+              <input type="radio" name="residence" value={option} checked={values.residence === option} onChange={update} />
+              <span>{option}</span>
+            </label>
           ))}
-        </select>
-      </div>
+        </div>
+      </fieldset>
       <div
         className={fieldClass("phone", "field--phone") + (focused === "countryCode" ? " is-active" : "")}
       >
@@ -225,8 +229,9 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
       )}
 
       <div className="form__actions">
-        <button type="submit" className="btn btn--fill" disabled={status === "sending"}>
+        <button type="submit" className="btn btn--fill form__submit" disabled={status === "sending"}>
           <InlineText value={content["submit-label"]} inLink />
+          <svg className="form__arrow" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4" /></svg>
         </button>
       </div>
     </form>

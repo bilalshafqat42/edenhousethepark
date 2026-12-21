@@ -391,7 +391,7 @@ export default async function Home() {
             <p className="eyebrow" data-reveal="eyebrow"><InlineText value={contact.eyebrow} /></p>
             <h2 className="display-46" id="register-title" data-reveal="heading"><InlineText value={contact.heading} /></h2>
             <p className="lead" data-reveal="body"><InlineText value={contact.intro} /></p>
-            <EnquiryDialog buttonLabel={contact["button-label"]} title={contact["form-title"]} formContent={c.contactForm} closeLabel={ui["close-label"]} />
+            <EnquiryDialog buttonLabel={contact["button-label"]} title={contact["form-title"]} eyebrow={contact["form-eyebrow"]} intro={contact["form-intro"]} pointsTitle={contact["form-points-title"]} points={contact["form-points"]} sideImage={safeImageSrc(hero.image, HERO_IMAGE_FALLBACK)} formContent={c.contactForm} closeLabel={ui["close-label"]} />
           </div>
         </section>
       </main>

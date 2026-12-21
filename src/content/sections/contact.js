@@ -23,6 +23,32 @@ export const CONTACT_FIELDS = [
   },
   { key: "button-label", label: "Button label (opens the enquiry form)", type: "TEXT", defaultValue: "Enquire Now" },
   { key: "form-title", label: "Enquiry pop-up heading", type: "TEXT", defaultValue: "Register your interest" },
+  { key: "form-eyebrow", label: "Enquiry pop-up small heading", type: "TEXT", defaultValue: "Eden House The Park" },
+  {
+    key: "form-intro",
+    label: "Enquiry pop-up text (under the heading)",
+    type: "TEXT",
+    defaultValue: "Receive the brochure, floor plans and price list.",
+  },
+  {
+    key: "form-points-title",
+    label: "Enquiry pop-up side panel heading",
+    type: "TEXT",
+    helperText: "On the dark side panel (wide screens only), over the hero image.",
+    defaultValue: "What you will receive",
+  },
+  {
+    key: "form-points",
+    label: "Enquiry pop-up side panel list",
+    type: "LIST",
+    itemLabel: "Point",
+    itemFields: [{ key: "text", label: "Point", type: "TEXT" }],
+    defaultValue: [
+      { text: "The full brochure and floor plans" },
+      { text: "Current availability and price list" },
+      { text: "A call or WhatsApp from our sales team" },
+    ],
+  },
   {
     key: "details",
     label: "Contact details",
