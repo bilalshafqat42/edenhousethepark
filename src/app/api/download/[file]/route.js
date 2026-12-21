@@ -1,3 +1,7 @@
+import { createReadStream } from "node:fs";
+import { Readable } from "node:stream";
+
+import { bundledDownload } from "@/lib/bundled-download";
 import { readSection } from "@/lib/page-content";
 import { LEAD_COOKIE_NAME } from "@/lib/lead-route";
 import { imageHosts } from "@/lib/safe-url";
@@ -9,7 +13,8 @@ import { DOWNLOADS, downloadFilename, downloadSource } from "@/lib/thank-you";
  * in the panel as a file download (not opened in a tab), so the thank-you
  * page can start it on its own. Only for a visitor whose enquiry was
  * delivered (the eh-lead cookie); anyone else is sent to the enquiry form.
- * The file is fetched from this site or an allowed media host only.
+ * The file is fetched from this site or an allowed media host only. With no
+ * file in the panel, the copy bundled with the site (/downloads) is sent.
  */
 export const dynamic = "force-dynamic";
 
@@ -28,7 +33,18 @@ export async function GET(request, { params }) {
   const brochure = await readSection("brochure");
   const source = downloadSource(brochure[wanted.url], getSiteUrl(), imageHosts());
   if (!source) {
-    return new Response("This file is not available yet.", { status: 404, headers: NO_INDEX });
+    const bundled = await bundledDownload(file);
+    if (!bundled) return new Response("This file is not available yet.", { status: 404, headers: NO_INDEX });
+    return new Response(Readable.toWeb(createReadStream(bundled.path)), {
+      status: 200,
+      headers: {
+        ...NO_INDEX,
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="${downloadFilename(file, null)}"`,
+        "Content-Length": String(bundled.size),
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
   }
 
   let upstream;

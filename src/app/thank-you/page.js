@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import AutoDownload from "@/components/AutoDownload";
 import InlineText from "@/components/InlineText";
 import { SubPageFrame } from "@/components/Legal/LegalPage";
+import { bundledDownload } from "@/lib/bundled-download";
 import { readSections } from "@/lib/page-content";
 import { plainTextValues } from "@/lib/inline-text";
 import { LEAD_COOKIE_NAME } from "@/lib/lead-route";
@@ -36,7 +37,9 @@ export default async function ThankYou({ searchParams }) {
   const purpose = typeof params?.download === "string" && Object.hasOwn(DOWNLOADS, params.download) ? params.download : "";
   const wanted = purpose ? DOWNLOADS[purpose] : null;
   const unlocked = jar.get(LEAD_COOKIE_NAME)?.value === "1";
-  const fileHref = wanted && unlocked && safeHref(brochure[wanted.url], "") ? downloadHref(purpose) : "";
+  // The panel's file, else the copy bundled with the site.
+  const hasFile = wanted && unlocked && (safeHref(brochure[wanted.url], "") || (await bundledDownload(purpose)));
+  const fileHref = hasFile ? downloadHref(purpose) : "";
 
   return (
     <SubPageFrame>
