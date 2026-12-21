@@ -772,7 +772,7 @@ html.eh-loading { overflow: hidden; }
   color: var(--caffe-75); font-size: 11px;
 }
 .footer__permit { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.footer__qr { display: block; flex: none; box-sizing: border-box; width: 80px; height: 80px; padding: 4px; background: #fff; } /* white quiet zone so phones read it */
+.footer__qr { display: block; flex: none; box-sizing: border-box; width: 50px; height: 50px; padding: 3px; background: #fff; } /* white quiet zone so phones read it */
 .footer__numbers { display: grid; gap: 4px; line-height: 1.6; }
 .footer__num { white-space: nowrap; } /* a label stays with its number; lines break at the | */
 .footer__copyright { margin: 0; text-align: right; }

@@ -137,8 +137,8 @@ export function SiteFooter({ c, home = false }) {
                 className="footer__qr"
                 src={permitQr}
                 alt={plain(footer["permit-qr-alt"]) || (permitNumber ? `${plain(footer["permit-label"])} ${permitNumber}` : "")}
-                width={80}
-                height={80}
+                width={50}
+                height={50}
                 // Served as uploaded: re-compressing a QR code blurs its squares
                 unoptimized
               />
