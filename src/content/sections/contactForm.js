@@ -5,7 +5,9 @@
  */
 export const CONTACT_FORM_FIELDS = [
   { key: "first-name-label", label: "First name field", type: "TEXT", defaultValue: "First Name" },
+  { key: "first-name-placeholder", label: "First name, hint inside the box", type: "TEXT", defaultValue: "Enter your first name" },
   { key: "last-name-label", label: "Last name field", type: "TEXT", defaultValue: "Last Name" },
+  { key: "last-name-placeholder", label: "Last name, hint inside the box", type: "TEXT", defaultValue: "Enter your last name" },
   { key: "role-label", label: "'I'm a' field", type: "TEXT", defaultValue: "I'm a" },
   {
     key: "role-options",
@@ -27,6 +29,13 @@ export const CONTACT_FORM_FIELDS = [
     defaultValue: [{ label: "2 Bedroom" }, { label: "3 Bedroom" }, { label: "4 Bedroom" }],
   },
   { key: "phone-label", label: "Mobile phone field", type: "TEXT", defaultValue: "Mobile Phone" },
+  {
+    key: "phone-placeholder",
+    label: "Mobile phone, hint inside the box",
+    type: "TEXT",
+    helperText: "Used only when the chosen country has no sample number; known countries show a sample mobile number (e.g. 50 123 4567 for +971).",
+    defaultValue: "Mobile number",
+  },
   { key: "country-code-label", label: "Country code list, name read by screen readers", type: "TEXT", defaultValue: "Country code" },
   {
     key: "country-codes",
@@ -38,6 +47,7 @@ export const CONTACT_FORM_FIELDS = [
     defaultValue: ["+971", "+966", "+974", "+965", "+973", "+968", "+44", "+1", "+91"].map((code) => ({ code })),
   },
   { key: "email-label", label: "Email field", type: "TEXT", defaultValue: "Email" },
+  { key: "email-placeholder", label: "Email, hint inside the box", type: "TEXT", defaultValue: "name@example.com" },
   {
     key: "consent-text",
     label: "Consent text next to the tick box",

@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-21T10:41:44.002Z",
+ "generatedAt": "2026-12-21T10:50:57.164Z",
  "sections": {
   "navigation": [
    {
@@ -1026,9 +1026,21 @@
     "imageUrl": null
    },
    {
+    "key": "first-name-placeholder",
+    "type": "TEXT",
+    "value": "Enter your first name",
+    "imageUrl": null
+   },
+   {
     "key": "last-name-label",
     "type": "TEXT",
     "value": "Last Name",
+    "imageUrl": null
+   },
+   {
+    "key": "last-name-placeholder",
+    "type": "TEXT",
+    "value": "Enter your last name",
     "imageUrl": null
    },
    {
@@ -1077,6 +1089,12 @@
     "imageUrl": null
    },
    {
+    "key": "phone-placeholder",
+    "type": "TEXT",
+    "value": "Mobile number",
+    "imageUrl": null
+   },
+   {
     "key": "country-code-label",
     "type": "TEXT",
     "value": "Country code",
@@ -1119,6 +1137,12 @@
     "key": "email-label",
     "type": "TEXT",
     "value": "Email",
+    "imageUrl": null
+   },
+   {
+    "key": "email-placeholder",
+    "type": "TEXT",
+    "value": "name@example.com",
     "imageUrl": null
    },
    {

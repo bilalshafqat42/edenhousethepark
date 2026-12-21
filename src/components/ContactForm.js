@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { thankYouHref } from "@/lib/thank-you";
 import InlineText from "@/components/InlineText";
 import { toPlainText } from "@/lib/inline-text";
 import { newSubmissionId } from "@/lib/submission-id";
+import { flagEmoji, phoneCountry } from "@/lib/phone-countries";
 
 const REQUIRED = ["firstName", "lastName", "role", "residence", "phone", "email", "consent"];
 
@@ -138,6 +140,9 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
     "aria-invalid": errors.includes(name) || undefined,
   });
 
+  const hint = (key) => toPlainText(String(content[key] ?? "")).trim() || undefined;
+  const country = phoneCountry(values.countryCode);
+
   if (status === "sent") {
     return (
       <div className="form__done" role="status">
@@ -156,11 +161,11 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
       </div>
       <div className={fieldClass("firstName")}>
         <label className="label" htmlFor="f-firstName"><InlineText value={content["first-name-label"]} inLink /></label>
-        <input type="text" autoComplete="given-name" maxLength={100} {...bind("firstName")} />
+        <input type="text" autoComplete="given-name" maxLength={100} placeholder={hint("first-name-placeholder")} {...bind("firstName")} />
       </div>
       <div className={fieldClass("lastName")}>
         <label className="label" htmlFor="f-lastName"><InlineText value={content["last-name-label"]} inLink /></label>
-        <input type="text" autoComplete="family-name" maxLength={100} {...bind("lastName")} />
+        <input type="text" autoComplete="family-name" maxLength={100} placeholder={hint("last-name-placeholder")} {...bind("lastName")} />
       </div>
       <fieldset className={"choices" + (errors.includes("role") ? " has-error" : "")} aria-invalid={errors.includes("role") || undefined}>
         <legend className="label"><InlineText value={content["role-label"]} inLink /></legend>
@@ -189,6 +194,12 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
       >
         <label className="label" htmlFor="f-phone"><InlineText value={content["phone-label"]} inLink /></label>
         <div className="phone">
+          <div className="country">
+            {/* What the closed list shows: the flag image and the code */}
+            <span className="country__value" aria-hidden="true">
+              {country && <Image src={country.flag} alt="" width={21} height={14} unoptimized />}
+              {values.countryCode}
+            </span>
           <select
             name="countryCode"
             aria-label={toPlainText(content["country-code-label"] ?? "")}
@@ -197,16 +208,18 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
             onFocus={() => setFocused("countryCode")}
             onBlur={() => setFocused(null)}
           >
-            {codes.map((code) => (
-              <option key={code}>{code}</option>
-            ))}
+            {codes.map((code) => {
+              const emoji = flagEmoji(phoneCountry(code)?.iso);
+              return <option key={code} value={code}>{emoji ? `${emoji} ${code}` : code}</option>;
+            })}
           </select>
-          <input type="tel" autoComplete="tel-national" inputMode="tel" {...bind("phone")} />
+          </div>
+          <input type="tel" autoComplete="tel-national" inputMode="tel" placeholder={country?.example ?? hint("phone-placeholder")} {...bind("phone")} />
         </div>
       </div>
       <div className={fieldClass("email")}>
         <label className="label" htmlFor="f-email"><InlineText value={content["email-label"]} inLink /></label>
-        <input type="email" autoComplete="email" maxLength={254} {...bind("email")} />
+        <input type="email" autoComplete="email" maxLength={254} placeholder={hint("email-placeholder")} {...bind("email")} />
       </div>
 
       <label className={"consent fine" + (errors.includes("consent") ? " has-error" : "")}>
