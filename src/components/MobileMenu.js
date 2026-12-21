@@ -9,6 +9,7 @@ export default function MobileMenu({
   links,
   ctaLabel,
   ctaHref = "#contact",
+  enquire = true,
   menuLabel = "Menu",
   openLabel = "Open menu",
   closeLabel = "Close menu",
@@ -71,7 +72,7 @@ export default function MobileMenu({
             </li>
           ))}
         </ul>
-        <a href={ctaHref} className="btn btn--fill" style={{ "--i": links.length }} data-enquire="callback" onClick={() => setOpen(false)}><InlineText value={ctaLabel} inLink /></a>
+        <a href={ctaHref} className="btn btn--fill" style={{ "--i": links.length }} {...(enquire ? { "data-enquire": "callback" } : {})} onClick={() => setOpen(false)}><InlineText value={ctaLabel} inLink /></a>
       </nav>
     </>
   );
