@@ -1793,55 +1793,11 @@ export default function Chat({
               }
             >
               {/*
-               * Google Translate-style icon — two overlapping chips, one
-               * per script, rather than text that changes with the
-               * current language. Recognizable at a glance regardless of
-               * which language is currently active.
+               * Google Translate-style icon (two overlapping chips, "A" and
+               * "ع"), drawn in CSS so the button holds no visible text that
+               * its name ("Switch to Arabic") would have to repeat (WCAG 2.5.3).
                */}
-              <svg
-                viewBox="0 0 22 20"
-                width="20"
-                height="18"
-                aria-hidden="true"
-              >
-                <rect
-                  x="1"
-                  y="1"
-                  width="13"
-                  height="13"
-                  fill="#E2E4DE"
-                />
-                <text
-                  x="7.5"
-                  y="8"
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize="7.5"
-                  fontWeight="700"
-                  fill="#373530"
-                  fontFamily="Beausite Classic"
-                >
-                  A
-                </text>
-                <rect
-                  x="8"
-                  y="6"
-                  width="13"
-                  height="13"
-                  fill="#373530"
-                />
-                <text
-                  x="14.5"
-                  y="13"
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize="8"
-                  fontWeight="700"
-                  fill="#F3F1EA"
-                >
-                  ع
-                </text>
-              </svg>
+              <span className={styles.langIcon} aria-hidden="true" />
             </button>
 
             <button
@@ -1981,7 +1937,9 @@ export default function Chat({
         onClick={handleToggleClick}
         onMouseEnter={handleToggleMouseEnter}
         onMouseLeave={handleToggleMouseLeave}
-        aria-label={isOpen ? strings.minimiseChatAria : strings.openChatAria}
+        // Closed, its name is its hover label ("Talk to Us"), the words a
+        // voice-control user sees and says (WCAG 2.5.3)
+        aria-label={isOpen ? strings.minimiseChatAria : strings.toggleHoverLabel || strings.openChatAria}
         aria-expanded={isOpen}
       >
         {/* Shown only on hover while closed; left out while open so the
