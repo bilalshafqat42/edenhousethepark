@@ -1984,9 +1984,13 @@ export default function Chat({
         aria-label={isOpen ? strings.minimiseChatAria : strings.openChatAria}
         aria-expanded={isOpen}
       >
-        <span className={styles.toggleLabel} aria-hidden="true">
-          {strings.toggleHoverLabel}
-        </span>
+        {/* Shown only on hover while closed; left out while open so the
+            button's name ("Minimise chat") matches its content (WCAG 2.5.3) */}
+        {!isOpen && (
+          <span className={styles.toggleLabel} aria-hidden="true">
+            {strings.toggleHoverLabel}
+          </span>
+        )}
 
         <span
           ref={toggleVisualRef}
