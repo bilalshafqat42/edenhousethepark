@@ -23,8 +23,12 @@ import {
 import { createWhatsAppLink } from "@/lib/whatsapp/createWhatsAppLink";
 import { newSubmissionId } from "@/lib/submission-id";
 import { CONSENT_EVENT, readConsent } from "@/lib/consent";
+import { trackEvent } from "@/lib/analytics";
+import { captureCampaignTracking, trackingFields } from "@/lib/campaign-tracking";
+import { detectPhoneCountry } from "@/lib/phone-country";
 
 import ChatMessage from "./ChatMessage";
+import PhoneTextInput from "./PhoneTextInput";
 import {
   AUTO_OPEN,
   BROKER_LINKS,
@@ -53,6 +57,25 @@ import {
 
 // A failure whose message the server wrote for the visitor.
 class ServerMessageError extends Error {}
+
+/*
+ * The phone library, once PhoneField has loaded it (the same module, so no
+ * second download). Until then only the pinned countries' calling codes are
+ * known, which is enough for the "+code" fix in PhoneTextInput.
+ */
+let phoneLibrary = null;
+
+function callingCodeFor(country) {
+  if (PINNED_PHONE_CALLING_CODES[country]) return PINNED_PHONE_CALLING_CODES[country];
+  try {
+    return phoneLibrary?.getCountryCallingCode(country) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+// sessionStorage key: the teaser has been shown in this visit.
+const TEASER_SEEN_KEY = "eh-chat-teaser-seen";
 import styles from "./Chat.module.css";
 
 /*
@@ -71,7 +94,6 @@ const TOGGLE_HOVER_SCALE = 1;
 
 const WIDGET_STATE = {
   CLOSED: "closed",
-  INTRO: "intro",
   CHAT: "chat",
 };
 
@@ -303,7 +325,6 @@ function withLabels(items, group, copy) {
  * defaults in chatFlow.js.
  */
 export default function Chat({
-  agentPhoto = "/images/agent/avatar.webp",
   agentPhotoSquare = "/images/agent/avatar-square.webp",
   projectName: projectNameProp = PROJECT_NAME,
   projectShortName: projectShortNameProp = PROJECT_SHORT_NAME,
@@ -381,15 +402,20 @@ export default function Chat({
 
   const [showTeaser, setShowTeaser] = useState(false);
   const [teaserDismissed, setTeaserDismissed] = useState(false);
+  const [teaserLeaving, setTeaserLeaving] = useState(false);
 
-  const introRef = useRef(null);
+  /* The country the visitor picked in the phone field (null = the detected default). */
+  const [phoneCountry, setPhoneCountry] = useState(null);
+  /* The visitor's country from Cloudflare (/api/visitor-country), or null. */
+  const [ipCountry, setIpCountry] = useState(null);
+  const countryRequestedRef = useRef(false);
+
   const chatRef = useRef(null);
   const messageListRef = useRef(null);
 
   const toggleButtonRef = useRef(null);
   const toggleVisualRef = useRef(null);
 
-  const textUsButtonRef = useRef(null);
   const messageInputRef = useRef(null);
 
   const isFirstRenderRef = useRef(true);
@@ -503,25 +529,18 @@ export default function Chat({
   // The launcher opens straight into the first question (Mövenpick steps)
   const handleToggleClick = useCallback(() => {
     visitorTouchedChatRef.current = true;
-    setWidgetState((currentState) =>
-      currentState === WIDGET_STATE.CLOSED ? WIDGET_STATE.CHAT : WIDGET_STATE.CLOSED,
-    );
-  }, []);
-
-  const openChat = useCallback(() => {
-    if (textUsButtonRef.current === document.activeElement) {
-      textUsButtonRef.current.blur();
-    }
-
-    setWidgetState(WIDGET_STATE.CHAT);
+    setWidgetState((currentState) => {
+      if (currentState === WIDGET_STATE.CLOSED) {
+        trackEvent("chat_open", { trigger: "toggle_button" });
+        return WIDGET_STATE.CHAT;
+      }
+      return WIDGET_STATE.CLOSED;
+    });
   }, []);
 
   const closeWidget = useCallback(() => {
     visitorTouchedChatRef.current = true;
-    if (
-      introRef.current?.contains(document.activeElement) ||
-      chatRef.current?.contains(document.activeElement)
-    ) {
+    if (chatRef.current?.contains(document.activeElement)) {
       document.activeElement instanceof HTMLElement &&
         document.activeElement.blur();
     }
@@ -557,7 +576,23 @@ export default function Chat({
       return undefined;
     }
 
-    const revealTeaser = () => setShowTeaser(true);
+    // Once per visit: not again after a reload in the same tab.
+    try {
+      if (window.sessionStorage.getItem(TEASER_SEEN_KEY)) {
+        return undefined;
+      }
+    } catch {
+      // Storage blocked (private mode): the teaser simply shows as usual.
+    }
+
+    const revealTeaser = () => {
+      setShowTeaser(true);
+      try {
+        window.sessionStorage.setItem(TEASER_SEEN_KEY, "1");
+      } catch {
+        // See above.
+      }
+    };
 
     const timer = window.setTimeout(revealTeaser, teaser.delaySeconds * 1000);
 
@@ -584,6 +619,27 @@ export default function Chat({
     };
   }, [isOpen, teaserDismissed, teaser.enabled, teaser.delaySeconds, teaser.scrollPercent]);
 
+  // The teaser leaves by itself after TEASER.visibleSeconds (fades out first).
+  useEffect(() => {
+    if (!showTeaser) {
+      return undefined;
+    }
+
+    let removeTimer;
+    const timer = window.setTimeout(() => {
+      setTeaserLeaving(true);
+      removeTimer = window.setTimeout(() => {
+        setShowTeaser(false);
+        setTeaserDismissed(true);
+      }, 320);
+    }, (teaser.visibleSeconds ?? TEASER.visibleSeconds) * 1000);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(removeTimer);
+    };
+  }, [showTeaser, teaser.visibleSeconds]);
+
   const dismissTeaser = useCallback((event) => {
     event.stopPropagation();
     setShowTeaser(false);
@@ -592,6 +648,7 @@ export default function Chat({
 
   const handleTeaserClick = useCallback(() => {
     visitorTouchedChatRef.current = true;
+    trackEvent("chat_open", { trigger: "teaser_button" });
     setShowTeaser(false);
     setTeaserDismissed(true);
     setWidgetState(WIDGET_STATE.CHAT);
@@ -628,6 +685,7 @@ export default function Chat({
       }
 
       setShowTeaser(false);
+      trackEvent("chat_open", { trigger: "auto_open" });
       setWidgetState((currentState) =>
         currentState === WIDGET_STATE.CLOSED ? WIDGET_STATE.CHAT : currentState,
       );
@@ -650,6 +708,51 @@ export default function Chat({
     };
   }, []);
 
+  /*
+   * At the phone step, the phone library (already being loaded by
+   * PhoneField) also gives the calling code of a non-pinned country.
+   */
+  const [, setPhoneLibraryReady] = useState(false);
+
+  useEffect(() => {
+    if (chatStep !== CHAT_STEP.PHONE || phoneLibrary) return undefined;
+    let cancelled = false;
+    import("react-phone-number-input/max")
+      .then((module) => {
+        phoneLibrary = module;
+        if (!cancelled) setPhoneLibraryReady(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [chatStep]);
+
+  /*
+   * The visitor's country (Cloudflare's CF-IPCountry, via a same-origin
+   * route), asked once the chat first opens so it is ready by the phone
+   * step. If it fails or is slow, the phone step uses the device time zone
+   * and language instead (see detectPhoneCountry).
+   */
+  useEffect(() => {
+    if (!isOpen || countryRequestedRef.current) {
+      return undefined;
+    }
+
+    countryRequestedRef.current = true;
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 2500);
+
+    fetch("/api/visitor-country", { cache: "no-store", signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => setIpCountry(data?.country ?? null))
+      .catch(() => {})
+      .finally(() => window.clearTimeout(timer));
+
+    return undefined;
+  }, [isOpen]);
+
   useLayoutEffect(() => {
     const previousWidgetState = previousWidgetStateRef.current;
 
@@ -657,11 +760,6 @@ export default function Chat({
 
     if (isFirstRenderRef.current) {
       isFirstRenderRef.current = false;
-      return;
-    }
-
-    if (widgetState === WIDGET_STATE.INTRO) {
-      textUsButtonRef.current?.focus();
       return;
     }
 
@@ -712,10 +810,9 @@ export default function Chat({
 
   useGSAP(
     () => {
-      const intro = introRef.current;
       const chat = chatRef.current;
 
-      if (!intro || !chat) {
+      if (!chat) {
         return undefined;
       }
 
@@ -723,19 +820,11 @@ export default function Chat({
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      const showIntro = widgetState === WIDGET_STATE.INTRO;
       const showChat = widgetState === WIDGET_STATE.CHAT;
 
-      gsap.killTweensOf([intro, chat]);
+      gsap.killTweensOf(chat);
 
       if (reduceMotion) {
-        gsap.set(intro, {
-          display: showIntro ? "flex" : "none",
-          autoAlpha: showIntro ? 1 : 0,
-          y: 0,
-          scale: 1,
-        });
-
         gsap.set(chat, {
           display: showChat ? "flex" : "none",
           autoAlpha: showChat ? 1 : 0,
@@ -752,40 +841,7 @@ export default function Chat({
         },
       });
 
-      if (showIntro) {
-        gsap.set(chat, {
-          display: "none",
-          autoAlpha: 0,
-        });
-
-        gsap.set(intro, {
-          display: "flex",
-        });
-
-        timeline.fromTo(
-          intro,
-          {
-            autoAlpha: 0,
-            y: 24,
-            scale: 0.96,
-          },
-          {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.42,
-          },
-        );
-
-        return () => timeline.kill();
-      }
-
       if (showChat) {
-        gsap.set(intro, {
-          display: "none",
-          autoAlpha: 0,
-        });
-
         gsap.set(chat, {
           display: "flex",
         });
@@ -809,14 +865,14 @@ export default function Chat({
       }
 
       timeline
-        .to([intro, chat], {
+        .to(chat, {
           autoAlpha: 0,
           y: 16,
           scale: 0.96,
           duration: 0.3,
           ease: "power2.in",
         })
-        .set([intro, chat], {
+        .set(chat, {
           display: "none",
         });
 
@@ -1005,14 +1061,6 @@ export default function Chat({
     setFieldError("");
   }, []);
 
-  const handleConsentChange = useCallback((event) => {
-    setLeadData((currentData) => ({
-      ...currentData,
-      consent: event.target.checked,
-    }));
-    setFieldError("");
-  }, []);
-
   const handlePhoneValueChange = useCallback((value) => {
     setLeadData((currentData) => ({
       ...currentData,
@@ -1022,6 +1070,7 @@ export default function Chat({
   }, []);
 
   const handlePinnedCountrySelect = useCallback((countryCode) => {
+    setPhoneCountry(countryCode);
     setLeadData((currentData) => ({
       ...currentData,
       phone: `+${PINNED_PHONE_CALLING_CODES[countryCode]}`,
@@ -1030,11 +1079,6 @@ export default function Chat({
   }, []);
 
   const continueWithPhone = useCallback(async () => {
-    if (!leadData.consent) {
-      setFieldError(strings.consentError);
-      return;
-    }
-
     /*
      * The same libphonenumber mobile check the Contact forms use. The old
      * "+ and 7 to 15 digits" pattern let through numbers no carrier
@@ -1045,12 +1089,20 @@ export default function Chat({
       return;
     }
 
+    /*
+     * There is no tick box: the "By continuing, you agree to be contacted"
+     * line is shown above this button, so pressing Continue is the
+     * agreement. The lead route refuses a chat lead unless consent is true,
+     * so it is recorded here, at the moment of agreement.
+     */
+    setLeadData((currentData) => ({ ...currentData, consent: true }));
+
     appendMessage({ type: "visitor", text: leadData.phone });
     setFieldError("");
 
     appendMessage({ text: strings.emailQuestion });
     setChatStep(CHAT_STEP.EMAIL);
-  }, [appendMessage, leadData.consent, leadData.phone, strings]);
+  }, [appendMessage, leadData.phone, strings]);
 
   // Synchronous lock: the mobile check below is async, so a double tap on
   // Continue could otherwise append the number to the chat twice.
@@ -1108,6 +1160,10 @@ export default function Chat({
             email: lead.email,
             consent: lead.consent,
             submissionId: lead.submissionId,
+            // Marks the lead as a chat enquiry for the panel, Zapier and the CRM
+            form_source: "chat",
+            // UTM, click-ID and landing-page fields, so a chat lead keeps its campaign
+            ...trackingFields(captureCampaignTracking()),
             pageUrl: window.location.href,
             submittedAt: new Date().toISOString(),
           }),
@@ -1134,6 +1190,8 @@ export default function Chat({
           `EHP-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
 
         setReference(returnedReference);
+        // Counts the chat enquiry as a conversion (Google Ads, GA4)
+        trackEvent("contact_submit", { form_source: "chat" });
 
         const variant = getCloseVariant(
           lead.searchStage,
@@ -1416,6 +1474,9 @@ export default function Chat({
     </div>
   );
 
+  const defaultPhoneCountry = detectPhoneCountry(ipCountry, DEFAULT_PHONE_COUNTRY);
+  const selectedCallingCode = callingCodeFor(phoneCountry ?? defaultPhoneCountry);
+
   const renderPhoneStep = () => (
     <div className={styles.phoneCard}>
       <div className={styles.pinnedCountries}>
@@ -1431,26 +1492,25 @@ export default function Chat({
         ))}
       </div>
 
+      {/* dir="ltr" in both languages: digits and cursor run left to right. */}
       <PhoneField
         className={styles.phoneInput}
+        dir="ltr"
+        containerComponentProps={{ dir: "ltr" }}
         international
-        defaultCountry={DEFAULT_PHONE_COUNTRY}
+        defaultCountry={defaultPhoneCountry}
         placeholder={strings.phonePlaceholder}
         aria-label={strings.phonePlaceholder}
         value={leadData.phone}
         onChange={handlePhoneValueChange}
+        onCountryChange={(country) => setPhoneCountry(country ?? null)}
+        /* Cursor to the end on focus or tap; digits typed before the "+code"
+           keep the selected country (PhoneTextInput, phone-keep-code.js). */
+        inputComponent={PhoneTextInput}
+        numberInputProps={{ "data-calling-code": selectedCallingCode }}
       />
 
-      <label className={styles.consentInlineRow}>
-        <input
-          type="checkbox"
-          className={styles.consentCheckbox}
-          checked={leadData.consent}
-          onChange={handleConsentChange}
-        />
-
-        <span className={styles.consentText}>{strings.consentText}</span>
-      </label>
+      <p className={styles.consentText}>{strings.consentText}</p>
 
       <button
         type="button"
@@ -1497,6 +1557,7 @@ export default function Chat({
                     href={callUrl || undefined}
                     aria-disabled={!callUrl}
                     className={styles.primaryButton}
+                    onClick={() => trackEvent("call_click", { location: "chat_widget_talk_now" })}
                   >
                     {strings.callButtonLabel}
                   </a>
@@ -1508,6 +1569,7 @@ export default function Chat({
                     rel="noopener noreferrer"
                     aria-disabled={!closeWhatsappUrl}
                     className={styles.whatsappButton}
+                    onClick={() => trackEvent("whatsapp_click", { location: "chat_widget_talk_now" })}
                   >
                     {strings.whatsappButtonLabel}
                   </a>
@@ -1573,6 +1635,7 @@ export default function Chat({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.whatsappButton}
+                onClick={() => trackEvent("whatsapp_click", { location: "chat_widget_schedule" })}
               >
                 {strings.scheduleWhatsappLabel}
               </a>
@@ -1594,6 +1657,7 @@ export default function Chat({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.whatsappButton}
+                onClick={() => trackEvent("whatsapp_click", { location: "chat_widget_nurture" })}
               >
                 {isBroker
                   ? strings.nurtureWhatsappLabelBroker
@@ -1703,48 +1767,6 @@ export default function Chat({
 
   return (
     <div className={styles.widget}>
-      <div
-        ref={introRef}
-        className={styles.introCard}
-        aria-hidden={widgetState !== WIDGET_STATE.INTRO}
-        inert={widgetState !== WIDGET_STATE.INTRO}
-      >
-        <div className={styles.introPhotoWrapper}>
-          <Image
-            src={agentPhoto}
-            alt={strings.agentName}
-            fill
-            sizes="320px"
-            className={styles.introPhoto}
-          />
-
-          <div className={styles.introPhotoOverlay} aria-hidden="true" />
-
-          {isOnline ? (
-            <span className={styles.onlineBadge}>
-              <span className={styles.onlineDot} aria-hidden="true" />
-              {strings.onlineBadge}
-            </span>
-          ) : null}
-
-          <div className={styles.introContent}>
-            <p className={styles.introTitle}>{strings.introTitle}</p>
-
-            <p className={styles.introSubtitle}>{strings.introSubtitle}</p>
-
-            <button
-              ref={textUsButtonRef}
-              type="button"
-              className={styles.textUsButton}
-              onClick={openChat}
-              tabIndex={widgetState === WIDGET_STATE.INTRO ? 0 : -1}
-            >
-              {strings.textUsButton}
-            </button>
-          </div>
-        </div>
-      </div>
-
       <div
         ref={chatRef}
         className={styles.chatPanel}
@@ -1909,7 +1931,11 @@ export default function Chat({
       </div>
 
       {showTeaser && !isOpen ? (
-        <div className={styles.teaserBubble} dir={isRtl ? "rtl" : "ltr"}>
+        <div
+          className={styles.teaserBubble}
+          dir={isRtl ? "rtl" : "ltr"}
+          data-leaving={teaserLeaving || undefined}
+        >
           <button
             type="button"
             className={styles.teaserDismiss}

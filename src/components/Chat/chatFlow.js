@@ -41,6 +41,8 @@ export const TEASER = {
   enabled: true,
   delaySeconds: 15,
   scrollPercent: 40,
+  // Shown once per visit, then it fades away by itself after this long
+  visibleSeconds: 8,
   text: {
     en: "Want the {{project_short}} project's payment plan?",
     ar: "هل تريد الاطلاع على خطة الدفع لمشروع {{project_short}}؟",
@@ -51,7 +53,7 @@ export const BUSINESS_HOURS = {
   timezone: "Asia/Dubai",
   workdays: [1, 2, 3, 4, 5],
   day_start: "09:00",
-  day_end: "18:00",
+  day_end: "17:00",
 };
 
 export const ROLES = [
@@ -144,7 +146,7 @@ export const BUTTON_ORDER_BY_STAGE = {
 
 export const SLOT_WINDOWS = [
   { id: "morning", start: "10:00", end: "12:00", durationHours: 2 },
-  { id: "afternoon", start: "16:00", end: "18:00", durationHours: 2 },
+  { id: "afternoon", start: "15:00", end: "17:00", durationHours: 2 },
 ];
 
 export const BROKER_LINKS = [
@@ -194,11 +196,10 @@ export const STRINGS = {
     minimiseChatAria: "Minimise chat",
     toggleHoverLabel: "Talk to Us",
 
-    // Greetings from the Eden House copy deck (items 95 and 96): floor
-    // plans, not prices.
-    greetingTitle: "Hi there, thanks for visiting {{project_name}} by Refine.",
+    // Opening lines from the Refine chat flow guide (Mövenpick chat, 4 Dec 2026)
+    greetingTitle: "Hi there, welcome to {{project_name}} by Refine!",
     greetingSubtitle:
-      "Answer a few quick questions and I'll get you the floor plans, the payment plan and a direct line to our team.",
+      "Answer a few quick questions and I'll get you prices, the payment plan, and a direct line to our team, takes under a minute.",
 
     roleQuestion: "I'm here as a…",
 
@@ -251,7 +252,7 @@ export const STRINGS = {
     whatsappButtonLabel: "💬 WhatsApp",
 
     scheduleText:
-      "Our experts are back Mon–Fri, 9 AM–6 PM. When should we call you?",
+      "Our experts are back Mon–Fri, 9:00–17:00 (Dubai time). When should we call you?",
     slotTodayLabel: "Today",
     slotTomorrowLabel: "Tomorrow",
     slotAnytimeLabel: "Anytime",
@@ -293,9 +294,9 @@ export const STRINGS = {
     minimiseChatAria: "تصغير المحادثة",
     toggleHoverLabel: "تحدث معنا",
 
-    greetingTitle: "مرحباً، شكراً لزيارتك {{project_name}} من Refine.",
+    greetingTitle: "مرحباً، أهلاً بك في {{project_name}} من Refine!",
     greetingSubtitle:
-      "أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا.",
+      "أجب عن بضعة أسئلة سريعة وسأزودك بالأسعار وخطة الدفع وخط تواصل مباشر مع فريقنا، في أقل من دقيقة.",
 
     roleQuestion: "أنا هنا بصفتي…",
 
@@ -346,7 +347,7 @@ export const STRINGS = {
     whatsappButtonLabel: "💬 واتساب",
 
     scheduleText:
-      "خبراؤنا متاحون من الاثنين إلى الجمعة، من 9 صباحاً حتى 6 مساءً. متى نتصل بك؟",
+      "خبراؤنا متاحون من الاثنين إلى الجمعة، من 9:00 حتى 17:00 (بتوقيت دبي). متى نتصل بك؟",
     slotTodayLabel: "اليوم",
     slotTomorrowLabel: "غداً",
     slotAnytimeLabel: "أي وقت",

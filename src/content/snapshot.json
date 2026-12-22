@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-21T12:41:49.937Z",
+ "generatedAt": "2026-12-22T05:51:31.121Z",
  "sections": {
   "navigation": [
    {
@@ -1603,13 +1603,13 @@
    {
     "key": "greetingTitle",
     "type": "TEXT",
-    "value": "Hi there, thanks for visiting {{project_name}} by Refine.",
+    "value": "Hi there, welcome to {{project_name}} by Refine!",
     "imageUrl": null
    },
    {
     "key": "greetingSubtitle",
     "type": "TEXT",
-    "value": "Answer a few quick questions and I'll get you the floor plans, the payment plan and a direct line to our team.",
+    "value": "Answer a few quick questions and I'll get you prices, the payment plan, and a direct line to our team, takes under a minute.",
     "imageUrl": null
    },
    {
@@ -1813,7 +1813,7 @@
    {
     "key": "scheduleText",
     "type": "TEXT",
-    "value": "Our experts are back Mon–Fri, 9 AM–6 PM. When should we call you?",
+    "value": "Our experts are back Mon–Fri, 9:00–17:00 (Dubai time). When should we call you?",
     "imageUrl": null
    },
    {
@@ -2139,13 +2139,13 @@
    {
     "key": "greetingTitle",
     "type": "TEXT",
-    "value": "مرحباً، شكراً لزيارتك {{project_name}} من Refine.",
+    "value": "مرحباً، أهلاً بك في {{project_name}} من Refine!",
     "imageUrl": null
    },
    {
     "key": "greetingSubtitle",
     "type": "TEXT",
-    "value": "أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا.",
+    "value": "أجب عن بضعة أسئلة سريعة وسأزودك بالأسعار وخطة الدفع وخط تواصل مباشر مع فريقنا، في أقل من دقيقة.",
     "imageUrl": null
    },
    {
@@ -2349,7 +2349,7 @@
    {
     "key": "scheduleText",
     "type": "TEXT",
-    "value": "خبراؤنا متاحون من الاثنين إلى الجمعة، من 9 صباحاً حتى 6 مساءً. متى نتصل بك؟",
+    "value": "خبراؤنا متاحون من الاثنين إلى الجمعة، من 9:00 حتى 17:00 (بتوقيت دبي). متى نتصل بك؟",
     "imageUrl": null
    },
    {

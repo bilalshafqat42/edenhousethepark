@@ -1116,6 +1116,18 @@
   animation: teaserPop 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Leaves by itself after TEASER.visibleSeconds */
+.teaserBubble[data-leaving] {
+  animation: teaserOut 300ms ease forwards;
+}
+
+@keyframes teaserOut {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
 @keyframes teaserPop {
   from {
     opacity: 0;
@@ -1382,8 +1394,9 @@
   text-align: right;
 }
 
+/* Phone digits run left to right in Arabic too (the field is dir="ltr") */
 .chatPanel[dir="rtl"] .phoneInput :global(.PhoneInputInput) {
-  text-align: right;
+  text-align: left;
 }
 
 .chatPanel[dir="rtl"] .phoneCard .continueButton {

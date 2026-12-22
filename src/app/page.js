@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Chat from "@/components/Chat";
+// The chat loads on the visitor's first scroll, tap or key press (LazyChat)
+import LazyChat from "@/components/Chat/LazyChat";
 import CookieNotice from "@/components/CookieNotice";
 import FloorPlans from "@/components/FloorPlans";
 import InlineText from "@/components/InlineText";
@@ -355,7 +356,7 @@ export default async function Home() {
 
       <SiteFooter c={c} home />
 
-      <Chat {...chatProps(c)} />
+      <LazyChat {...chatProps(c)} />
       <CookieNotice content={c.cookies} />
       <Motion />
     </>
