@@ -86,7 +86,7 @@ test("chat source: no consent tick box, no intro card, chat lead marked and coun
   assert.match(source("src/lib/analytics.js"), /allowsAnalytics\(readConsent\(\)\)/);
 });
 
-test("chat uses Refine's main line and sales WhatsApp by default", () => {
-  assert.equal(DEFAULT_CALL_NUMBER, "+97143300299");
-  assert.equal(DEFAULT_WHATSAPP_NUMBER, "971569902501");
+test("chat keeps Eden's own numbers, not Mövenpick's", () => {
+  assert.equal(DEFAULT_CALL_NUMBER, "+97144230167");
+  assert.equal(DEFAULT_WHATSAPP_NUMBER, "");
 });

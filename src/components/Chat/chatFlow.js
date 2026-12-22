@@ -7,11 +7,12 @@ export const HEADER_SUBTITLE = { en: "by Refine", ar: "من Refine" };
 export const PROJECT_NAME = "Eden House The Park";
 export const PROJECT_SHORT_NAME = "Eden House The Park";
 
-// Refine's main line and sales WhatsApp, the same as the Mövenpick chat.
-// The Chat Widget panel fields, or NEXT_PUBLIC_CALL_NUMBER /
-// NEXT_PUBLIC_WHATSAPP_NUMBER, override them.
-export const DEFAULT_CALL_NUMBER = "+97143300299";
-export const DEFAULT_WHATSAPP_NUMBER = "971569902501";
+// The call number is the one published in the page's contact section.
+// WhatsApp is left blank until sales confirms it: Chat.js hides or
+// disables the WhatsApp buttons when it is empty. Either can be set
+// with NEXT_PUBLIC_CALL_NUMBER / NEXT_PUBLIC_WHATSAPP_NUMBER.
+export const DEFAULT_CALL_NUMBER = "+97144230167";
+export const DEFAULT_WHATSAPP_NUMBER = "";
 
 export const DEFAULT_PHONE_COUNTRY = "AE";
 export const PINNED_PHONE_COUNTRIES = ["AE", "SA", "RU", "GB", "IN", "EG"];
