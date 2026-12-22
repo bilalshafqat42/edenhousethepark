@@ -6,7 +6,7 @@ import { countryFromLanguages, normaliseCountry, pickPhoneCountry } from "@/lib/
 import { headerCountry } from "@/lib/visitor-country";
 import { initialTrackingData, trackingFields } from "@/lib/campaign-tracking";
 import { applyCopyUpdates } from "@/lib/copy-updates";
-import { AUTO_OPEN, BUSINESS_HOURS, SLOT_WINDOWS, STRINGS, TEASER } from "@/components/Chat/chatFlow";
+import { AUTO_OPEN, BUSINESS_HOURS, DEFAULT_CALL_NUMBER, DEFAULT_WHATSAPP_NUMBER, SLOT_WINDOWS, STRINGS, TEASER } from "@/components/Chat/chatFlow";
 
 const source = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
@@ -50,7 +50,9 @@ test("guide timings and office hours: opens after 6s, teaser 15s or 40%, gone af
 
 test("guide opening lines, with the project name filled in from the panel", () => {
   assert.equal(STRINGS.en.greetingTitle, "Hi there, welcome to {{project_name}} by Refine!");
-  assert.match(STRINGS.en.greetingSubtitle, /prices, the payment plan/);
+  assert.match(STRINGS.en.greetingSubtitle, /the floor plans, the payment plan/);
+  assert.doesNotMatch(STRINGS.en.greetingSubtitle, /prices/);
+  assert.match(STRINGS.ar.greetingSubtitle, /بالمخططات/);
   assert.match(STRINGS.en.scheduleText, /9:00–17:00 \(Dubai time\)/);
   assert.match(STRINGS.en.consentText, /^By continuing, you agree to be contacted/);
 });
@@ -82,4 +84,9 @@ test("chat source: no consent tick box, no intro card, chat lead marked and coun
   assert.match(source("src/app/page.js"), /<LazyChat /);
   // Tracking only after "Accept" on the cookie bar
   assert.match(source("src/lib/analytics.js"), /allowsAnalytics\(readConsent\(\)\)/);
+});
+
+test("chat uses Refine's main line and sales WhatsApp by default", () => {
+  assert.equal(DEFAULT_CALL_NUMBER, "+97143300299");
+  assert.equal(DEFAULT_WHATSAPP_NUMBER, "971569902501");
 });

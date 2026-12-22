@@ -1,4 +1,4 @@
-import { BROKER_LINKS, DEFAULT_CALL_NUMBER, PROJECT_NAME, PROJECT_SHORT_NAME, TEASER } from "@/components/Chat/chatFlow";
+import { BROKER_LINKS, DEFAULT_CALL_NUMBER, DEFAULT_WHATSAPP_NUMBER, PROJECT_NAME, PROJECT_SHORT_NAME, TEASER } from "@/components/Chat/chatFlow";
 
 /*
  * The chat widget's settings: photos, project name, contact numbers, the
@@ -39,14 +39,14 @@ export const CHAT_AGENT_FIELDS = [
     key: "call-number",
     label: "'Call now' number",
     type: "TEXT",
-    helperText: `International format, e.g. +97144230167. Blank: ${DEFAULT_CALL_NUMBER}.`,
+    helperText: `International format, e.g. +97143300299. Blank: ${DEFAULT_CALL_NUMBER} (Refine main line).`,
     defaultValue: "",
   },
   {
     key: "whatsapp-number",
     label: "WhatsApp number",
     type: "TEXT",
-    helperText: "International format, e.g. +971501234567. Blank: the WhatsApp buttons are hidden until a number is set.",
+    helperText: `International format, e.g. +971501234567. Blank: +${DEFAULT_WHATSAPP_NUMBER} (Refine sales WhatsApp).`,
     defaultValue: "",
   },
   { key: "teaser-enabled", label: "Show the teaser bubble", type: "BOOLEAN", defaultValue: TEASER.enabled ? "true" : "false" },

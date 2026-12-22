@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-22T05:51:31.121Z",
+ "generatedAt": "2026-12-22T11:24:49.220Z",
  "sections": {
   "navigation": [
    {
@@ -1609,7 +1609,7 @@
    {
     "key": "greetingSubtitle",
     "type": "TEXT",
-    "value": "Answer a few quick questions and I'll get you prices, the payment plan, and a direct line to our team, takes under a minute.",
+    "value": "Answer a few quick questions and I'll get you the floor plans, the payment plan, and a direct line to our team, takes under a minute.",
     "imageUrl": null
    },
    {
@@ -2145,7 +2145,7 @@
    {
     "key": "greetingSubtitle",
     "type": "TEXT",
-    "value": "أجب عن بضعة أسئلة سريعة وسأزودك بالأسعار وخطة الدفع وخط تواصل مباشر مع فريقنا، في أقل من دقيقة.",
+    "value": "أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا، في أقل من دقيقة.",
     "imageUrl": null
    },
    {
