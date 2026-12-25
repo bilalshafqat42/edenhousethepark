@@ -240,7 +240,7 @@ ul { list-style: none; }
 .mobile-menu { display: none; }
 .nav__links { display: flex; gap: 26px; }
 .nav__links a {
-  font-family: var(--sans); font-size: 11px; line-height: 14px; letter-spacing: .08em;
+  font-family: var(--sans); font-size: 13px; line-height: 14px; letter-spacing: .08em;
   color: #696864; transition: color .3s ease;
   /* A 26px tall tap area (WCAG 2.5.8); inline padding does not move the line */
   padding-block: 6px;
