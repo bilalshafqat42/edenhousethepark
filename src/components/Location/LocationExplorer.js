@@ -264,7 +264,7 @@ export default function LocationExplorer({ content, children }) {
         </ul>
 
         <div className="btn-row location__actions">
-          <button type="button" className="btn btn--line" onClick={resetView}>
+          <button type="button" className="btn btn--fill" onClick={resetView}>
             <InlineText value={content?.["reset-label"]} inLink />
           </button>
           <a className="btn btn--line" href={directionsUrl(PROJECT)} target="_blank" rel="noopener noreferrer">
