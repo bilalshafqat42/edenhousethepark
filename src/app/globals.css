@@ -1131,17 +1131,17 @@ html.has-cookie-bar .cookie { display: block; }
   .footer__partners { grid-area: partners; }
 }
 
-/* Gallery slides on phones: 30% taller than the desktop shape (December 2026) */
+/* Phones: every gallery and carousel image in one 4:5 shape (December 2026) */
 @media (max-width: 600px) {
-  .place__slide { aspect-ratio: 761 / 879; }
+  .place__slide { aspect-ratio: 4 / 5; }
 }
 
-/* Amenities images on phones: 50% taller than the desktop shape (December 2026) */
+/* Amenities images on phones: 4:5, like the galleries */
 @media (max-width: 600px) {
-  .amenity__img { aspect-ratio: 596 / 564; }
+  .amenity__img { aspect-ratio: 4 / 5; }
 }
 
-/* Interiors gallery on phones: another 30% taller (December 2026) */
+/* Interiors gallery on phones: 4:5, like the others */
 @media (max-width: 600px) {
-  .interiors .place__slide { aspect-ratio: 761 / 1143; }
+  .interiors .place__slide { aspect-ratio: 4 / 5; }
 }
