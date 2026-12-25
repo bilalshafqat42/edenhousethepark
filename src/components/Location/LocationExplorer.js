@@ -141,8 +141,12 @@ export default function LocationExplorer({ content, children }) {
         homeRef.current = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
 
         if (PROJECT.coords) {
-          const el = markerElement({ name: PROJECT.name }, "project");
-          new mapboxgl.Marker(markerOptions(el, "right")).setLngLat(PROJECT.coords).addTo(map);
+          // The project itself: the Eden House logo, centred on its position
+          const el = document.createElement("div");
+          el.className = "map-marker map-marker--logo";
+          el.setAttribute("aria-hidden", "true");
+          el.innerHTML = '<img src="/logo/eden-house-black.svg" alt="" width="638" height="458">';
+          new mapboxgl.Marker({ element: el, anchor: "center" }).setLngLat(PROJECT.coords).addTo(map);
         }
         for (const place of PLACES) {
           const el = markerElement(place, "place");
