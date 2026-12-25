@@ -110,3 +110,15 @@ test("the chat header no longer shows 'by Refine', even when the panel still has
   assert.equal(applyCopyUpdates("chatTextAr", { headerSubtitle: "من Refine" }).headerSubtitle, "");
   assert.equal(chatTextFromContent({ headerSubtitle: "" }, "en").headerSubtitle, "");
 });
+
+test("the online badge is in sentence case, even when the panel has 'We Are Online'", () => {
+  assert.equal(STRINGS.en.onlineBadge, "We are online");
+  assert.equal(applyCopyUpdates("chatTextEn", { onlineBadge: "We Are Online" }).onlineBadge, "We are online");
+});
+
+test("chat buttons and labels are in sentence case, panel copies included", () => {
+  const out = applyCopyUpdates("chatTextEn", { tryAgain: "Try Again", startNewEnquiry: "Start New Enquiry", "option-unit-3br": "3 Bedroom" });
+  assert.equal(out.tryAgain, "Try again");
+  assert.equal(out.startNewEnquiry, "Start new enquiry");
+  assert.equal(out["option-unit-3br"], "Three-bedroom");
+});

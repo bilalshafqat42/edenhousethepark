@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T10:05:54.542Z",
+ "generatedAt": "2026-12-25T10:10:17.149Z",
  "sections": {
   "navigation": [
    {
@@ -1549,7 +1549,7 @@
    {
     "key": "onlineBadge",
     "type": "TEXT",
-    "value": "We Are Online",
+    "value": "We are online",
     "imageUrl": null
    },
    {
@@ -1561,19 +1561,19 @@
    {
     "key": "introTitle",
     "type": "TEXT",
-    "value": "Reach Out To Us",
+    "value": "Reach out to us",
     "imageUrl": null
    },
    {
     "key": "introSubtitle",
     "type": "TEXT",
-    "value": "Let Us Know How We Can Help You",
+    "value": "Let us know how we can help you",
     "imageUrl": null
    },
    {
     "key": "textUsButton",
     "type": "TEXT",
-    "value": "Text Us",
+    "value": "Text us",
     "imageUrl": null
    },
    {
@@ -1597,7 +1597,7 @@
    {
     "key": "toggleHoverLabel",
     "type": "TEXT",
-    "value": "Talk to Us",
+    "value": "Talk to us",
     "imageUrl": null
    },
    {
@@ -1879,13 +1879,13 @@
    {
     "key": "startNewEnquiry",
     "type": "TEXT",
-    "value": "Start New Enquiry",
+    "value": "Start new enquiry",
     "imageUrl": null
    },
    {
     "key": "errorTitle",
     "type": "TEXT",
-    "value": "Submission Not Completed",
+    "value": "Submission not completed",
     "imageUrl": null
    },
    {
@@ -1897,13 +1897,13 @@
    {
     "key": "tryAgain",
     "type": "TEXT",
-    "value": "Try Again",
+    "value": "Try again",
     "imageUrl": null
    },
    {
     "key": "editDetails",
     "type": "TEXT",
-    "value": "Edit Details",
+    "value": "Edit details",
     "imageUrl": null
    },
    {
@@ -1927,13 +1927,13 @@
    {
     "key": "metaBot",
     "type": "TEXT",
-    "value": "Refine • Just Now",
+    "value": "Refine • Just now",
     "imageUrl": null
    },
    {
     "key": "metaVisitor",
     "type": "TEXT",
-    "value": "You • Just Now",
+    "value": "You • Just now",
     "imageUrl": null
    },
    {
@@ -1999,19 +1999,19 @@
    {
     "key": "option-unit-2br",
     "type": "TEXT",
-    "value": "2 Bedroom",
+    "value": "Two-bedroom",
     "imageUrl": null
    },
    {
     "key": "option-unit-3br",
     "type": "TEXT",
-    "value": "3 Bedroom",
+    "value": "Three-bedroom",
     "imageUrl": null
    },
    {
     "key": "option-unit-4br",
     "type": "TEXT",
-    "value": "4 Bedroom",
+    "value": "Four-bedroom",
     "imageUrl": null
    },
    {
@@ -2035,7 +2035,7 @@
    {
     "key": "option-budget-3m-plus",
     "type": "TEXT",
-    "value": "AED 3M and Above",
+    "value": "AED 3M and above",
     "imageUrl": null
    },
    {

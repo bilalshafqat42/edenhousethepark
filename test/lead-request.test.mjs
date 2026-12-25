@@ -97,7 +97,7 @@ test("every bedroom choice on the site is accepted from the form and the chat, 4
   // The chat's answer labels are panel fields too, in both languages
   const en = buildDefaultsFromFields(SECTION_REGISTRY.chatTextEn.fields);
   const ar = buildDefaultsFromFields(SECTION_REGISTRY.chatTextAr.fields);
-  assert.equal(en["option-unit-4br"], "4 Bedroom");
+  assert.equal(en["option-unit-4br"], "Four-bedroom");
   assert.ok(ar["option-unit-4br"]);
 });
 

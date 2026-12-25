@@ -102,9 +102,9 @@ export const SEARCH_STAGES = [
 
 // Eden House The Park has two-, three- and four-bedroom homes.
 export const UNIT_TYPES = [
-  { id: "2br", label: { en: "2 Bedroom", ar: "غرفتا نوم" } },
-  { id: "3br", label: { en: "3 Bedroom", ar: "ثلاث غرف نوم" } },
-  { id: "4br", label: { en: "4 Bedroom", ar: "أربع غرف نوم" } },
+  { id: "2br", label: { en: "Two-bedroom", ar: "غرفتا نوم" } },
+  { id: "3br", label: { en: "Three-bedroom", ar: "ثلاث غرف نوم" } },
+  { id: "4br", label: { en: "Four-bedroom", ar: "أربع غرف نوم" } },
 ];
 
 export const BUDGET_BRACKETS = [
@@ -116,7 +116,7 @@ export const BUDGET_BRACKETS = [
   { id: "2m_3m", label: { en: "AED 2M – AED 3M", ar: "2–3 ملايين درهم" } },
   {
     id: "3m_plus",
-    label: { en: "AED 3M and Above", ar: "3 ملايين درهم فأكثر" },
+    label: { en: "AED 3M and above", ar: "3 ملايين درهم فأكثر" },
   },
 ];
 
@@ -187,15 +187,15 @@ export const WHATSAPP_TEMPLATES = {
 export const STRINGS = {
   en: {
     agentName: "Refine",
-    onlineBadge: "We Are Online",
+    onlineBadge: "We are online",
     teaserText: TEASER.text.en,
-    introTitle: "Reach Out To Us",
-    introSubtitle: "Let Us Know How We Can Help You",
-    textUsButton: "Text Us",
+    introTitle: "Reach out to us",
+    introSubtitle: "Let us know how we can help you",
+    textUsButton: "Text us",
     closeChatAria: "Close chat",
     openChatAria: "Open chat",
     minimiseChatAria: "Minimise chat",
-    toggleHoverLabel: "Talk to Us",
+    toggleHoverLabel: "Talk to us",
 
     // Opening lines from the Refine chat flow guide (Mövenpick chat, 4 Dec 2026)
     greetingTitle: "Welcome to {{project_name}}. How can we help?",
@@ -268,19 +268,19 @@ export const STRINGS = {
     nurtureWhatsappLabelBroker: "📲 Get the broker pack",
 
     referenceLabel: "Reference:",
-    startNewEnquiry: "Start New Enquiry",
+    startNewEnquiry: "Start new enquiry",
 
-    errorTitle: "Submission Not Completed",
+    errorTitle: "Submission not completed",
     errorFallback: "We could not submit your enquiry. Please try again.",
-    tryAgain: "Try Again",
-    editDetails: "Edit Details",
+    tryAgain: "Try again",
+    editDetails: "Edit details",
 
     lastNameQuestion: "And your last name?",
     whatsappUnavailable: "WhatsApp is not configured yet.",
     callUnavailable: "Call is not configured yet.",
 
-    metaBot: "Refine • Just Now",
-    metaVisitor: "You • Just Now",
+    metaBot: "Refine • Just now",
+    metaVisitor: "You • Just now",
   },
 
   ar: {
