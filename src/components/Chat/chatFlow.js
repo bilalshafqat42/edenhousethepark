@@ -2,7 +2,8 @@ export const LANGUAGES = ["en", "ar"];
 
 export const DEFAULT_LANGUAGE = "en";
 
-export const HEADER_SUBTITLE = { en: "by Refine", ar: "من Refine" };
+// Blank: the chat header shows the project name only (Kira's brief, Dec 2026)
+export const HEADER_SUBTITLE = { en: "", ar: "" };
 
 export const PROJECT_NAME = "Eden House The Park";
 export const PROJECT_SHORT_NAME = "Eden House The Park";

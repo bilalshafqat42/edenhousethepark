@@ -1,3 +1,4 @@
+import { chatTextFromContent } from "../src/content/sections/chatText.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -102,4 +103,10 @@ test("buttons and labels saved in Title Case show in sentence case", () => {
   assert.equal(applyCopyUpdates("footer", { partners: [{ label: "Development By", name: "H&H" }] }).partners[0].label, "Development by");
   assert.equal(applyCopyUpdates("floorPlans", { plans: [{ "row-2-label": "Balcony Area" }] }).plans[0]["row-2-label"], "Balcony area");
   assert.equal(applyCopyUpdates("intro", { "request-label": "Submit Request" })["request-label"], "Request a callback");
+});
+
+test("the chat header no longer shows 'by Refine', even when the panel still has it", () => {
+  assert.equal(applyCopyUpdates("chatTextEn", { headerSubtitle: "by Refine" }).headerSubtitle, "");
+  assert.equal(applyCopyUpdates("chatTextAr", { headerSubtitle: "من Refine" }).headerSubtitle, "");
+  assert.equal(chatTextFromContent({ headerSubtitle: "" }, "en").headerSubtitle, "");
 });

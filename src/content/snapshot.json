@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T08:15:57.161Z",
+ "generatedAt": "2026-12-25T10:05:54.542Z",
  "sections": {
   "navigation": [
    {
@@ -1537,7 +1537,7 @@
    {
     "key": "headerSubtitle",
     "type": "TEXT",
-    "value": "by Refine",
+    "value": "",
     "imageUrl": null
    },
    {
@@ -2073,7 +2073,7 @@
    {
     "key": "headerSubtitle",
     "type": "TEXT",
-    "value": "من Refine",
+    "value": "",
     "imageUrl": null
    },
    {

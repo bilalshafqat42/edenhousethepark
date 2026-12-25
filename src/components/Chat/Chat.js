@@ -1792,9 +1792,11 @@ export default function Chat({
             <span className={styles.headerText}>
               <span className={styles.agentName}>{projectName}</span>
 
-              <span className={styles.agentStatus}>
-                {headerSubtitle[language]}
-              </span>
+              {headerSubtitle[language]?.trim() ? (
+                <span className={styles.agentStatus}>
+                  {headerSubtitle[language]}
+                </span>
+              ) : null}
 
               {isOnline ? (
                 <span className={styles.headerOnlineStatus}>
