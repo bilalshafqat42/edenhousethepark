@@ -1079,3 +1079,45 @@ html.has-cookie-bar .cookie { display: block; }
 .map-marker--logo { cursor: default; pointer-events: none; z-index: 5; }
 .map-marker--logo img { display: block; width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 2px 10px rgba(55, 53, 48, .18); }
 @media (max-width: 600px) { .map-marker--logo img { width: 36px; height: 36px; border-radius: 8px; } }
+
+/* Mobile menu (December 2026): the full screen height under the header, the
+   links centred vertically, and the logo 50% larger while it is open, with
+   the header growing smoothly to fit it. */
+@media (max-width: 1000px) {
+  .header__inner { transition: height .5s cubic-bezier(.22, 1, .36, 1); }
+  .header .logo img { transition: width .5s cubic-bezier(.22, 1, .36, 1); }
+  html.menu-open .header__inner { height: 136px; }
+  /* Open, the header takes the menu's beige: one panel, no line between */
+  html.menu-open .header, html.menu-open .header.is-scrolled {
+    background: var(--natural); border-bottom-color: transparent;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.menu-open .header .logo img { width: 165px; }
+  .mobile-menu { display: flex; flex-direction: column; height: calc(100dvh - 100%); max-height: none; }
+  .mobile-menu > ul { margin-top: auto; }
+  .mobile-menu > .btn { margin-bottom: auto; }
+}
+@media (max-width: 600px) {
+  html.menu-open .header__inner { height: 104px; }
+  html.menu-open .header .logo img { width: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header__inner, .header .logo img { transition: none; }
+}
+
+/* Footer on phones (December 2026): the logo, then two columns: Explore and
+   Contact, then the legal links and the partner logos. */
+@media (max-width: 600px) {
+  .footer__grid {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    grid-template-areas: "brand brand" "explore contact" "legal partners";
+    column-gap: 24px; row-gap: 40px;
+  }
+  .footer__brand { grid-area: brand; }
+  .footer__explore { grid-area: explore; }
+  .footer__contact-col { display: contents; }
+  .footer__contact { grid-area: contact; }
+  .footer__contact a { white-space: nowrap; font-size: 14px; }
+  .footer__grid .footer__legal { grid-area: legal; margin-top: 0; }
+  .footer__partners { grid-area: partners; }
+}

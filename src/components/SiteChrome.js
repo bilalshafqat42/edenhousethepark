@@ -85,11 +85,11 @@ export function SiteFooter({ c, home = false }) {
     <footer className="footer bg-mint">
       <div className="container">
         <div className="footer__grid" data-stagger>
-          <div>
+          <div className="footer__brand">
             <Logo ariaLabel={plain(nav["logo-aria-label"])} src={safeImageSrc(c.appearance["logo-footer"], DEFAULT_LOGO)} home={home} />
             {realValue(plain(footer.address)) && <p className="fine footer__address"><InlineText value={footer.address} /></p>}
           </div>
-          <div className="footer__col">
+          <div className="footer__col footer__explore">
             <p className="label"><InlineText value={footer["explore-heading"]} /></p>
             <ul>
               {list(footer["explore-links"]).map((item, i) => (
@@ -97,13 +97,15 @@ export function SiteFooter({ c, home = false }) {
               ))}
             </ul>
           </div>
-          <div className="footer__col">
-            <p className="label"><InlineText value={footer["contact-heading"]} /></p>
-            <ul>
-              {contacts.map((d, i) => (
-                <li key={i}><a href={d.href} aria-label={plain(d.label) ? `${plain(d.label)}: ${plain(d.value)}` : undefined}><InlineText value={d.value} inLink /></a></li>
-              ))}
-            </ul>
+          <div className="footer__col footer__contact-col">
+            <div className="footer__contact">
+              <p className="label"><InlineText value={footer["contact-heading"]} /></p>
+              <ul>
+                {contacts.map((d, i) => (
+                  <li key={i}><a href={d.href} aria-label={plain(d.label) ? `${plain(d.label)}: ${plain(d.value)}` : undefined}><InlineText value={d.value} inLink /></a></li>
+                ))}
+              </ul>
+            </div>
             <ul className="footer__legal">
               <li>
                 <a
