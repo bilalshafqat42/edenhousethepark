@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T07:20:36.931Z",
+ "generatedAt": "2026-12-25T07:29:11.487Z",
  "sections": {
   "navigation": [
    {
@@ -683,7 +683,7 @@
     "items": [
      {
       "name": "Al Safa Park",
-      "time": "3 Min",
+      "time": "3 min",
       "icon": "park",
       "side": "right",
       "latitude": "25.185464",
@@ -691,7 +691,7 @@
      },
      {
       "name": "Galleria Mall",
-      "time": "5 Min",
+      "time": "5 min",
       "icon": "shopping",
       "side": "left",
       "latitude": "25.207267",
@@ -699,7 +699,7 @@
      },
      {
       "name": "City Walk",
-      "time": "8 Min",
+      "time": "8 min",
       "icon": "shopping",
       "side": "right",
       "latitude": "25.2075",
@@ -707,7 +707,7 @@
      },
      {
       "name": "Jumeirah Beach",
-      "time": "8 Min",
+      "time": "8 min",
       "icon": "beach",
       "side": "left",
       "latitude": "25.228069",
@@ -715,7 +715,7 @@
      },
      {
       "name": "Burj Khalifa",
-      "time": "10 Min",
+      "time": "10 min",
       "icon": "landmark",
       "side": "left",
       "latitude": "25.1972",
@@ -723,7 +723,7 @@
      },
      {
       "name": "Dubai Mall",
-      "time": "10 Min",
+      "time": "10 min",
       "icon": "shopping",
       "side": "right",
       "latitude": "25.197044",
@@ -731,7 +731,7 @@
      },
      {
       "name": "Dubai Opera",
-      "time": "10 Min",
+      "time": "10 min",
       "icon": "landmark",
       "side": "right",
       "latitude": "25.195758",
@@ -739,7 +739,7 @@
      },
      {
       "name": "J1 Beach",
-      "time": "13 Min",
+      "time": "13 min",
       "icon": "beach",
       "side": "right",
       "latitude": "25.227742",
@@ -747,7 +747,7 @@
      },
      {
       "name": "DIFC",
-      "time": "16 Min",
+      "time": "16 min",
       "icon": "business",
       "side": "right",
       "latitude": "25.2133",
@@ -755,7 +755,7 @@
      },
      {
       "name": "Palm Jumeirah",
-      "time": "22 Min",
+      "time": "22 min",
       "icon": "beach",
       "side": "right",
       "latitude": "25.115802",

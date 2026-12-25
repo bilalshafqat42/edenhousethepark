@@ -468,7 +468,7 @@ ul { list-style: none; }
 button.times__row:hover span:first-child,
 button.times__row[aria-pressed="true"] span:first-child { color: var(--caffe); text-decoration: underline; text-underline-offset: 4px; }
 .times__row > span:first-child { font-size: 16px; line-height: 1.5; }
-.times .figure { color: var(--caffe); font-size: 17px; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+.times .figure { color: var(--caffe); font-size: 17px; font-weight: 400; text-transform: lowercase; letter-spacing: .02em; } /* "3 min", however it is typed */
 div.times__row { cursor: default; }
 
 /* Image strips: narrow, wide, narrow renders across the full width */
