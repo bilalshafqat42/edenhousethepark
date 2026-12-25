@@ -43,6 +43,10 @@ const FIELDS = {
     greetingSubtitle: ["أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا.", "أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا، في أقل من دقيقة."],
     scheduleText: ["خبراؤنا متاحون من الاثنين إلى الجمعة، من 9 صباحاً حتى 6 مساءً. متى نتصل بك؟", "خبراؤنا متاحون من الاثنين إلى الجمعة، من 9:00 حتى 17:00 (بتوقيت دبي). متى نتصل بك؟"],
   },
+  // Kira's December brief: the form button
+  contactForm: {
+    "submit-label": ["Submit a request", "Send request"],
+  },
   footer: {
     "privacy-label": ["Privacy Policy", "Privacy policy"],
     "manage-cookies-label": ["Manage Cookies", "Manage cookies"],
@@ -247,7 +251,7 @@ const SENTENCE_CASE = {
   contact: { eyebrow: "Reach out to us", "button-label": "Enquire now" },
   contactForm: {
     "first-name-label": "First name", "last-name-label": "Last name", "residence-label": "Residence type",
-    "phone-label": "Mobile phone", "submit-label": "Submit a request", "thank-you-title": "Thank you",
+    "phone-label": "Mobile phone", "thank-you-title": "Thank you",
   },
   cookies: { title: "Your privacy" },
   location: { "reset-label": "Reset view", "directions-label": "See directions" },

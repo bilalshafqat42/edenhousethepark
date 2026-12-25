@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T07:56:09.475Z",
+ "generatedAt": "2026-12-25T08:15:57.161Z",
  "sections": {
   "navigation": [
    {
@@ -1166,7 +1166,7 @@
    {
     "key": "submit-label",
     "type": "TEXT",
-    "value": "Submit a request",
+    "value": "Send request",
     "imageUrl": null
    },
    {

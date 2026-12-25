@@ -180,7 +180,8 @@ export default async function Home() {
                 <span key={i} className="hero__line"><span data-hero-line><InlineText value={line.trim()} /></span></span>
               ))}
             </h1>
-            <p className="hero__body" data-hero-body><InlineText value={hero.body} /></p>
+            {/* The text under the heading: left out when blank in the panel */}
+            {plain(hero.body).trim() && <p className="hero__body" data-hero-body><InlineText value={hero.body} /></p>}
             <a href={safeHref(hero["cta-href"], "#floor-plans")} className="btn hero__cta" data-hero-btn data-enquire="prices">
               <InlineText value={hero["cta-label"]} inLink />
             </a>

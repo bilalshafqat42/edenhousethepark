@@ -64,7 +64,7 @@ export const CONTACT_FORM_FIELDS = [
     type: "TEXT",
     defaultValue: "We could not send your request. Please try again.",
   },
-  { key: "submit-label", label: "Button label", type: "TEXT", defaultValue: "Submit a request" },
+  { key: "submit-label", label: "Button label", type: "TEXT", defaultValue: "Send request" },
   { key: "thank-you-title", label: "Thank-you heading", type: "TEXT", defaultValue: "Thank you" },
   { key: "thank-you-text", label: "Thank-you text", type: "TEXT", defaultValue: "Our team will be in touch shortly." },
 ];

@@ -95,7 +95,7 @@ test("chat keeps Eden's own numbers, not Mövenpick's", () => {
 test("buttons and labels saved in Title Case show in sentence case", () => {
   assert.equal(applyCopyUpdates("payment", { eyebrow: "Payment Plan", "before-label": "BEFORE HANDOVER" }).eyebrow, "Payment plan");
   assert.equal(applyCopyUpdates("payment", { "before-label": "BEFORE HANDOVER" })["before-label"], "Before handover");
-  assert.equal(applyCopyUpdates("contactForm", { "submit-label": "Submit A Request" })["submit-label"], "Submit a request");
+  assert.equal(applyCopyUpdates("contactForm", { "submit-label": "Submit A Request" })["submit-label"], "Send request");
   assert.equal(applyCopyUpdates("contactForm", { "submit-label": "Send" })["submit-label"], "Send");
   const nav = applyCopyUpdates("navigation", { links: [{ label: "About" }, { label: "Payment Plan", href: "#p" }] }).links;
   assert.deepEqual(nav, [{ label: "About" }, { label: "Payment plan", href: "#p" }]);

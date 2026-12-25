@@ -110,9 +110,10 @@ export default function Motion() {
         // browser draws it at full sharpness (Safari can otherwise keep the
         // lower-detail copy it made while zooming).
         .from("[data-hero-img]", { scale: 1.08, duration: 1.6, ease: "power2.out", clearProps: "transform" }, 0)
-        .from("[data-hero-line]", { yPercent: 112, duration: 0.95, stagger: 0.09 }, 0.35)
-        .from("[data-hero-body]", { opacity: 0, y: 14, duration: 0.7 }, 0.75)
-        .from("[data-hero-btn]", { opacity: 0, y: 14, duration: 0.7 }, 0.85);
+        .from("[data-hero-line]", { yPercent: 112, duration: 0.95, stagger: 0.09 }, 0.35);
+      // The text under the heading is optional (blank in the panel: not shown)
+      if (document.querySelector("[data-hero-body]")) intro.from("[data-hero-body]", { opacity: 0, y: 14, duration: 0.7 }, 0.75);
+      intro.from("[data-hero-btn]", { opacity: 0, y: 14, duration: 0.7 }, 0.85);
 
       // On a first visit the loader covers the page: hold the intro at its
       // start and play it as the loader fades, so it is not missed.
