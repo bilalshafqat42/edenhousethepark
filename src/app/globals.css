@@ -1087,10 +1087,6 @@ html.has-cookie-bar .cookie { display: block; }
   .header__inner { transition: height .5s cubic-bezier(.22, 1, .36, 1); }
   .header .logo img { transition: width .5s cubic-bezier(.22, 1, .36, 1); }
   html.menu-open .header__inner { height: 176px; }
-  /* The header is the menu's beige from the start (frosted beige once
-     scrolled), so header and menu read as one surface */
-  .header { background: var(--natural); }
-  .header.is-scrolled { background: rgba(243, 241, 234, .82); }
   /* Open, the header takes the menu's beige: one panel, no line between */
   html.menu-open .header, html.menu-open .header.is-scrolled {
     background: var(--natural); border-bottom-color: transparent;
@@ -1102,6 +1098,10 @@ html.has-cookie-bar .cookie { display: block; }
   .mobile-menu > .btn { margin-bottom: auto; }
 }
 @media (max-width: 600px) {
+  /* Phones only: the header is the menu's beige from the start (frosted
+     beige once scrolled), so header and menu read as one surface */
+  .header { background: var(--natural); }
+  .header.is-scrolled { background: rgba(243, 241, 234, .82); }
   html.menu-open .header__inner { height: 136px; }
   html.menu-open .header .logo img { width: 156px; }
 }
@@ -1129,4 +1129,14 @@ html.has-cookie-bar .cookie { display: block; }
 /* Gallery slides on phones: 30% taller than the desktop shape (December 2026) */
 @media (max-width: 600px) {
   .place__slide { aspect-ratio: 761 / 879; }
+}
+
+/* Amenities images on phones: 50% taller than the desktop shape (December 2026) */
+@media (max-width: 600px) {
+  .amenity__img { aspect-ratio: 596 / 564; }
+}
+
+/* Interiors gallery on phones: another 30% taller (December 2026) */
+@media (max-width: 600px) {
+  .interiors .place__slide { aspect-ratio: 761 / 1143; }
 }
