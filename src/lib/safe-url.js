@@ -38,10 +38,20 @@ function hostAllowed(hostname, hosts) {
   );
 }
 
+/*
+ * Site images replaced by a sharper copy under a new name. Panels that saved
+ * the old address get the new file too; a new name also skips Cloudflare's
+ * cached copy of the old one (cached for up to 7 days).
+ */
+const RENAMED_IMAGES = {
+  // Same render at full size (2876px, was a 1438px half-size copy). 25 Dec 2026.
+  "/images/renders/hero-aerial-canal.jpg": "/images/renders/hero-aerial-canal-2876.jpg",
+};
+
 export function safeImageSrc(value, fallback, env = process.env) {
   const src = String(value ?? "").trim();
   if (!src) return fallback;
-  if (src.startsWith("/") && !src.startsWith("//")) return src;
+  if (src.startsWith("/") && !src.startsWith("//")) return Object.hasOwn(RENAMED_IMAGES, src) ? RENAMED_IMAGES[src] : src;
   try {
     const url = new URL(src);
     return url.protocol === "https:" && hostAllowed(url.hostname, imageHosts(env)) ? src : fallback;

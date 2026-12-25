@@ -37,3 +37,8 @@ test("numbers and coordinates from text fields", () => {
   assert.equal(slugify("Al Safa Park"), "al-safa-park");
   assert.equal(slugify("DXB"), "dxb");
 });
+
+test("an image replaced by a sharper copy is served under its new name", () => {
+  assert.equal(safeImageSrc("/images/renders/hero-aerial-canal.jpg", "/x.jpg"), "/images/renders/hero-aerial-canal-2876.jpg");
+  assert.equal(safeImageSrc("/images/renders/gym.jpg", "/x.jpg"), "/images/renders/gym.jpg");
+});
