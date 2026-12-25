@@ -2,7 +2,7 @@
 
 Landing page for Eden House The Park (Next.js 16, App Router), connected to
 the Refine admin panel (`https://projects-admin.refinedubai.com`) the same way
-as Movenpick and Oceara.
+as the other Refine project sites.
 
 | | Live | Staging |
 |---|---|---|

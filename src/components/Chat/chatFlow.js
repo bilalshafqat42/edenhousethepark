@@ -32,7 +32,7 @@ export const PINNED_PHONE_CALLING_CODES = {
 /*
  * The chat opens by itself this long after every page load (after the
  * cookie answer on a first visit), straight into the first question, the
- * same steps as the Mövenpick chat.
+ * same steps as the Eden House The Park chat flow guide.
  */
 export const AUTO_OPEN = {
   delaySeconds: 6,
@@ -197,7 +197,7 @@ export const STRINGS = {
     minimiseChatAria: "Minimise chat",
     toggleHoverLabel: "Talk to us",
 
-    // Opening lines from the Refine chat flow guide (Mövenpick chat, 4 Dec 2026)
+    // Opening lines from the Refine chat flow guide (Eden House The Park chat, 4 Dec 2026)
     greetingTitle: "Welcome to {{project_name}}. How can we help?",
     greetingSubtitle:
       "Answer a few quick questions and I'll get you the floor plans, the payment plan, and a direct line to our team, takes under a minute.",

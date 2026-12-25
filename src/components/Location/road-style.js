@@ -1,7 +1,7 @@
 /*
  * The location map's roads: the whole network as fine hairlines in one
- * soft tone, the treatment the director liked on the Mövenpick site
- * (same Mapbox account, style refinedubai/cmrj946d7001k01r45t5vgnju).
+ * soft tone, the treatment the director chose for Eden House The Park
+ * (Refine Mapbox account).
  * Seen at city scale, the network reads as a calm texture rather than a
  * diagram, and the destination callouts carry the information.
  *

@@ -90,7 +90,7 @@ test("toPlainText strips tags and decodes entities", () => {
 });
 
 test("toPlainText returns plain values unchanged, character for character", () => {
-  for (const value of ["", "  spaced  ", "Terms & Conditions", "Price < 2M", "MÖVENPICK RESIDENCES", "a\nb"]) {
+  for (const value of ["", "  spaced  ", "Terms & Conditions", "Price < 2M", "EDEN HOUSE THE PARK", "a\nb"]) {
     assert.equal(toPlainText(value), value);
   }
   assert.equal(toPlainText(undefined), undefined);

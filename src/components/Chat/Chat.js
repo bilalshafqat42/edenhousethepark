@@ -526,7 +526,7 @@ export default function Chat({
     }
   }, [language, chatStep, fillProject, allStrings]);
 
-  // The launcher opens straight into the first question (Mövenpick steps)
+  // The launcher opens straight into the first question (Eden House The Park chat steps)
   const handleToggleClick = useCallback(() => {
     visitorTouchedChatRef.current = true;
     setWidgetState((currentState) => {

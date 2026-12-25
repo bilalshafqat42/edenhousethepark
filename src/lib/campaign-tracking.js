@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * Lead attribution for the chat widget (from the Mövenpick chat): the UTM
+ * Lead attribution for the chat widget (Eden House The Park chat): the UTM
  * parameters, advertising click IDs and landing page of this browser session,
  * sent with each chat enquiry so the sales team can see where it came from.
  */

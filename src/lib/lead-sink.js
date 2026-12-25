@@ -11,7 +11,7 @@ import { getSiteKey } from "@/lib/site-key";
  * { site, source, submissionId, body }, authenticated with this site's API
  * key (LEAD_INTAKE_TOKEN, or CONTENT_API_TOKEN when that is not set: the
  * panel accepts the same per-site key on both routes). The same contract
- * Movenpick and Oceara use.
+ * the other Refine project sites use.
  *
  * The local rate limit is applied HERE, before anything leaves this server,
  * so a flood never reaches the panel or any webhook.

@@ -31,7 +31,7 @@ const FIELDS = {
   navigation: {
     "cta-label": ["Request Callback", "Request a callback"],
   },
-  // Refine chat flow guide (Mövenpick chat): opening lines (Eden keeps
+  // Refine chat flow guide (Eden House The Park chat): opening lines (Eden keeps
   // "floor plans", copy deck items 95 and 96) and 9:00-17:00 hours
   chatTextEn: {
     headerSubtitle: ["by Refine", ""],

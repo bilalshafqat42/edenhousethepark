@@ -115,7 +115,7 @@ export default function LocationExplorer({ content, children }) {
         cooperativeGestures: true,
         attributionControl: false,
       };
-      // City scale, as on the Mövenpick site: the road network reads as a
+      // City scale, as on the Eden House The Park site: the road network reads as a
       // fine texture, with the sea and the Palm for context
       const cityZoom = window.matchMedia("(max-width: 600px)").matches ? 10.3 : 11.6;
       if (PROJECT.coords) {

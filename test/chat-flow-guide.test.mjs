@@ -88,7 +88,7 @@ test("chat source: no consent tick box, no intro card, chat lead marked and coun
   assert.match(source("src/lib/analytics.js"), /allowsAnalytics\(readConsent\(\)\)/);
 });
 
-test("chat keeps Eden's own numbers, not Mövenpick's", () => {
+test("chat keeps Eden House The Park's own numbers", () => {
   assert.equal(DEFAULT_CALL_NUMBER, "+97144230167");
   assert.equal(DEFAULT_WHATSAPP_NUMBER, "");
 });

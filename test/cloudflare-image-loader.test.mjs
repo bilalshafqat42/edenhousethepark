@@ -9,8 +9,8 @@ test("JPG/PNG/WebP go through Cloudflare resizing", () => {
     "/cdn-cgi/image/width=640,quality=80,format=auto/images/floor-plan/studio.png"
   );
   assert.equal(
-    loader({ src: "https://media.refinedubai.com/movenpick/a.jpg", width: 1200 }),
-    "/cdn-cgi/image/width=1200,quality=90,format=auto/https://media.refinedubai.com/movenpick/a.jpg"
+    loader({ src: "https://media.refinedubai.com/edenhousethepark/a.jpg", width: 1200 }),
+    "/cdn-cgi/image/width=1200,quality=90,format=auto/https://media.refinedubai.com/edenhousethepark/a.jpg"
   );
 });
 
