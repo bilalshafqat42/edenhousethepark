@@ -34,13 +34,15 @@ function markerElement({ name, icon = "project", side = "right" }, kind) {
   return el;
 }
 
-// Stand-in project position until the panel has the real one: about 320 m
-// east and 190 m north of the Al Safa Park pin, on the canal side, the spot
-// marked on the director's screenshot (December 2026).
-function besidePark([lng, lat]) {
+// A point the given distance east and north of another, in metres.
+function offsetMetres([lng, lat], east, north) {
   const metresPerDegree = 111320;
-  return [lng + 320 / (metresPerDegree * Math.cos((lat * Math.PI) / 180)), lat + 190 / metresPerDegree];
+  return [lng + east / (metresPerDegree * Math.cos((lat * Math.PI) / 180)), lat + north / metresPerDegree];
 }
+// Stand-in project position until the panel has the real one: about 270 m
+// east and 410 m north of the Al Safa Park pin, the spot marked on the
+// director's screenshot (December 2026).
+const besidePark = (coords) => offsetMetres(coords, 270, 410);
 
 // Anchor on the pin's centre, whichever side the label is on.
 const PIN_HALF = 12;
@@ -123,13 +125,17 @@ export default function LocationExplorer({ content, children }) {
         cooperativeGestures: true,
         attributionControl: false,
       };
-      // City scale, as on the Eden House The Park site: the road network reads as a
-      // fine texture, with the sea and the Palm for context
-      const cityZoom = window.matchMedia("(max-width: 600px)").matches ? 10.3 : 11.6;
-      if (PROJECT.coords) {
-        Object.assign(options, { center: PROJECT.coords, zoom: cityZoom });
+      // Opening view, as on the director's screenshot (December 2026): the
+      // project towards the lower left, the destinations from Jumeirah
+      // Beach to DIFC and Dubai Mall around it. Phones get the same framing
+      // one step further out, so it fits their narrower map.
+      const cityZoom = window.matchMedia("(max-width: 600px)").matches ? 11.25 : 12.55;
+      const safaParkPlace = PLACES.find((place) => /al\s*safa\s*park/i.test(place.name ?? ""));
+      const anchor = PROJECT.coords ?? safaParkPlace?.coords;
+      if (anchor) {
+        Object.assign(options, { center: offsetMetres(anchor, 1600, 2400), zoom: cityZoom });
       } else if (PLACES.length > 0) {
-        // No project coordinate yet: open framed on the destinations rather
+        // No project or park coordinate: open framed on the destinations rather
         // than on wherever the Mapbox style's default view happens to be.
         // A far-away place set to "no" for the opening view is left out.
         const framed = PLACES.filter((p) => p.inView);
@@ -137,7 +143,7 @@ export default function LocationExplorer({ content, children }) {
         const lngs = inFrame.map((p) => p.coords[0]);
         const lats = inFrame.map((p) => p.coords[1]);
         options.bounds = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
-        options.fitBoundsOptions = { padding: 140, maxZoom: cityZoom }; // wider city context, as designed
+        options.fitBoundsOptions = { padding: 140, maxZoom: cityZoom };
       }
 
       const map = new mapboxgl.Map(options);
@@ -161,15 +167,18 @@ export default function LocationExplorer({ content, children }) {
           const marker = new mapboxgl.Marker({ element: el, anchor: "center" })
             .setLngLat(PROJECT.coords ?? besidePark(safaPark.coords))
             .addTo(map);
-          // Zoomed out, the stand-in spot is only a few pixels from the park
-          // pin, so the favicon moves to the clear side of that pin instead.
+          // Zoomed out, the stand-in spot comes within a few pixels of the
+          // park pin: the favicon is then kept 42 px away in the same
+          // direction, so the two never overlap.
           if (!PROJECT.coords) {
-            const parkSide = safaPark.side === "left" ? 1 : -1;
             const place = () => {
-              if (map.getZoom() >= 13) return marker.setOffset([0, 0]);
               const park = map.project(safaPark.coords);
               const spot = map.project(besidePark(safaPark.coords));
-              marker.setOffset([park.x + parkSide * 40 - spot.x, park.y - spot.y]);
+              const dx = spot.x - park.x;
+              const dy = spot.y - park.y;
+              const gap = Math.hypot(dx, dy) || 1;
+              const scale = gap < 42 ? 42 / gap - 1 : 0;
+              marker.setOffset([dx * scale, dy * scale]);
             };
             place();
             map.on("zoom", place);
