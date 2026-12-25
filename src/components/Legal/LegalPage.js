@@ -50,7 +50,7 @@ export default async function LegalPage({ slug, children }) {
       <main id="main" className="section about legal-main">
         <div className="container">
           <h1 className="h2"><InlineText value={page.title} /></h1>
-          <div className="body about__body legal-body" dangerouslySetInnerHTML={{ __html: sanitizeRichText(page.body) }} />
+          <div className="body about__body legal-body" dangerouslySetInnerHTML={{ __html: sanitizeRichText(page.body) + sanitizeRichText(page["body-2"] ?? "") }} />
           {children}
         </div>
       </main>
