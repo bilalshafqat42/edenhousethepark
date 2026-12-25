@@ -14,6 +14,7 @@
  *
  * Pure, no dependencies.
  */
+import { NOTICE, TERMS_DUMMY } from "@/content/sections/legal";
 const SIEMENS_OLD =
   "Porcelain tile flooring, natural wood-textured wall panelling, bespoke kitchens and integrated Siemens-or-similar appliances.";
 const SIEMENS_NEW =
@@ -22,6 +23,8 @@ const CANAL_OLD_TEXT = "Direct access to the 6.4 km canal promenade, with waterf
 
 // section -> field -> [old, new]
 const FIELDS = {
+  // Dummy Terms of use replaces the holding notice until legal text is saved
+  terms: { body: [NOTICE, TERMS_DUMMY] },
   seo: {
     "meta-title": ["Eden House The Park by Refine | Low-Rise Living On The Canal", "Eden House The Park | Low-rise living on the Dubai Water Canal"],
     "meta-description": ["Low-Rise Residences On The Dubai Water Canal, Developed By H&H", "Seven low-rise buildings beside Al Safa Park, developed by H&H. Two, three and four-bedroom residences on the Dubai Water Canal."],

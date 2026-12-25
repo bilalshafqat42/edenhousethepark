@@ -70,3 +70,10 @@ test("metadata, header button, footer links and pop-up heading take the new word
   assert.equal(footer["manage-cookies-label"], "Manage cookies");
   assert.equal(applyCopyUpdates("contact", { "form-title": "Register Your Interest" })["form-title"], "Register your interest");
 });
+
+test("the Terms page shows the dummy text in place of the holding notice, and real text is kept", async () => {
+  const { NOTICE, TERMS_DUMMY } = await import("@/content/sections/legal");
+  assert.equal(applyCopyUpdates("terms", { body: NOTICE }).body, TERMS_DUMMY);
+  assert.equal(applyCopyUpdates("terms", { body: "<p>Final legal text</p>" }).body, "<p>Final legal text</p>");
+  assert.equal(applyCopyUpdates("privacy", { body: NOTICE }).body, NOTICE);
+});
