@@ -938,7 +938,7 @@ html.has-cookie-bar .cookie { display: block; }
   /* The two bottom columns stack: QR and numbers, then the copyright */
   .footer__base { grid-template-columns: minmax(0, 1fr); }
   .footer__copyright { text-align: left; }
-  .plans__expand-wrap { top: 77px; }
+  .plans__expand-wrap { top: 93px; }
   .tab { padding: 0 12px; }
   /* Button pairs (exactly two) share the width equally, so they read as a pair */
   .btn-row > .btn:first-child:nth-last-child(2),
@@ -961,11 +961,11 @@ html.has-cookie-bar .cookie { display: block; }
   .overview__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .overview__stats > li:last-child { grid-column: 1 / -1; }
   .overview__fig { font-size: 24px; line-height: 32px; white-space: nowrap; }
-  .header__inner { height: 76px; }
-  .header .logo img { width: 80px; height: auto; } /* 80 x 57 */
-  .hero { min-height: calc(100svh - 77px); }
+  .header__inner { height: 92px; }
+  .header .logo img { width: 100px; height: auto; } /* 100 x 72 */
+  .hero { min-height: calc(100svh - 93px); }
   .hero__content { padding-top: 40px; padding-bottom: 24px; }
-  [id] { scroll-margin-top: 77px; }
+  [id] { scroll-margin-top: 93px; }
   /* Request Callback lives in the menu on phones */
   .nav > .btn { display: none; }
   .form { grid-template-columns: minmax(0, 1fr); }
@@ -1087,6 +1087,10 @@ html.has-cookie-bar .cookie { display: block; }
   .header__inner { transition: height .5s cubic-bezier(.22, 1, .36, 1); }
   .header .logo img { transition: width .5s cubic-bezier(.22, 1, .36, 1); }
   html.menu-open .header__inner { height: 176px; }
+  /* The header is the menu's beige from the start (frosted beige once
+     scrolled), so header and menu read as one surface */
+  .header { background: var(--natural); }
+  .header.is-scrolled { background: rgba(243, 241, 234, .82); }
   /* Open, the header takes the menu's beige: one panel, no line between */
   html.menu-open .header, html.menu-open .header.is-scrolled {
     background: var(--natural); border-bottom-color: transparent;
