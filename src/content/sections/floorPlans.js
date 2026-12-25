@@ -2,7 +2,7 @@
  * Interiors and floor plans: a render on the left half, and on the right a
  * small heading, heading, intro line, one tab per layout, and each layout's
  * heading, description and up to four area rows. Choosing a tab swaps the
- * render; "View Floor Plan Samples" opens that layout's plans full screen.
+ * render; "View floor plan samples" opens that layout's plans full screen.
  * A layout with no floor plan images sends the button to "Button link".
  *
  * A row with no label is not shown. Do not calculate or estimate an area
@@ -16,7 +16,7 @@ const R = "/images/renders";
 export const PLAN_PLACEHOLDER = "/images/floor-plans/placeholder.svg";
 
 const rowFields = [1, 2, 3, 4].flatMap((n) => [
-  { key: `row-${n}-label`, label: `Row ${n}: label (e.g. Suite Area)`, type: "TEXT" },
+  { key: `row-${n}-label`, label: `Row ${n}: label (e.g. Suite area)`, type: "TEXT" },
   { key: `row-${n}-value`, label: `Row ${n}: value (e.g. 1,477 – 1,500 SQ.FT.)`, type: "TEXT" },
 ]);
 
@@ -79,11 +79,11 @@ export const FLOOR_PLANS_FIELDS = [
         image: `${R}/bedroom.jpg`,
         "image-alt": "Bedroom with an oak-panelled wall and a sculpted rug",
         // TO CONFIRM: studio areas as shown in the design; not in the approved copy yet.
-        "row-1-label": "Suite Area",
+        "row-1-label": "Suite area",
         "row-1-value": "355 – 477 SQ.FT.",
-        "row-2-label": "Balcony Area",
+        "row-2-label": "Balcony area",
         "row-2-value": "73 – 158 SQ.FT.",
-        "row-3-label": "Total Area",
+        "row-3-label": "Total area",
         "row-3-value": "428 – 635 SQ.FT.",
         "row-4-label": "",
         "row-4-value": "",
@@ -105,11 +105,11 @@ export const FLOOR_PLANS_FIELDS = [
         heading: "Two Bedroom",
         image: `${R}/bedroom.jpg`,
         "image-alt": "Bedroom with an oak-panelled wall and a sculpted rug",
-        "row-1-label": "Suite Area",
+        "row-1-label": "Suite area",
         "row-1-value": "1,477 – 1,500 SQ.FT.",
-        "row-2-label": "Balcony Area",
+        "row-2-label": "Balcony area",
         "row-2-value": "435 – 461 SQ.FT.",
-        "row-3-label": "Total Area",
+        "row-3-label": "Total area",
         "row-3-value": "1,933 – 1,961 SQ.FT.",
         "row-4-label": "",
         "row-4-value": "",
@@ -122,7 +122,7 @@ export const FLOOR_PLANS_FIELDS = [
         // TODO(content): stand-in render until the three-bedroom render is supplied.
         image: `${R}/residents-lounge.jpg`,
         "image-alt": "Lounge with seating and a long dining table",
-        "row-1-label": "Suite Area",
+        "row-1-label": "Suite area",
         "row-1-value": "1,782 – 1,855 SQ.FT.",
         "row-2-label": "Outdoor Area",
         "row-2-value": "501 – 2,142 SQ.FT.",
@@ -145,7 +145,7 @@ export const FLOOR_PLANS_FIELDS = [
       },
     ],
   },
-  { key: "cta-label", label: "Button label", type: "TEXT", defaultValue: "View Floor Plan Samples" },
+  { key: "cta-label", label: "Button label", type: "TEXT", defaultValue: "View floor plan samples" },
   {
     key: "cta-href",
     label: "Button link (used only for a layout with no floor plan images)",

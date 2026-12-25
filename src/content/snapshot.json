@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T07:34:09.149Z",
+ "generatedAt": "2026-12-25T07:56:09.475Z",
  "sections": {
   "navigation": [
    {
@@ -21,7 +21,7 @@
       "href": "#amenities"
      },
      {
-      "label": "Payment Plan",
+      "label": "Payment plan",
       "href": "#payment-plan"
      },
      {
@@ -127,7 +127,7 @@
    {
     "key": "cta-label",
     "type": "TEXT",
-    "value": "Get Prices & Floor Plans",
+    "value": "Get prices & floor plans",
     "imageUrl": null
    },
    {
@@ -141,7 +141,7 @@
    {
     "key": "eyebrow",
     "type": "TEXT",
-    "value": "Project Overview",
+    "value": "Project overview",
     "imageUrl": null
    },
    {
@@ -168,12 +168,12 @@
      {
       "figure": "2, 3, 4",
       "count": "",
-      "label": "Bedroom Homes"
+      "label": "Bedroom homes"
      },
      {
       "figure": "6.4 km",
       "count": "",
-      "label": "Canal Promenade"
+      "label": "Canal promenade"
      },
      {
       "figure": "7",
@@ -190,7 +190,7 @@
    {
     "key": "brochure-label",
     "type": "TEXT",
-    "value": "Download Brochure",
+    "value": "Download brochure",
     "imageUrl": null
    },
    {
@@ -257,7 +257,7 @@
    {
     "key": "eyebrow",
     "type": "TEXT",
-    "value": "Project Features",
+    "value": "Project features",
     "imageUrl": null
    },
    {
@@ -273,13 +273,13 @@
      {
       "figure": "2 & 3",
       "count": "",
-      "label": "Bedroom Homes",
+      "label": "Bedroom homes",
       "text": "Two-bedroom apartments, plus three-bedroom layouts with a maid's room"
      },
      {
       "figure": "6.4 km",
       "count": "",
-      "label": "Canal Promenade",
+      "label": "Canal promenade",
       "text": "Direct access from the community to the canal promenade"
      },
      {
@@ -299,7 +299,7 @@
    {
     "key": "cta-label",
     "type": "TEXT",
-    "value": "Submit Request",
+    "value": "Submit request",
     "imageUrl": null
    },
    {
@@ -524,11 +524,11 @@
       "heading": "Studio",
       "image": "/images/renders/bedroom.jpg",
       "image-alt": "Bedroom with an oak-panelled wall and a sculpted rug",
-      "row-1-label": "Suite Area",
+      "row-1-label": "Suite area",
       "row-1-value": "355 – 477 SQ.FT.",
-      "row-2-label": "Balcony Area",
+      "row-2-label": "Balcony area",
       "row-2-value": "73 – 158 SQ.FT.",
-      "row-3-label": "Total Area",
+      "row-3-label": "Total area",
       "row-3-value": "428 – 635 SQ.FT.",
       "row-4-label": "",
       "row-4-value": "",
@@ -562,11 +562,11 @@
       "heading": "Two Bedroom",
       "image": "/images/renders/bedroom.jpg",
       "image-alt": "Bedroom with an oak-panelled wall and a sculpted rug",
-      "row-1-label": "Suite Area",
+      "row-1-label": "Suite area",
       "row-1-value": "1,477 – 1,500 SQ.FT.",
-      "row-2-label": "Balcony Area",
+      "row-2-label": "Balcony area",
       "row-2-value": "435 – 461 SQ.FT.",
-      "row-3-label": "Total Area",
+      "row-3-label": "Total area",
       "row-3-value": "1,933 – 1,961 SQ.FT.",
       "row-4-label": "",
       "row-4-value": "",
@@ -581,7 +581,7 @@
       "heading": "Three Bedroom",
       "image": "/images/renders/residents-lounge.jpg",
       "image-alt": "Lounge with seating and a long dining table",
-      "row-1-label": "Suite Area",
+      "row-1-label": "Suite area",
       "row-1-value": "1,782 – 1,855 SQ.FT.",
       "row-2-label": "Outdoor Area",
       "row-2-value": "501 – 2,142 SQ.FT.",
@@ -619,7 +619,7 @@
    {
     "key": "cta-label",
     "type": "TEXT",
-    "value": "View Floor Plan Samples",
+    "value": "View floor plan samples",
     "imageUrl": null
    },
    {
@@ -767,13 +767,13 @@
    {
     "key": "reset-label",
     "type": "TEXT",
-    "value": "Reset View",
+    "value": "Reset view",
     "imageUrl": null
    },
    {
     "key": "directions-label",
     "type": "TEXT",
-    "value": "See Directions",
+    "value": "See directions",
     "imageUrl": null
    },
    {
@@ -787,7 +787,7 @@
    {
     "key": "eyebrow",
     "type": "TEXT",
-    "value": "Payment Plan",
+    "value": "Payment plan",
     "imageUrl": null
    },
    {
@@ -811,7 +811,7 @@
    {
     "key": "before-label",
     "type": "TEXT",
-    "value": "Before Handover",
+    "value": "Before handover",
     "imageUrl": null
    },
    {
@@ -823,7 +823,7 @@
    {
     "key": "handover-label",
     "type": "TEXT",
-    "value": "On Handover",
+    "value": "On handover",
     "imageUrl": null
    },
    {
@@ -861,7 +861,7 @@
    {
     "key": "brochure-label",
     "type": "TEXT",
-    "value": "Download Brochure",
+    "value": "Download brochure",
     "imageUrl": null
    },
    {
@@ -913,7 +913,7 @@
    {
     "key": "brochure-label",
     "type": "TEXT",
-    "value": "Download Brochure",
+    "value": "Download brochure",
     "imageUrl": null
    },
    {
@@ -936,7 +936,7 @@
    {
     "key": "eyebrow",
     "type": "TEXT",
-    "value": "Reach Out To Us",
+    "value": "Reach out to us",
     "imageUrl": null
    },
    {
@@ -954,7 +954,7 @@
    {
     "key": "button-label",
     "type": "TEXT",
-    "value": "Enquire Now",
+    "value": "Enquire now",
     "imageUrl": null
    },
    {
@@ -1022,7 +1022,7 @@
    {
     "key": "first-name-label",
     "type": "TEXT",
-    "value": "First Name",
+    "value": "First name",
     "imageUrl": null
    },
    {
@@ -1034,7 +1034,7 @@
    {
     "key": "last-name-label",
     "type": "TEXT",
-    "value": "Last Name",
+    "value": "Last name",
     "imageUrl": null
    },
    {
@@ -1064,7 +1064,7 @@
    {
     "key": "residence-label",
     "type": "TEXT",
-    "value": "Residence Type",
+    "value": "Residence type",
     "imageUrl": null
    },
    {
@@ -1085,7 +1085,7 @@
    {
     "key": "phone-label",
     "type": "TEXT",
-    "value": "Mobile Phone",
+    "value": "Mobile phone",
     "imageUrl": null
    },
    {
@@ -1166,13 +1166,13 @@
    {
     "key": "submit-label",
     "type": "TEXT",
-    "value": "Submit A Request",
+    "value": "Submit a request",
     "imageUrl": null
    },
    {
     "key": "thank-you-title",
     "type": "TEXT",
-    "value": "Thank You",
+    "value": "Thank you",
     "imageUrl": null
    },
    {
@@ -1274,17 +1274,17 @@
     "type": "LIST",
     "items": [
      {
-      "label": "Development By",
+      "label": "Development by",
       "name": "H&H",
       "logo": "/images/partners/hh.svg"
      },
      {
-      "label": "Owned By",
+      "label": "Owned by",
       "name": "Global Partners",
       "logo": "/images/partners/global-partners.svg"
      },
      {
-      "label": "Sales Partner",
+      "label": "Sales partner",
       "name": "Refine",
       "logo": "/images/partners/refine.svg"
      }
@@ -1325,7 +1325,7 @@
    {
     "key": "title",
     "type": "TEXT",
-    "value": "Your Privacy",
+    "value": "Your privacy",
     "imageUrl": null
    },
    {
@@ -1401,7 +1401,7 @@
    {
     "key": "title",
     "type": "TEXT",
-    "value": "Page Not Found",
+    "value": "Page not found",
     "imageUrl": null
    },
    {
@@ -1413,7 +1413,7 @@
    {
     "key": "home-label",
     "type": "TEXT",
-    "value": "Back To The Home Page",
+    "value": "Back to the home page",
     "imageUrl": null
    }
   ],
@@ -1421,7 +1421,7 @@
    {
     "key": "title",
     "type": "TEXT",
-    "value": "Thank You",
+    "value": "Thank you",
     "imageUrl": null
    },
    {
@@ -1439,7 +1439,7 @@
    {
     "key": "brochure-label",
     "type": "TEXT",
-    "value": "Download Brochure",
+    "value": "Download brochure",
     "imageUrl": null
    },
    {
@@ -1451,13 +1451,13 @@
    {
     "key": "floor-plans-label",
     "type": "TEXT",
-    "value": "Download Floor Plans",
+    "value": "Download floor plans",
     "imageUrl": null
    },
    {
     "key": "home-label",
     "type": "TEXT",
-    "value": "Back To The Home Page",
+    "value": "Back to the home page",
     "imageUrl": null
    }
   ],

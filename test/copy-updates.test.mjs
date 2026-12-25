@@ -45,7 +45,7 @@ test("curly and straight quotes match", () => {
 
 test("sections without updates pass straight through", () => {
   const content = { a: 1 };
-  assert.equal(applyCopyUpdates("cookies", content), content);
+  assert.equal(applyCopyUpdates("appearance", content), content);
   assert.equal(applyCopyUpdates("hero", null), null);
 });
 

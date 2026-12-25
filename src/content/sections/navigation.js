@@ -17,7 +17,7 @@ export const NAVIGATION_FIELDS = [
       { label: "About", href: "#about" },
       { label: "Location", href: "#location" },
       { label: "Amenities", href: "#amenities" },
-      { label: "Payment Plan", href: "#payment-plan" },
+      { label: "Payment plan", href: "#payment-plan" },
       { label: "Contact", href: "#contact" },
     ],
   },

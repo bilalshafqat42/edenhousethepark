@@ -13,7 +13,7 @@ export const ABOUT_FIELDS = [
   },
   { key: "eyebrow", label: "Small heading (optional)", type: "TEXT", defaultValue: "" },
   { key: "heading", label: "Heading", type: "TEXT", defaultValue: "About H&H" },
-  { key: "brochure-label", label: "Brochure button label", type: "TEXT", defaultValue: "Download Brochure" },
+  { key: "brochure-label", label: "Brochure button label", type: "TEXT", defaultValue: "Download brochure" },
   {
     key: "paragraphs",
     label: "Paragraphs",

@@ -69,14 +69,14 @@ export const FOOTER_FIELDS = [
     itemLabel: "Partner",
     helperText: "Upload a logo to replace the built-in one; with no logo, the partner's name shows instead.",
     itemFields: [
-      { key: "label", label: "Role (e.g. Development By)", type: "TEXT" },
+      { key: "label", label: "Role (e.g. Development by)", type: "TEXT" },
       { key: "name", label: "Name (also the logo's alt text)", type: "TEXT" },
       { key: "logo", label: "Logo (optional, dark on transparent)", type: "IMAGE" },
     ],
     defaultValue: [
-      { label: "Development By", name: "H&H", logo: "/images/partners/hh.svg" },
-      { label: "Owned By", name: "Global Partners", logo: "/images/partners/global-partners.svg" },
-      { label: "Sales Partner", name: "Refine", logo: "/images/partners/refine.svg" },
+      { label: "Development by", name: "H&H", logo: "/images/partners/hh.svg" },
+      { label: "Owned by", name: "Global Partners", logo: "/images/partners/global-partners.svg" },
+      { label: "Sales partner", name: "Refine", logo: "/images/partners/refine.svg" },
     ],
   },
   { key: "copyright", label: "Copyright line", type: "TEXT", defaultValue: "©2026. Refine Project Management. All rights reserved" },

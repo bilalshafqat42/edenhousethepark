@@ -4,9 +4,9 @@
  * sales sees on new leads.
  */
 export const CONTACT_FORM_FIELDS = [
-  { key: "first-name-label", label: "First name field", type: "TEXT", defaultValue: "First Name" },
+  { key: "first-name-label", label: "First name field", type: "TEXT", defaultValue: "First name" },
   { key: "first-name-placeholder", label: "First name, hint inside the box", type: "TEXT", defaultValue: "Enter your first name" },
-  { key: "last-name-label", label: "Last name field", type: "TEXT", defaultValue: "Last Name" },
+  { key: "last-name-label", label: "Last name field", type: "TEXT", defaultValue: "Last name" },
   { key: "last-name-placeholder", label: "Last name, hint inside the box", type: "TEXT", defaultValue: "Enter your last name" },
   { key: "role-label", label: "'I'm a' field", type: "TEXT", defaultValue: "I'm a" },
   {
@@ -17,7 +17,7 @@ export const CONTACT_FORM_FIELDS = [
     itemFields: [{ key: "label", label: "Choice", type: "TEXT" }],
     defaultValue: [{ label: "Broker" }, { label: "Buyer" }],
   },
-  { key: "residence-label", label: "Residence type field", type: "TEXT", defaultValue: "Residence Type" },
+  { key: "residence-label", label: "Residence type field", type: "TEXT", defaultValue: "Residence type" },
   // Replaces "residence-options" (2 and 3 bedrooms only): a saved list is
   // never overwritten by a new default, so the 4-bedroom choice needs a new key.
   {
@@ -28,7 +28,7 @@ export const CONTACT_FORM_FIELDS = [
     itemFields: [{ key: "label", label: "Choice", type: "TEXT" }],
     defaultValue: [{ label: "2 Bedroom" }, { label: "3 Bedroom" }, { label: "4 Bedroom" }],
   },
-  { key: "phone-label", label: "Mobile phone field", type: "TEXT", defaultValue: "Mobile Phone" },
+  { key: "phone-label", label: "Mobile phone field", type: "TEXT", defaultValue: "Mobile phone" },
   {
     key: "phone-placeholder",
     label: "Mobile phone, hint inside the box",
@@ -64,7 +64,7 @@ export const CONTACT_FORM_FIELDS = [
     type: "TEXT",
     defaultValue: "We could not send your request. Please try again.",
   },
-  { key: "submit-label", label: "Button label", type: "TEXT", defaultValue: "Submit A Request" },
-  { key: "thank-you-title", label: "Thank-you heading", type: "TEXT", defaultValue: "Thank You" },
+  { key: "submit-label", label: "Button label", type: "TEXT", defaultValue: "Submit a request" },
+  { key: "thank-you-title", label: "Thank-you heading", type: "TEXT", defaultValue: "Thank you" },
   { key: "thank-you-text", label: "Thank-you text", type: "TEXT", defaultValue: "Our team will be in touch shortly." },
 ];

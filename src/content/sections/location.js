@@ -86,8 +86,8 @@ export const LOCATION_FIELDS = [
       { name: "Palm Jumeirah", time: "22 min", icon: "beach", side: "right", latitude: "25.115802", longitude: "55.140550", "in-view": "no" },
     ],
   },
-  { key: "reset-label", label: "Reset button label", type: "TEXT", defaultValue: "Reset View" },
-  { key: "directions-label", label: "Directions button label", type: "TEXT", defaultValue: "See Directions" },
+  { key: "reset-label", label: "Reset button label", type: "TEXT", defaultValue: "Reset view" },
+  { key: "directions-label", label: "Directions button label", type: "TEXT", defaultValue: "See directions" },
   {
     key: "map-aria-label",
     label: "Map, description read by screen readers",

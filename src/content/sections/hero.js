@@ -18,6 +18,6 @@ export const HERO_FIELDS = [
     defaultValue: "Living inside a park,<br>on the Dubai Water Canal",
   },
   { key: "body", label: "Text under the headline", type: "TEXT", defaultValue: "Seven low-rise buildings beside Al Safa Park, developed by H&H" },
-  { key: "cta-label", label: "Button label", type: "TEXT", defaultValue: "Get Prices & Floor Plans" },
+  { key: "cta-label", label: "Button label", type: "TEXT", defaultValue: "Get prices & floor plans" },
   { key: "cta-href", label: "Button link", type: "LINK", defaultValue: "#floor-plans" },
 ];

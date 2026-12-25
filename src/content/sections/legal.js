@@ -13,5 +13,5 @@ const legalFields = (title, description) => [
   { key: "body", label: "Body", type: "RICHTEXT", helperText: "Must be reviewed by Refine's legal counsel before launch.", defaultValue: NOTICE },
 ];
 
-export const PRIVACY_FIELDS = legalFields("Privacy Policy", "Privacy Policy for Eden House The Park.");
-export const TERMS_FIELDS = legalFields("Terms & Conditions", "Terms and conditions for Eden House The Park.");
+export const PRIVACY_FIELDS = legalFields("Privacy policy", "Privacy Policy for Eden House The Park.");
+export const TERMS_FIELDS = legalFields("Terms & conditions", "Terms and conditions for Eden House The Park.");

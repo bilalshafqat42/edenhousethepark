@@ -5,7 +5,7 @@
  * The brochure button's link comes from the Brochure section.
  */
 export const INTRO_FIELDS = [
-  { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Project Overview" },
+  { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Project overview" },
   { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Everyday life, gently looked after" },
   {
     key: "body",
@@ -27,13 +27,13 @@ export const INTRO_FIELDS = [
     ],
     defaultValue: [
       { figure: "459", count: "459", label: "Residences" },
-      { figure: "2, 3, 4", count: "", label: "Bedroom Homes" },
-      { figure: "6.4 km", count: "", label: "Canal Promenade" },
+      { figure: "2, 3, 4", count: "", label: "Bedroom homes" },
+      { figure: "6.4 km", count: "", label: "Canal promenade" },
       { figure: "7", count: "7", label: "Low-rise buildings" },
       { figure: "Q3 2027", count: "", label: "Handover" },
     ],
   },
-  { key: "brochure-label", label: "First button label (opens the brochure)", type: "TEXT", defaultValue: "Download Brochure" },
+  { key: "brochure-label", label: "First button label (opens the brochure)", type: "TEXT", defaultValue: "Download brochure" },
   { key: "request-label", label: "Second button label", type: "TEXT", defaultValue: "Request a callback" },
   { key: "request-href", label: "Second button link", type: "LINK", defaultValue: "#contact" },
 ];

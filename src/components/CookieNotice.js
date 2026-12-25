@@ -73,7 +73,7 @@ export default function CookieNotice({ content = {} }) {
       onKeyDown={(e) => e.key === "Escape" && close()}
     >
       <div className="container cookie__inner">
-        <h2 id="cookie-title" className="h3 cookie__title"><InlineText value={content.title ?? "Your Privacy"} /></h2>
+        <h2 id="cookie-title" className="h3 cookie__title"><InlineText value={content.title ?? "Your privacy"} /></h2>
         <div className="btn-row">
           <button type="button" className="btn btn--line" onClick={() => choose("custom")}><InlineText value={content["choose-label"] ?? "Choose"} inLink /></button>
           <button type="button" className="btn btn--line" onClick={() => choose("essential")}><InlineText value={content["reject-label"] ?? "Reject non-essential"} inLink /></button>

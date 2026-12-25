@@ -231,6 +231,52 @@ const LISTS = {
   },
 };
 
+/*
+ * Buttons, labels and small headings in sentence case (December 2026). A
+ * panel field holding the same words in any capitalisation ("Payment Plan",
+ * "PAYMENT PLAN") shows them as below; different wording is left alone.
+ * Rules already set above for a field take priority.
+ */
+const SENTENCE_CASE = {
+  intro: { eyebrow: "Project overview", "brochure-label": "Download brochure" },
+  features: { eyebrow: "Project features", "cta-label": "Submit request" },
+  floorPlans: { "cta-label": "View floor plan samples" },
+  hero: { "cta-label": "Get prices & floor plans" },
+  payment: { eyebrow: "Payment plan", "before-label": "Before handover", "handover-label": "On handover", "brochure-label": "Download brochure" },
+  about: { "brochure-label": "Download brochure" },
+  contact: { eyebrow: "Reach out to us", "button-label": "Enquire now" },
+  contactForm: {
+    "first-name-label": "First name", "last-name-label": "Last name", "residence-label": "Residence type",
+    "phone-label": "Mobile phone", "submit-label": "Submit a request", "thank-you-title": "Thank you",
+  },
+  cookies: { title: "Your privacy" },
+  location: { "reset-label": "Reset view", "directions-label": "See directions" },
+  notFound: { title: "Page not found", "home-label": "Back to the home page" },
+  thankYou: { title: "Thank you", "brochure-label": "Download brochure", "floor-plans-label": "Download floor plans", "home-label": "Back to the home page" },
+  privacy: { title: "Privacy policy" },
+  terms: { title: "Terms & conditions" },
+};
+const SENTENCE_CASE_LISTS = {
+  navigation: { links: { label: ["Payment plan", "Floor plans"] } },
+  intro: { stats: { label: ["Bedroom homes", "Canal promenade"] } },
+  features: { items: { label: ["Bedroom homes", "Canal promenade"] } },
+  floorPlans: { plans: Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`row-${n}-label`, ["Suite area", "Balcony area", "Total area"]])) },
+  footer: { partners: { label: ["Development by", "Owned by", "Sales partner"] } },
+};
+for (const [section, fields] of Object.entries(SENTENCE_CASE)) {
+  FIELDS[section] ??= {};
+  for (const [field, text] of Object.entries(fields)) FIELDS[section][field] ??= [text, text];
+}
+for (const [section, lists] of Object.entries(SENTENCE_CASE_LISTS)) {
+  LISTS[section] ??= {};
+  for (const [list, fields] of Object.entries(lists)) {
+    LISTS[section][list] ??= {};
+    const rules = [LISTS[section][list]["*"] ?? []].flat();
+    for (const [field, texts] of Object.entries(fields)) for (const text of texts) rules.push({ [field]: [text, text] });
+    LISTS[section][list]["*"] = rules;
+  }
+}
+
 function matchesOld(value, old) {
   return Array.isArray(old) ? old.some((o) => sameCopy(value, o)) : sameCopy(value, old);
 }

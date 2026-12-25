@@ -6,6 +6,7 @@
    text is on screen. "block" keeps text hidden for a moment while a font
    loads instead of flashing a non-brand font.
    ========================================================================== */
+@font-face { font-family: "Ivy Presto Display"; src: url("/webfonts/IvyPrestoDisplay-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: block; }
 @font-face { font-family: "Ivy Presto Display"; src: url("/webfonts/IvyPrestoDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
 @font-face { font-family: "Beausite Classic"; src: url("/webfonts/BeausiteClassicWeb-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: block; }
 @font-face { font-family: "Beausite Classic"; src: url("/webfonts/BeausiteClassicWeb-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
@@ -1027,3 +1028,30 @@ html.has-cookie-bar .cookie { display: block; }
   100% { left: 100%; opacity: 0; }
 }
 @keyframes status-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ==========================================================================
+   December 2026 type review
+   - Headings: Ivy Presto Display Light, left-aligned, with their small
+     heading, intro and buttons (figures and carousels keep their layout).
+   - Buttons and labels: sentence case, as typed (no forced capitals), with
+     the tracking and size set for lower case.
+   ========================================================================== */
+.h1, .h2, .h3, .display-40, .display-46, .hero__title, .amenity__title,
+.spec__title, .place__caption-title, .legal-body h2, .legal-body h3, .legal-body h4 { font-weight: 300; }
+.h1, .h2, .h3 { letter-spacing: .01em; }
+
+.btn, .hero__cta, .label, .eyebrow, .chip, .tab, .skip-link, .lightbox__caption,
+.enquiry__points-title, .map-marker__label, .h1, .h2, .h3, .spec__title, .mobile-menu li a { text-transform: none; }
+.btn, .hero__cta, .tab { font-size: 13px; letter-spacing: .02em; text-indent: .02em; }
+.chip { letter-spacing: .02em; text-indent: .02em; font-size: 12px; }
+.label, .eyebrow { font-size: 13px; letter-spacing: .02em; }
+.skip-link, .lightbox__caption, .enquiry__points-title { font-size: 13px; letter-spacing: .02em; }
+.map-marker__label { font-size: 11px; letter-spacing: .02em; }
+.mobile-menu li a { letter-spacing: .01em; }
+
+.hero__content { align-items: flex-start; text-align: left; }
+.overview, .place, .payment, .register, .amenities__head { text-align: left; }
+.overview .lead, .place .lead, .amenities__head .lead { margin: 0; }
+.overview__actions, .payment .btn-row { justify-content: flex-start; }
+.payment__summary, .payment .fine { margin-left: 0; margin-right: 0; }
+.register .lead { margin: 0 0 var(--gap-actions); }

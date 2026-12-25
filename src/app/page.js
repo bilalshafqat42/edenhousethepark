@@ -206,7 +206,7 @@ export default async function Home() {
               ))}
             </ul>
             <div className="btn-row overview__actions">
-              <BrochureLink className="btn btn--line" label={intro["brochure-label"]} />
+              <BrochureLink className="btn btn--fill" label={intro["brochure-label"]} />
               <a href={safeHref(intro["request-href"], "#contact")} className="btn btn--line" data-enquire="request"><InlineText value={intro["request-label"]} inLink /></a>
             </div>
           </div>
@@ -277,7 +277,7 @@ export default async function Home() {
               <InlineText value={payment["fine-print"]} />
             </p>
             <div className="btn-row">
-              <BrochureLink className="btn btn--line" label={payment["brochure-label"]} />
+              <BrochureLink className="btn btn--fill" label={payment["brochure-label"]} />
               <a href={safeHref(payment["cta-href"], "#contact")} className="btn btn--line" data-enquire="request"><InlineText value={payment["cta-label"]} inLink /></a>
             </div>
           </div>

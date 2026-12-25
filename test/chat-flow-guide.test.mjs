@@ -91,3 +91,15 @@ test("chat keeps Eden's own numbers, not Mövenpick's", () => {
   assert.equal(DEFAULT_CALL_NUMBER, "+97144230167");
   assert.equal(DEFAULT_WHATSAPP_NUMBER, "");
 });
+
+test("buttons and labels saved in Title Case show in sentence case", () => {
+  assert.equal(applyCopyUpdates("payment", { eyebrow: "Payment Plan", "before-label": "BEFORE HANDOVER" }).eyebrow, "Payment plan");
+  assert.equal(applyCopyUpdates("payment", { "before-label": "BEFORE HANDOVER" })["before-label"], "Before handover");
+  assert.equal(applyCopyUpdates("contactForm", { "submit-label": "Submit A Request" })["submit-label"], "Submit a request");
+  assert.equal(applyCopyUpdates("contactForm", { "submit-label": "Send" })["submit-label"], "Send");
+  const nav = applyCopyUpdates("navigation", { links: [{ label: "About" }, { label: "Payment Plan", href: "#p" }] }).links;
+  assert.deepEqual(nav, [{ label: "About" }, { label: "Payment plan", href: "#p" }]);
+  assert.equal(applyCopyUpdates("footer", { partners: [{ label: "Development By", name: "H&H" }] }).partners[0].label, "Development by");
+  assert.equal(applyCopyUpdates("floorPlans", { plans: [{ "row-2-label": "Balcony Area" }] }).plans[0]["row-2-label"], "Balcony area");
+  assert.equal(applyCopyUpdates("intro", { "request-label": "Submit Request" })["request-label"], "Request a callback");
+});

@@ -1,6 +1,6 @@
 /*
  * Register your interest: a full-width render with a heading, text and an
- * "Enquire Now" button that opens the enquiry form in a pop-up. The contact
+ * "Enquire now" button that opens the enquiry form in a pop-up. The contact
  * details are listed in the footer's Contact column.
  */
 export const CONTACT_FIELDS = [
@@ -11,7 +11,7 @@ export const CONTACT_FIELDS = [
     helperText: "Wide landscape render; it is darkened so the white text reads on it.",
     defaultValue: "/images/renders/hero-aerial-canal-2876.jpg",
   },
-  { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Reach Out To Us" },
+  { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Reach out to us" },
   { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Register your interest" },
   {
     key: "intro",
@@ -21,7 +21,7 @@ export const CONTACT_FIELDS = [
     defaultValue:
       "Share your details and our sales team will send prices, available units and floor plans.",
   },
-  { key: "button-label", label: "Button label (opens the enquiry form)", type: "TEXT", defaultValue: "Enquire Now" },
+  { key: "button-label", label: "Button label (opens the enquiry form)", type: "TEXT", defaultValue: "Enquire now" },
   { key: "form-title", label: "Enquiry pop-up heading", type: "TEXT", defaultValue: "Register your interest" },
   { key: "form-eyebrow", label: "Enquiry pop-up small heading", type: "TEXT", defaultValue: "Eden House The Park" },
   {
