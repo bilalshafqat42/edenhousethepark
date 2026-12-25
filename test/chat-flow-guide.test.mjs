@@ -49,7 +49,8 @@ test("guide timings and office hours: opens after 6s, teaser 15s or 40%, gone af
 });
 
 test("guide opening lines, with the project name filled in from the panel", () => {
-  assert.equal(STRINGS.en.greetingTitle, "Hi there, welcome to {{project_name}} by Refine!");
+  assert.equal(STRINGS.en.greetingTitle, "Welcome to {{project_name}}. How can we help?");
+  assert.equal(applyCopyUpdates("chatTextEn", { greetingTitle: "Hi there, welcome to {{project_name}} by Refine!" }).greetingTitle, STRINGS.en.greetingTitle);
   assert.match(STRINGS.en.greetingSubtitle, /the floor plans, the payment plan/);
   assert.doesNotMatch(STRINGS.en.greetingSubtitle, /prices/);
   assert.match(STRINGS.ar.greetingSubtitle, /بالمخططات/);

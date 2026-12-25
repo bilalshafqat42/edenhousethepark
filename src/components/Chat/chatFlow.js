@@ -197,7 +197,7 @@ export const STRINGS = {
     toggleHoverLabel: "Talk to Us",
 
     // Opening lines from the Refine chat flow guide (Mövenpick chat, 4 Dec 2026)
-    greetingTitle: "Hi there, welcome to {{project_name}} by Refine!",
+    greetingTitle: "Welcome to {{project_name}}. How can we help?",
     greetingSubtitle:
       "Answer a few quick questions and I'll get you the floor plans, the payment plan, and a direct line to our team, takes under a minute.",
 
@@ -294,7 +294,7 @@ export const STRINGS = {
     minimiseChatAria: "تصغير المحادثة",
     toggleHoverLabel: "تحدث معنا",
 
-    greetingTitle: "مرحباً، أهلاً بك في {{project_name}} من Refine!",
+    greetingTitle: "أهلاً بك في {{project_name}}. كيف يمكننا مساعدتك؟",
     greetingSubtitle:
       "أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا، في أقل من دقيقة.",
 

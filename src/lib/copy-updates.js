@@ -34,12 +34,12 @@ const FIELDS = {
   // Refine chat flow guide (Mövenpick chat): opening lines (Eden keeps
   // "floor plans", copy deck items 95 and 96) and 9:00-17:00 hours
   chatTextEn: {
-    greetingTitle: ["Hi there, thanks for visiting {{project_name}} by Refine.", "Hi there, welcome to {{project_name}} by Refine!"],
+    greetingTitle: [["Hi there, thanks for visiting {{project_name}} by Refine.", "Hi there, welcome to {{project_name}} by Refine!"], "Welcome to {{project_name}}. How can we help?"],
     greetingSubtitle: ["Answer a few quick questions and I'll get you the floor plans, the payment plan and a direct line to our team.", "Answer a few quick questions and I'll get you the floor plans, the payment plan, and a direct line to our team, takes under a minute."],
     scheduleText: ["Our experts are back Mon–Fri, 9 AM–6 PM. When should we call you?", "Our experts are back Mon–Fri, 9:00–17:00 (Dubai time). When should we call you?"],
   },
   chatTextAr: {
-    greetingTitle: ["مرحباً، شكراً لزيارتك {{project_name}} من Refine.", "مرحباً، أهلاً بك في {{project_name}} من Refine!"],
+    greetingTitle: [["مرحباً، شكراً لزيارتك {{project_name}} من Refine.", "مرحباً، أهلاً بك في {{project_name}} من Refine!"], "أهلاً بك في {{project_name}}. كيف يمكننا مساعدتك؟"],
     greetingSubtitle: ["أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا.", "أجب عن بضعة أسئلة سريعة وسأزودك بالمخططات وخطة الدفع وخط تواصل مباشر مع فريقنا، في أقل من دقيقة."],
     scheduleText: ["خبراؤنا متاحون من الاثنين إلى الجمعة، من 9 صباحاً حتى 6 مساءً. متى نتصل بك؟", "خبراؤنا متاحون من الاثنين إلى الجمعة، من 9:00 حتى 17:00 (بتوقيت دبي). متى نتصل بك؟"],
   },

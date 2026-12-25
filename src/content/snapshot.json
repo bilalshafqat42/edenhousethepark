@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T07:29:11.487Z",
+ "generatedAt": "2026-12-25T07:34:09.149Z",
  "sections": {
   "navigation": [
    {
@@ -1603,7 +1603,7 @@
    {
     "key": "greetingTitle",
     "type": "TEXT",
-    "value": "Hi there, welcome to {{project_name}} by Refine!",
+    "value": "Welcome to {{project_name}}. How can we help?",
     "imageUrl": null
    },
    {
@@ -2139,7 +2139,7 @@
    {
     "key": "greetingTitle",
     "type": "TEXT",
-    "value": "مرحباً، أهلاً بك في {{project_name}} من Refine!",
+    "value": "أهلاً بك في {{project_name}}. كيف يمكننا مساعدتك؟",
     "imageUrl": null
    },
    {
