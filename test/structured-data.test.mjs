@@ -26,7 +26,7 @@ test("today's content gives the developer and the project, with no blank or inve
   assert.equal(project["@type"], "ApartmentComplex");
   assert.equal(project.name, "Eden House The Park");
   assert.equal(project.url, `${SITE}/`);
-  assert.equal(project.image, `${SITE}/images/renders/hero-aerial-canal.jpg`);
+  assert.equal(project.image, `${SITE}/images/renders/hero-aerial-canal-2876.jpg`);
   assert.deepEqual(project.numberOfAccommodationUnits, { "@type": "QuantitativeValue", value: 459 });
   assert.equal(project.telephone, "+97144230167");
   // Not supplied yet, so not published

@@ -9,7 +9,7 @@ export const CONTACT_FIELDS = [
     label: "Background image",
     type: "IMAGE",
     helperText: "Wide landscape render; it is darkened so the white text reads on it.",
-    defaultValue: "/images/renders/hero-aerial-canal.jpg",
+    defaultValue: "/images/renders/hero-aerial-canal-2876.jpg",
   },
   { key: "eyebrow", label: "Small heading", type: "TEXT", defaultValue: "Reach Out To Us" },
   { key: "heading", label: "Heading", type: "TEXT", defaultValue: "Register your interest" },

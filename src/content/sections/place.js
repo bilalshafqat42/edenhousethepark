@@ -29,7 +29,7 @@ export const PLACE_FIELDS = [
     ],
     defaultValue: [
       {
-        image: `${R}/hero-aerial-canal.jpg`,
+        image: `${R}/hero-aerial-canal-2876.jpg`,
         alt: "Life along the canal",
         title: "Life along the canal",
         text: "Direct access to the 6.4 km canal promenade, straight from the community.",

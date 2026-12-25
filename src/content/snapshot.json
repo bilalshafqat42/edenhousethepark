@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-22T11:36:27.604Z",
+ "generatedAt": "2026-12-25T07:20:36.931Z",
  "sections": {
   "navigation": [
    {
@@ -104,7 +104,7 @@
     "key": "image",
     "type": "IMAGE",
     "value": null,
-    "imageUrl": "/images/renders/hero-aerial-canal.jpg"
+    "imageUrl": "/images/renders/hero-aerial-canal-2876.jpg"
    },
    {
     "key": "image-alt",
@@ -224,7 +224,7 @@
     "type": "LIST",
     "items": [
      {
-      "image": "/images/renders/hero-aerial-canal.jpg",
+      "image": "/images/renders/hero-aerial-canal-2876.jpg",
       "alt": "Life along the canal",
       "title": "Life along the canal",
       "text": "Direct access to the 6.4 km canal promenade, straight from the community.",
@@ -931,7 +931,7 @@
     "key": "image",
     "type": "IMAGE",
     "value": null,
-    "imageUrl": "/images/renders/hero-aerial-canal.jpg"
+    "imageUrl": "/images/renders/hero-aerial-canal-2876.jpg"
    },
    {
     "key": "eyebrow",

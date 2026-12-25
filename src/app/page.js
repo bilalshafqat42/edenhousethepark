@@ -344,7 +344,7 @@ export default async function Home() {
         {/* Register your interest: full-width render; the button opens the form */}
         <section className="register" id="contact" aria-labelledby="register-title">
           <div className="register__media" aria-hidden="true">
-            <Image src={safeImageSrc(contact.image, "/images/renders/hero-aerial-canal.jpg")} alt="" fill sizes="100vw" />
+            <Image src={safeImageSrc(contact.image, "/images/renders/hero-aerial-canal-2876.jpg")} alt="" fill sizes="100vw" />
           </div>
           <div className="container register__content">
             <p className="eyebrow" data-reveal="eyebrow"><InlineText value={contact.eyebrow} /></p>
