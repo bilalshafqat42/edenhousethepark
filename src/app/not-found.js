@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import InlineText from "@/components/InlineText";
 import { SubPageFrame } from "@/components/Legal/LegalPage";
+import { CHROME_SECTIONS, PageInfo } from "@/components/SiteChrome";
 import { StatusRise } from "@/components/StatusPage";
 import { readSections } from "@/lib/page-content";
 import { plainTextValues } from "@/lib/inline-text";
@@ -13,7 +14,8 @@ export async function generateMetadata() {
 }
 
 export default async function NotFound() {
-  const { notFound: page } = await readSections(["notFound"]);
+  const c = await readSections(["notFound", ...CHROME_SECTIONS]);
+  const page = c.notFound;
 
   return (
     <SubPageFrame>
@@ -26,6 +28,7 @@ export default async function NotFound() {
             <Link href="/" className="btn btn--fill"><InlineText value={page["home-label"]} inLink /></Link>
             <Link href="/#contact" className="btn btn--line"><InlineText value={page["contact-label"]} inLink /></Link>
           </StatusRise>
+          <StatusRise step={4}><PageInfo c={c} linksHeading={page["links-heading"]} contactHeading={page["contact-heading"]} /></StatusRise>
         </div>
       </main>
     </SubPageFrame>

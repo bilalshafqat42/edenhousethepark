@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import AutoDownload from "@/components/AutoDownload";
 import InlineText from "@/components/InlineText";
 import { SubPageFrame } from "@/components/Legal/LegalPage";
-import { StatusLogo, StatusRise } from "@/components/StatusPage";
+import { StatusRise } from "@/components/StatusPage";
+import { CHROME_SECTIONS, PageInfo } from "@/components/SiteChrome";
 import { bundledDownload } from "@/lib/bundled-download";
 import { readSections } from "@/lib/page-content";
 import { plainTextValues } from "@/lib/inline-text";
@@ -30,11 +31,12 @@ export async function generateMetadata() {
 }
 
 export default async function ThankYou({ searchParams }) {
-  const [{ thankYou: page, brochure }, params, jar] = await Promise.all([
-    readSections(["thankYou", "brochure"]),
+  const [c, params, jar] = await Promise.all([
+    readSections(["thankYou", "brochure", ...CHROME_SECTIONS]),
     searchParams,
     cookies(),
   ]);
+  const { thankYou: page, brochure } = c;
   const purpose = typeof params?.download === "string" && Object.hasOwn(DOWNLOADS, params.download) ? params.download : "";
   const wanted = purpose ? DOWNLOADS[purpose] : null;
   const unlocked = jar.get(LEAD_COOKIE_NAME)?.value === "1";
@@ -44,21 +46,23 @@ export default async function ThankYou({ searchParams }) {
 
   return (
     <SubPageFrame>
-      <main id="main" className="section about legal-main status thank-you">
-        <div className="container status__inner">
-          <StatusLogo />
+      <main id="main" className="section about legal-main status not-found thank-you">
+        <div className="container not-found__inner">
           <StatusRise step={0} as="h1" className="h2"><InlineText value={page.title} /></StatusRise>
-          <StatusRise step={1} as="p" className="lead legal-body"><InlineText value={page.body} /></StatusRise>
-          {fileHref && <StatusRise step={2} as="p" className="lead legal-body thank-you__file"><InlineText value={page[wanted.text]} /></StatusRise>}
+          <StatusRise step={1} as="p" className="lead not-found__text"><InlineText value={page.body} /></StatusRise>
+          {fileHref && <StatusRise step={2} as="p" className="lead not-found__text thank-you__file"><InlineText value={page[wanted.text]} /></StatusRise>}
           {fileHref && <AutoDownload href={fileHref} />}
-          <StatusRise step={3} className="not-found__actions btn-row">
+          <StatusRise step={3} as="p" className="lead not-found__text thank-you__info"><InlineText value={page.info} /></StatusRise>
+          <StatusRise step={4} className="not-found__actions btn-row">
             {fileHref && (
               <a href={fileHref} className="btn btn--fill" download>
                 <InlineText value={page[wanted.label]} inLink />
               </a>
             )}
-            <Link href="/" className="btn btn--line"><InlineText value={page["home-label"]} inLink /></Link>
+            <Link href="/" className={fileHref ? "btn btn--line" : "btn btn--fill"}><InlineText value={page["home-label"]} inLink /></Link>
+            {!fileHref && <Link href="/#contact" className="btn btn--line"><InlineText value={page["contact-label"]} inLink /></Link>}
           </StatusRise>
+          <StatusRise step={5}><PageInfo c={c} linksHeading={page["links-heading"]} contactHeading={page["contact-heading"]} /></StatusRise>
         </div>
       </main>
     </SubPageFrame>

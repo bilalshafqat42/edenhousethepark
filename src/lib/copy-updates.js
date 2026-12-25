@@ -14,7 +14,7 @@
  *
  * Pure, no dependencies.
  */
-import { NOTICE, TERMS_DUMMY } from "@/content/sections/legal";
+import { NOTICE, TERMS_BODY } from "@/content/sections/legal";
 const SIEMENS_OLD =
   "Porcelain tile flooring, natural wood-textured wall panelling, bespoke kitchens and integrated Siemens-or-similar appliances.";
 const SIEMENS_NEW =
@@ -23,8 +23,8 @@ const CANAL_OLD_TEXT = "Direct access to the 6.4 km canal promenade, with waterf
 
 // section -> field -> [old, new]
 const FIELDS = {
-  // Dummy Terms of use replaces the holding notice until legal text is saved
-  terms: { body: [NOTICE, TERMS_DUMMY] },
+  // General Terms of use replace the holding notice (December 2026)
+  terms: { title: [["Terms & conditions", "Terms and conditions"], "Terms of use"], body: [NOTICE, TERMS_BODY] },
   seo: {
     "meta-title": ["Eden House The Park by Refine | Low-Rise Living On The Canal", "Eden House The Park | Low-rise living on the Dubai Water Canal"],
     "meta-description": ["Low-Rise Residences On The Dubai Water Canal, Developed By H&H", "Seven low-rise buildings beside Al Safa Park, developed by H&H. Two, three and four-bedroom residences on the Dubai Water Canal."],
@@ -68,6 +68,7 @@ const FIELDS = {
     "submit-label": ["Submit a request", "Send request"],
   },
   footer: {
+    "terms-label": [["Terms & Conditions", "Terms and conditions"], "Terms of use"],
     "privacy-label": ["Privacy Policy", "Privacy policy"],
     "manage-cookies-label": ["Manage Cookies", "Manage cookies"],
     // December footer sample: DLD permit wording
@@ -288,7 +289,7 @@ const SENTENCE_CASE = {
   notFound: { title: "Page not found", "home-label": "Back to the home page" },
   thankYou: { title: "Thank you", "brochure-label": "Download brochure", "floor-plans-label": "Download floor plans", "home-label": "Back to the home page" },
   privacy: { title: "Privacy policy" },
-  terms: { title: "Terms & conditions" },
+  terms: { title: "Terms of use" },
 };
 const SENTENCE_CASE_LISTS = {
   navigation: { links: { label: ["Payment plan", "Floor plans"] } },

@@ -89,5 +89,7 @@ export const FOOTER_FIELDS = [
     helperText: "Refine's company privacy policy by default. Use /privacy for this site's own Privacy page instead.",
     defaultValue: "https://refinedubai.com/privacy-policy/",
   },
-  { key: "terms-label", label: "Terms link (not shown in the footer at the moment)", type: "TEXT", defaultValue: "Terms & Conditions" },
+  { key: "terms-label", label: "Terms of use link", type: "TEXT", defaultValue: "Terms of use" },
+  { key: "cookie-policy-label", label: "Cookie policy link", type: "TEXT", defaultValue: "Cookie policy" },
+  { key: "disclaimer-label", label: "Disclaimer link", type: "TEXT", defaultValue: "Disclaimer" },
 ];

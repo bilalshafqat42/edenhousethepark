@@ -42,7 +42,7 @@ export async function SubPageFrame({ children }) {
   );
 }
 
-export default async function LegalPage({ slug }) {
+export default async function LegalPage({ slug, children }) {
   const { [slug]: page } = await readSections([slug]);
 
   return (
@@ -51,6 +51,7 @@ export default async function LegalPage({ slug }) {
         <div className="container">
           <h1 className="h2"><InlineText value={page.title} /></h1>
           <div className="body about__body legal-body" dangerouslySetInnerHTML={{ __html: sanitizeRichText(page.body) }} />
+          {children}
         </div>
       </main>
     </SubPageFrame>

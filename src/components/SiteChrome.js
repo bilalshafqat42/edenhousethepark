@@ -113,6 +113,9 @@ export function SiteFooter({ c, home = false }) {
                   <InlineText value={footer["privacy-label"]} inLink />
                 </a>
               </li>
+              <li><Link href="/terms"><InlineText value={footer["terms-label"]} inLink /></Link></li>
+              <li><Link href="/cookies"><InlineText value={footer["cookie-policy-label"]} inLink /></Link></li>
+              <li><Link href="/disclaimer"><InlineText value={footer["disclaimer-label"]} inLink /></Link></li>
               <li><button type="button" className="footer__link" data-manage-cookies><InlineText value={footer["manage-cookies-label"]} inLink /></button></li>
             </ul>
           </div>
@@ -161,5 +164,39 @@ export function SiteFooter({ c, home = false }) {
         </div>
       </div>
     </footer>
+  );
+}
+
+/*
+ * General information for the 404 and thank-you pages: the footer's own
+ * section links and contact details, so they always match the footer.
+ */
+export function PageInfo({ c, linksHeading, contactHeading }) {
+  const link = linkFor(false);
+  const links = list(c.footer["explore-links"]);
+  const contacts = list(c.contact.details).map((item) => ({ ...item, href: safeHref(item.href, "/#contact") }));
+  return (
+    <div className="page-info">
+      {links.length > 0 && (
+        <div>
+          <p className="label"><InlineText value={linksHeading} /></p>
+          <ul className="page-info__list">
+            {links.map((item, i) => (
+              <li key={i}><a href={link(item.href, "/")}><InlineText value={item.label} inLink /></a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {contacts.length > 0 && (
+        <div>
+          <p className="label"><InlineText value={contactHeading} /></p>
+          <ul className="page-info__list">
+            {contacts.map((d, i) => (
+              <li key={i}><a href={d.href} aria-label={plain(d.label) ? `${plain(d.label)}: ${plain(d.value)}` : undefined}><InlineText value={d.value} inLink /></a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }

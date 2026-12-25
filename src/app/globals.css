@@ -1065,3 +1065,12 @@ html.has-cookie-bar .cookie { display: block; }
 .not-found .status__rise { animation-delay: calc(.1s + var(--step, 0) * .1s); }
 .not-found .not-found__inner .h2 { margin: 0 0 var(--gap-lead); }
 .not-found .not-found__actions { margin-top: var(--gap-actions); }
+
+/* 404 and thank-you: general information (section links and contact details) */
+.page-info { display: flex; flex-wrap: wrap; gap: 32px 72px; margin-top: var(--gap-content); padding-top: 32px; border-top: 1px solid var(--line, rgba(60, 56, 50, .15)); }
+.page-info .label { margin-bottom: 14px; }
+.page-info__list li + li { margin-top: 8px; }
+.page-info__list a { color: var(--caffe); text-underline-offset: 4px; }
+.page-info__list a:hover { text-decoration: underline; }
+.thank-you .thank-you__info, .thank-you .thank-you__file { margin-top: 14px; }
+.legal-actions { margin-top: var(--gap-actions); }

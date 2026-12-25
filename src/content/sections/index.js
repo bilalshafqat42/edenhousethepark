@@ -14,7 +14,7 @@ import { HERO_FIELDS } from "@/content/sections/hero";
 import { IMAGE_STRIPS_FIELDS } from "@/content/sections/imageStrips";
 import { INTERIORS_FIELDS } from "@/content/sections/interiors";
 import { INTRO_FIELDS } from "@/content/sections/intro";
-import { PRIVACY_FIELDS, TERMS_FIELDS } from "@/content/sections/legal";
+import { COOKIE_POLICY_FIELDS, DISCLAIMER_FIELDS, PRIVACY_FIELDS, TERMS_FIELDS } from "@/content/sections/legal";
 import { LABELS_FIELDS } from "@/content/sections/labels";
 import { LOCATION_FIELDS } from "@/content/sections/location";
 import { NAVIGATION_FIELDS } from "@/content/sections/navigation";
@@ -70,11 +70,27 @@ export const SECTION_REGISTRY = {
     viewLiveLabel: "View live page",
   },
   terms: {
-    label: "Terms & Conditions",
+    label: "Terms of Use",
     group: "legal",
     minRole: "ADMIN",
     fields: TERMS_FIELDS,
     viewLiveHref: "/terms",
+    viewLiveLabel: "View live page",
+  },
+  cookiePolicy: {
+    label: "Cookie Policy",
+    group: "legal",
+    minRole: "ADMIN",
+    fields: COOKIE_POLICY_FIELDS,
+    viewLiveHref: "/cookies",
+    viewLiveLabel: "View live page",
+  },
+  disclaimer: {
+    label: "Disclaimer",
+    group: "legal",
+    minRole: "ADMIN",
+    fields: DISCLAIMER_FIELDS,
+    viewLiveHref: "/disclaimer",
     viewLiveLabel: "View live page",
   },
   seo: { label: "SEO & Sharing", group: "seo", minRole: "ADMIN", fields: SEO_FIELDS },

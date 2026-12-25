@@ -22,5 +22,15 @@ export const THANK_YOU_FIELDS = [
     defaultValue: "Your floor plans are downloading. If they do not start, use the button below.",
   },
   { key: "floor-plans-label", label: "Floor plans download button", type: "TEXT", defaultValue: "Download floor plans" },
+  {
+    key: "info",
+    label: "Text below (general information)",
+    type: "TEXT",
+    long: true,
+    defaultValue: "In the meantime, you can explore the residences, the payment plan and the location, or contact our sales team directly.",
+  },
+  { key: "links-heading", label: "Heading above the section links", type: "TEXT", defaultValue: "Explore" },
+  { key: "contact-heading", label: "Heading above the contact details", type: "TEXT", defaultValue: "Get in touch" },
   { key: "home-label", label: "Button label (back to the home page)", type: "TEXT", defaultValue: "Back to the home page" },
+  { key: "contact-label", label: "Second button label (contact)", type: "TEXT", defaultValue: "Contact us" },
 ];

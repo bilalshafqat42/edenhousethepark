@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T10:37:03.814Z",
+ "generatedAt": "2026-12-25T10:44:28.347Z",
  "sections": {
   "navigation": [
    {
@@ -1317,7 +1317,19 @@
    {
     "key": "terms-label",
     "type": "TEXT",
-    "value": "Terms & Conditions",
+    "value": "Terms of use",
+    "imageUrl": null
+   },
+   {
+    "key": "cookie-policy-label",
+    "type": "TEXT",
+    "value": "Cookie policy",
+    "imageUrl": null
+   },
+   {
+    "key": "disclaimer-label",
+    "type": "TEXT",
+    "value": "Disclaimer",
     "imageUrl": null
    }
   ],
@@ -1407,7 +1419,7 @@
    {
     "key": "body",
     "type": "TEXT",
-    "value": "The page you are looking for does not exist or has moved.",
+    "value": "The page you are looking for does not exist or has moved. You can find floor plans, the payment plan and the location from the links below, or get in touch with our team.",
     "imageUrl": null
    },
    {
@@ -1426,6 +1438,18 @@
     "key": "contact-label",
     "type": "TEXT",
     "value": "Contact us",
+    "imageUrl": null
+   },
+   {
+    "key": "links-heading",
+    "type": "TEXT",
+    "value": "Explore",
+    "imageUrl": null
+   },
+   {
+    "key": "contact-heading",
+    "type": "TEXT",
+    "value": "Get in touch",
     "imageUrl": null
    }
   ],
@@ -1467,9 +1491,33 @@
     "imageUrl": null
    },
    {
+    "key": "info",
+    "type": "TEXT",
+    "value": "In the meantime, you can explore the residences, the payment plan and the location, or contact our sales team directly.",
+    "imageUrl": null
+   },
+   {
+    "key": "links-heading",
+    "type": "TEXT",
+    "value": "Explore",
+    "imageUrl": null
+   },
+   {
+    "key": "contact-heading",
+    "type": "TEXT",
+    "value": "Get in touch",
+    "imageUrl": null
+   },
+   {
     "key": "home-label",
     "type": "TEXT",
     "value": "Back to the home page",
+    "imageUrl": null
+   },
+   {
+    "key": "contact-label",
+    "type": "TEXT",
+    "value": "Contact us",
     "imageUrl": null
    }
   ],
@@ -2614,6 +2662,46 @@
     "key": "wa-nurture-broker",
     "type": "TEXT",
     "value": "مرحباً، أنا {{first_name}} من {{company}}. أرجو إرسال حزمة الوسيط لمشروع {{project_name}}. #EDENHOUSETHEPARKPARTNER",
+    "imageUrl": null
+   }
+  ],
+  "cookiePolicy": [
+   {
+    "key": "title",
+    "type": "TEXT",
+    "value": "Cookie policy",
+    "imageUrl": null
+   },
+   {
+    "key": "meta-description",
+    "type": "TEXT",
+    "value": "What the Eden House The Park website stores in your browser.",
+    "imageUrl": null
+   },
+   {
+    "key": "body",
+    "type": "RICHTEXT",
+    "value": "<p>Last updated: December 2026</p><p>This page explains what the Eden House The Park website stores in your browser and how you can change your choice.</p><h2>What we store</h2><p><strong>Essential.</strong> Your cookie choice, so you are not asked again on every page. Small notes that keep the site working smoothly during your visit, for example that the opening animation or the chat preview has already been shown. After you send an enquiry, a cookie that lets you download the brochure or floor plans for one day. These cannot be switched off, because the site needs them to work as expected.</p><p><strong>Campaign attribution.</strong> If you arrived from an advertisement or a campaign link, we keep a note of which one for the duration of your visit, so that an enquiry can be credited to it. It is not used to build a profile of you.</p><p><strong>Analytics and advertising.</strong> Only if you choose \"Accept\", we load Google Tag Manager, which may set Google Analytics and advertising cookies to help us understand how the website is used and how our campaigns perform. If you reject non-essential cookies, these are not loaded and any that were set earlier are removed.</p><h2>Changing your mind</h2><p>You can change your choice at any time with the \"Manage cookies\" button below or the link in the footer. You can also delete stored data in your browser settings.</p><h2>Your rights</h2><p>Under the UAE Personal Data Protection Law you may ask what we hold about you, ask for it to be corrected, or ask for it to be deleted. Write to <a href=\"mailto:ehtp@refinedubai.com\">ehtp@refinedubai.com</a> and see our <a href=\"/privacy\">Privacy policy</a> for details.</p>",
+    "imageUrl": null
+   }
+  ],
+  "disclaimer": [
+   {
+    "key": "title",
+    "type": "TEXT",
+    "value": "Disclaimer",
+    "imageUrl": null
+   },
+   {
+    "key": "meta-description",
+    "type": "TEXT",
+    "value": "Disclaimer for the Eden House The Park website.",
+    "imageUrl": null
+   },
+   {
+    "key": "body",
+    "type": "RICHTEXT",
+    "value": "<p>Last updated: December 2026</p><p>The information on the Eden House The Park website is provided for general information only. It does not form part of any offer, contract or warranty.</p><h2>Images and renders</h2><p>Images, renders, videos and illustrations are artist impressions for indication only. They may show furniture, finishes, landscaping and views that are not included or that may differ from the completed development.</p><h2>Floor plans, sizes and specifications</h2><p>Floor plans, unit sizes, specifications, materials and amenities are indicative and may change during design and construction. Areas are approximate. Please refer to the sale and purchase agreement for the final details.</p><h2>Prices, payment plans and dates</h2><p>Availability, prices, payment plans and expected completion dates are subject to change without notice. Please confirm the current details with our sales team before making any decision.</p><h2>Location and travel times</h2><p>Distances and travel times are approximate and depend on route, traffic and time of day.</p><h2>No advice</h2><p>Nothing on the website is financial, legal, tax or investment advice. Please take independent professional advice before buying property.</p><h2>Contact us</h2><p>For the latest information, contact us at <a href=\"mailto:ehtp@refinedubai.com\">ehtp@refinedubai.com</a>.</p>",
     "imageUrl": null
    }
   ],
