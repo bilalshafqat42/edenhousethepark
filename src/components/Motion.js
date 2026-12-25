@@ -62,6 +62,28 @@ export default function Motion() {
       });
     };
     document.addEventListener("click", onLinkClick);
+    // The logo: back to the top of the home page, with a clean address.
+    // Capture phase, so it runs before next/link's own navigation.
+    const onLogoClick = (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!e.target.closest?.("a[data-to-top]")) return;
+      e.preventDefault();
+      gsap.to(window, {
+        scrollTo: { y: 0, autoKill: true },
+        duration: reduced ? 0 : 1.1,
+        ease: "power3.inOut",
+        overwrite: true,
+        onComplete: () => {
+          history.replaceState(null, "", location.pathname + location.search);
+          const main = document.getElementById("main");
+          if (main) {
+            if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+            main.focus({ preventScroll: true });
+          }
+        },
+      });
+    };
+    document.addEventListener("click", onLogoClick, true);
 
     // Flags the footer on <html> so the chat teaser steps aside over it.
     const footer = document.querySelector("footer");
@@ -139,6 +161,7 @@ export default function Motion() {
       progressBar?.scrollTrigger?.kill();
       progressBar?.kill();
       document.removeEventListener("click", onLinkClick);
+      document.removeEventListener("click", onLogoClick, true);
       footerObserver?.disconnect();
       mm.revert();
     };

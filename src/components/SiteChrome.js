@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import InlineText from "@/components/InlineText";
 import MobileMenu from "@/components/MobileMenu";
@@ -29,9 +30,11 @@ function linkFor(home) {
 
 function Logo({ ariaLabel, src, home, priority = false }) {
   return (
-    <a href={home ? "#top" : "/"} className="logo" aria-label={ariaLabel}>
+    // Always the home page. On the home page Motion glides to the top instead
+    // of reloading, and leaves a clean address (no #top).
+    <Link href="/" className="logo" aria-label={ariaLabel} {...(home ? { "data-to-top": "" } : {})}>
       <Image src={src} alt="" width={638} height={458} priority={priority} />
-    </a>
+    </Link>
   );
 }
 
