@@ -1125,3 +1125,8 @@ html.has-cookie-bar .cookie { display: block; }
   .footer__grid .footer__legal { grid-area: legal; margin-top: 0; }
   .footer__partners { grid-area: partners; }
 }
+
+/* Gallery slides on phones: 30% taller than the desktop shape (December 2026) */
+@media (max-width: 600px) {
+  .place__slide { aspect-ratio: 761 / 879; }
+}
