@@ -34,6 +34,14 @@ function markerElement({ name, icon = "project", side = "right" }, kind) {
   return el;
 }
 
+// Stand-in project position until the panel has the real one: about 320 m
+// east and 190 m north of the Al Safa Park pin, on the canal side, the spot
+// marked on the director's screenshot (December 2026).
+function besidePark([lng, lat]) {
+  const metresPerDegree = 111320;
+  return [lng + 320 / (metresPerDegree * Math.cos((lat * Math.PI) / 180)), lat + 190 / metresPerDegree];
+}
+
 // Anchor on the pin's centre, whichever side the label is on.
 const PIN_HALF = 12;
 const markerOptions = (element, side) =>
@@ -140,13 +148,32 @@ export default function LocationExplorer({ content, children }) {
         applyRoadStyle(map);
         homeRef.current = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
 
-        if (PROJECT.coords) {
-          // The project itself: the Eden House logo, centred on its position
+        // The project itself: the Eden House favicon, centred on its
+        // position. Until that position is set in the panel, it sits beside
+        // the Al Safa Park pin (besidePark). Directions never use this
+        // stand-in position.
+        const safaPark = PLACES.find((place) => /al\s*safa\s*park/i.test(place.name ?? ""));
+        if (PROJECT.coords || safaPark) {
           const el = document.createElement("div");
           el.className = "map-marker map-marker--logo";
           el.setAttribute("aria-hidden", "true");
-          el.innerHTML = '<img src="/logo/eden-house-black.svg" alt="" width="638" height="458">';
-          new mapboxgl.Marker({ element: el, anchor: "center" }).setLngLat(PROJECT.coords).addTo(map);
+          el.innerHTML = '<img src="/icons/favicon-light.svg" alt="" width="44" height="44">';
+          const marker = new mapboxgl.Marker({ element: el, anchor: "center" })
+            .setLngLat(PROJECT.coords ?? besidePark(safaPark.coords))
+            .addTo(map);
+          // Zoomed out, the stand-in spot is only a few pixels from the park
+          // pin, so the favicon moves to the clear side of that pin instead.
+          if (!PROJECT.coords) {
+            const parkSide = safaPark.side === "left" ? 1 : -1;
+            const place = () => {
+              if (map.getZoom() >= 13) return marker.setOffset([0, 0]);
+              const park = map.project(safaPark.coords);
+              const spot = map.project(besidePark(safaPark.coords));
+              marker.setOffset([park.x + parkSide * 40 - spot.x, park.y - spot.y]);
+            };
+            place();
+            map.on("zoom", place);
+          }
         }
         for (const place of PLACES) {
           const el = markerElement(place, "place");

@@ -1075,7 +1075,7 @@ html.has-cookie-bar .cookie { display: block; }
 .thank-you .thank-you__info, .thank-you .thank-you__file { margin-top: 14px; }
 .legal-actions { margin-top: var(--gap-actions); }
 
-/* Location map: the project shown as the Eden House logo (as in the director's sample) */
-.map-marker--logo { cursor: default; pointer-events: none; }
-.map-marker--logo img { display: block; width: 130px; height: auto; }
-@media (max-width: 600px) { .map-marker--logo img { width: 96px; } }
+/* Location map: the project shown as the Eden House favicon */
+.map-marker--logo { cursor: default; pointer-events: none; z-index: 5; }
+.map-marker--logo img { display: block; width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 2px 10px rgba(55, 53, 48, .18); }
+@media (max-width: 600px) { .map-marker--logo img { width: 36px; height: 36px; border-radius: 8px; } }
