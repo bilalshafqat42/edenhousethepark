@@ -26,7 +26,7 @@ export const CONTACT_FORM_FIELDS = [
     type: "LIST",
     itemLabel: "Choice",
     itemFields: [{ key: "label", label: "Choice", type: "TEXT" }],
-    defaultValue: [{ label: "2 Bedroom" }, { label: "3 Bedroom" }, { label: "4 Bedroom" }],
+    defaultValue: [{ label: "Two-bedroom" }, { label: "Three-bedroom" }, { label: "Four-bedroom" }],
   },
   { key: "phone-label", label: "Mobile phone field", type: "TEXT", defaultValue: "Mobile phone" },
   {

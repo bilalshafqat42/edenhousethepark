@@ -149,6 +149,16 @@ const FIELDS = {
 // section -> list -> index -> { field: [old, new] }; `onlyIf` names fields
 // whose OLD value must also match before the item is changed.
 const LISTS = {
+  // Director's style: "Two-bedroom", not "2 Bedroom" (December 2026)
+  contactForm: {
+    "residence-choices": {
+      "*": [
+        { label: [["2 Bedroom", "2 Bedrooms", "2BR", "2 BR"], "Two-bedroom"] },
+        { label: [["3 Bedroom", "3 Bedrooms", "3BR", "3 BR"], "Three-bedroom"] },
+        { label: [["4 Bedroom", "4 Bedrooms", "4BR", "4 BR"], "Four-bedroom"] },
+      ],
+    },
+  },
   footer: {
     "explore-links": {
       "*": [{ label: ["Floor Plans", "Floor plans"] }, { label: ["Payment Plan", "Payment plan"] }],

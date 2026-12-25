@@ -1057,3 +1057,11 @@ html.has-cookie-bar .cookie { display: block; }
 .register .lead { margin: 0 0 var(--gap-actions); }
 /* Key figures and the 30/70 split: the same columns, text left-aligned */
 .overview__stats > li, .split > div { align-items: flex-start; text-align: left; }
+
+/* 404: a plain page, left-aligned like the other sections (director, Dec 2026) */
+.not-found .not-found__inner { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.not-found .not-found__text { max-width: 560px; margin: 0; }
+.not-found .not-found__actions { justify-content: flex-start; }
+.not-found .status__rise { animation-delay: calc(.1s + var(--step, 0) * .1s); }
+.not-found .not-found__inner .h2 { margin: 0 0 var(--gap-lead); }
+.not-found .not-found__actions { margin-top: var(--gap-actions); }

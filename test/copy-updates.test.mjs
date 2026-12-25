@@ -77,3 +77,8 @@ test("the Terms page shows the dummy text in place of the holding notice, and re
   assert.equal(applyCopyUpdates("terms", { body: "<p>Final legal text</p>" }).body, "<p>Final legal text</p>");
   assert.equal(applyCopyUpdates("privacy", { body: NOTICE }).body, NOTICE);
 });
+
+test("residence choices read 'Two-bedroom' style, even when the panel has '2 Bedroom'", () => {
+  const out = applyCopyUpdates("contactForm", { "residence-choices": [{ label: "2 Bedroom" }, { label: "3 bedroom" }, { label: "4 Bedroom" }] });
+  assert.deepEqual(out["residence-choices"].map((c) => c.label), ["Two-bedroom", "Three-bedroom", "Four-bedroom"]);
+});

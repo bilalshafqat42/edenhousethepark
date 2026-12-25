@@ -85,7 +85,7 @@ test("the real contact form, chat and slot payloads are accepted", () => {
 
 test("every bedroom choice on the site is accepted from the form and the chat, 4-bedroom included", () => {
   const form = buildDefaultsFromFields(SECTION_REGISTRY.contactForm.fields)["residence-choices"].map((o) => o.label);
-  assert.deepEqual(form, ["2 Bedroom", "3 Bedroom", "4 Bedroom"]);
+  assert.deepEqual(form, ["Two-bedroom", "Three-bedroom", "Four-bedroom"]);
   for (const unitType of form) {
     assert.equal(validateLeadRequest("contact", { ...CONTACT, unitType }).ok, true, unitType);
   }

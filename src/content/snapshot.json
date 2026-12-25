@@ -1,7 +1,7 @@
 {
  "site": "edenhousethepark",
  "source": "defaults",
- "generatedAt": "2026-12-25T10:35:47.477Z",
+ "generatedAt": "2026-12-25T10:37:03.814Z",
  "sections": {
   "navigation": [
    {
@@ -558,7 +558,7 @@
       "plan-4-image": ""
      },
      {
-      "tab": "2 Bedroom",
+      "tab": "Two-bedroom",
       "heading": "Two Bedroom",
       "image": "/images/renders/bedroom.jpg",
       "image-alt": "Bedroom with an oak-panelled wall and a sculpted rug",
@@ -577,7 +577,7 @@
       "plan-4-image": ""
      },
      {
-      "tab": "3 Bedroom",
+      "tab": "Three-bedroom",
       "heading": "Three Bedroom",
       "image": "/images/renders/residents-lounge.jpg",
       "image-alt": "Lounge with seating and a long dining table",
@@ -596,7 +596,7 @@
       "plan-4-image": ""
      },
      {
-      "tab": "4 Bedroom",
+      "tab": "Four-bedroom",
       "heading": "Four Bedroom",
       "image": "/images/renders/marble-corridor.jpg",
       "image-alt": "Corridor with green marble walls",
@@ -1072,13 +1072,13 @@
     "type": "LIST",
     "items": [
      {
-      "label": "2 Bedroom"
+      "label": "Two-bedroom"
      },
      {
-      "label": "3 Bedroom"
+      "label": "Three-bedroom"
      },
      {
-      "label": "4 Bedroom"
+      "label": "Four-bedroom"
      }
     ]
    },
@@ -1411,9 +1411,21 @@
     "imageUrl": null
    },
    {
+    "key": "eyebrow",
+    "type": "TEXT",
+    "value": "Error 404",
+    "imageUrl": null
+   },
+   {
     "key": "home-label",
     "type": "TEXT",
     "value": "Back to the home page",
+    "imageUrl": null
+   },
+   {
+    "key": "contact-label",
+    "type": "TEXT",
+    "value": "Contact us",
     "imageUrl": null
    }
   ],

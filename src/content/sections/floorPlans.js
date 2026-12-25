@@ -64,7 +64,7 @@ export const FLOOR_PLANS_FIELDS = [
     itemLabel: "Layout",
     helperText: "One tab each. The image shows on the left when the tab is chosen; the floor plans open from the button.",
     itemFields: [
-      { key: "tab", label: "Tab label (e.g. 2 Bedroom)", type: "TEXT" },
+      { key: "tab", label: "Tab label (e.g. Two-bedroom)", type: "TEXT" },
       { key: "heading", label: "Heading (e.g. Two Bedroom)", type: "TEXT" },
       { key: "image", label: "Image for this layout (optional)", type: "IMAGE" },
       { key: "image-alt", label: "Image description (alt text)", type: "TEXT" },
@@ -101,7 +101,7 @@ export const FLOOR_PLANS_FIELDS = [
         ...placeholderPlans,
       },
       {
-        tab: "2 Bedroom",
+        tab: "Two-bedroom",
         heading: "Two Bedroom",
         image: `${R}/bedroom.jpg`,
         "image-alt": "Bedroom with an oak-panelled wall and a sculpted rug",
@@ -117,7 +117,7 @@ export const FLOOR_PLANS_FIELDS = [
         ...placeholderPlans,
       },
       {
-        tab: "3 Bedroom",
+        tab: "Three-bedroom",
         heading: "Three Bedroom",
         // TODO(content): stand-in render until the three-bedroom render is supplied.
         image: `${R}/residents-lounge.jpg`,
@@ -134,7 +134,7 @@ export const FLOOR_PLANS_FIELDS = [
         ...placeholderPlans,
       },
       {
-        tab: "4 Bedroom",
+        tab: "Four-bedroom",
         heading: "Four Bedroom",
         // TODO(content): stand-in render, and no areas or description supplied yet.
         image: `${R}/marble-corridor.jpg`,
