@@ -1055,3 +1055,5 @@ html.has-cookie-bar .cookie { display: block; }
 .overview__actions, .payment .btn-row { justify-content: flex-start; }
 .payment__summary, .payment .fine { margin-left: 0; margin-right: 0; }
 .register .lead { margin: 0 0 var(--gap-actions); }
+/* Key figures and the 30/70 split: the same columns, text left-aligned */
+.overview__stats > li, .split > div { align-items: flex-start; text-align: left; }
