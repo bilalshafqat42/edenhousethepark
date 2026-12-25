@@ -487,6 +487,9 @@
 .messageList > [data-message-type] > div {
   padding: 11px 13px;
 
+  /* A long email address wraps instead of running out of the bubble */
+  overflow-wrap: anywhere;
+
   font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
@@ -1552,5 +1555,15 @@
 
   .toggleButton[data-open="true"] .closeIcon {
     opacity: 1;
+  }
+}
+
+/* While the phone menu is open the chat button steps out, so it never sits
+   over the menu's links or its "Request a callback" button. */
+@media (max-width: 1000px) {
+  :global(html.menu-open) .widget,
+  :global(html.menu-open) .widget * {
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 }

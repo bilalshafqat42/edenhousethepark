@@ -1086,29 +1086,41 @@ html.has-cookie-bar .cookie { display: block; }
 @media (max-width: 1000px) {
   .header__inner { transition: height .5s cubic-bezier(.22, 1, .36, 1); }
   .header .logo img { transition: width .5s cubic-bezier(.22, 1, .36, 1); }
-  html.menu-open .header__inner { height: 176px; }
   /* Open, the header takes the menu's beige: one panel, no line between */
   html.menu-open .header, html.menu-open .header.is-scrolled {
     background: var(--natural); border-bottom-color: transparent;
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
-  html.menu-open .header .logo img { width: 215px; }
-  /* Open: the logo sits as far from the top as the close button (which
-     stays put), and as far from the left as the button is from the right */
   .header .logo { transition: margin-top .5s cubic-bezier(.22, 1, .36, 1); }
-  html.menu-open .header .logo { align-self: flex-start; margin-top: 66px; position: relative; z-index: 2; }
   .mobile-menu { display: flex; flex-direction: column; height: calc(100dvh - 100%); max-height: none; }
   .mobile-menu > ul { margin-top: auto; }
   .mobile-menu > .btn { margin-bottom: auto; }
+  /* The cookie bar steps behind the open menu, so it never covers the
+     last links or "Request a callback"; it is back when the menu closes */
+  html.menu-open .cookie { z-index: 40; }
+}
+/* The big open logo only where the screen is tall enough for it. On a phone
+   held sideways the logo keeps its normal size, so the links stay clear. */
+@media (max-width: 1000px) and (min-height: 501px) {
+  html.menu-open .header__inner { height: 176px; }
+  html.menu-open .header .logo img { width: 215px; }
+  /* Open: the logo sits as far from the top as the close button (which
+     stays put), and as far from the left as the button is from the right */
+  html.menu-open .header .logo { align-self: flex-start; margin-top: 66px; position: relative; z-index: 2; }
+  /* The logo hangs below the header, so the links keep clear of it */
+  html.menu-open .mobile-menu { padding-top: 56px; }
 }
 @media (max-width: 600px) {
   /* Phones only: the header is the menu's beige from the start (frosted
      beige once scrolled), so header and menu read as one surface */
   .header { background: var(--natural); }
   .header.is-scrolled { background: rgba(243, 241, 234, .82); }
+}
+@media (max-width: 600px) and (min-height: 501px) {
   html.menu-open .header__inner { height: 136px; }
   html.menu-open .header .logo img { width: 156px; }
   html.menu-open .header .logo { margin-top: 46px; }
+  html.menu-open .mobile-menu { padding-top: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .header__inner, .header .logo img, .header .logo { transition: none; }
@@ -1144,4 +1156,13 @@ html.has-cookie-bar .cookie { display: block; }
 /* Interiors gallery on phones: 4:5, like the others */
 @media (max-width: 600px) {
   .interiors .place__slide { aspect-ratio: 4 / 5; }
+}
+
+/* Phones: the footer and page-info links are at least 24px tall to tap
+   (WCAG 2.5.8). The hit area grows invisibly; the look stays the same. */
+@media (max-width: 600px) {
+  .footer__col a, .page-info a { position: relative; }
+  .footer__col a::after, .page-info a::after {
+    content: ""; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px;
+  }
 }

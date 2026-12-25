@@ -7,6 +7,7 @@ import InlineText from "@/components/InlineText";
 import { toPlainText } from "@/lib/inline-text";
 import { newSubmissionId } from "@/lib/submission-id";
 import { flagEmoji, phoneCountry } from "@/lib/phone-countries";
+import { internationalNumber } from "@/lib/mobile-number";
 
 const REQUIRED = ["firstName", "lastName", "role", "residence", "phone", "email", "consent"];
 
@@ -87,6 +88,15 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
       return;
     }
 
+    // "050 123 4567" with +971 is sent as +971501234567, not +9710501234567
+    const phone = await internationalNumber(values.countryCode, values.phone, phoneCountry(values.countryCode)?.iso);
+    if (!phone) {
+      setErrors(["phone"]);
+      setStatus("idle");
+      formRef.current.querySelector('[name="phone"]')?.focus();
+      return;
+    }
+
     const id = submissionId ?? newSubmissionId("ehp-contact");
     setSubmissionId(id);
     setStatus("sending");
@@ -103,7 +113,7 @@ export default function ContactForm({ content = {}, purpose = "enquire" }) {
           lastName: values.lastName.trim(),
           userType: values.role,
           unitType: values.residence,
-          phone: `${values.countryCode}${values.phone.replace(/\s/g, "")}`,
+          phone,
           email: values.email.trim(),
           consent: values.consent,
           website: values.website,

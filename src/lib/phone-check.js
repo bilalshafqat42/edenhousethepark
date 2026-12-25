@@ -20,3 +20,23 @@ export function isMobileNumber(phone) {
 
   return numberType === "MOBILE" || numberType === "FIXED_LINE_OR_MOBILE";
 }
+
+/*
+ * The international (E.164) form of a number typed in its national form
+ * after a calling code is picked, e.g. "+971" and "050 123 4567" give
+ * "+971501234567": the trunk 0 a visitor types out of habit is dropped, as
+ * the country's numbering plan says. Null when the result is not a valid
+ * number for that calling code.
+ */
+export function toInternational(callingCode, national, iso) {
+  const digits = String(national || "").replace(/[^\d]/g, "");
+  if (!digits) return null;
+  const candidates = [
+    iso ? parsePhoneNumberFromString(digits, iso) : null,
+    parsePhoneNumberFromString(`${callingCode}${digits}`),
+  ];
+  for (const parsed of candidates) {
+    if (parsed?.isValid() && `+${parsed.countryCallingCode}` === callingCode) return parsed.number;
+  }
+  return null;
+}
