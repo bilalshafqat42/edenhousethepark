@@ -312,6 +312,36 @@ for (const [section, lists] of Object.entries(SENTENCE_CASE_LISTS)) {
   }
 }
 
+// Image descriptions (alt text) that still named the old slide titles or the
+// old photos (December 2026 review). Applied to any slide, after the rules
+// above. "unless" keeps the description when the old default photo is still
+// in place, so it never describes a photo that is not there.
+const ALT_UPDATES = {
+  place: {
+    slides: [
+      { alt: ["Life along the canal", "The canal promenade"] },
+      { alt: ["Views to the city", "Breathtaking views"] },
+      { alt: ["Rooted in the greenery", "Landscape by WAHO"] },
+    ],
+  },
+  interiors: {
+    slides: [{ alt: [["A Refined Material Palette", "Shared interiors"], "Natural materials and geometric harmony"] }],
+  },
+  floorPlans: {
+    plans: [
+      { "image-alt": ["Lounge with seating and a long dining table", "Three-bedroom living and dining room"], unless: { image: "/images/renders/residents-lounge.jpg" } },
+      { "image-alt": ["Corridor with green marble walls", "Four-bedroom living room with city views"], unless: { image: "/images/renders/marble-corridor.jpg" } },
+    ],
+  },
+};
+for (const [section, lists] of Object.entries(ALT_UPDATES)) {
+  LISTS[section] ??= {};
+  for (const [list, rules] of Object.entries(lists)) {
+    LISTS[section][list] ??= {};
+    LISTS[section][list]["*"] = [...[LISTS[section][list]["*"] ?? []].flat(), ...rules];
+  }
+}
+
 function matchesOld(value, old) {
   return Array.isArray(old) ? old.some((o) => sameCopy(value, o)) : sameCopy(value, old);
 }
@@ -329,8 +359,9 @@ export function sameCopy(a, b) {
 
 function updateItem(item, rule) {
   if (!item || typeof item !== "object") return item;
-  const { onlyIf, ...fields } = rule;
+  const { onlyIf, unless, ...fields } = rule;
   if (onlyIf && !Object.entries(onlyIf).every(([key, old]) => matchesOld(item[key], old))) return item;
+  if (unless && Object.entries(unless).some(([key, old]) => matchesOld(item[key], old))) return item;
   let next = item;
   for (const [key, [oldText, newText]] of Object.entries(fields)) {
     if (matchesOld(item[key], oldText)) {

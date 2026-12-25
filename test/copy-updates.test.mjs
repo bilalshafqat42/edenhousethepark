@@ -83,3 +83,14 @@ test("residence choices read 'Two-bedroom' style, even when the panel has '2 Bed
   const out = applyCopyUpdates("contactForm", { "residence-choices": [{ label: "2 Bedroom" }, { label: "3 bedroom" }, { label: "4 Bedroom" }] });
   assert.deepEqual(out["residence-choices"].map((c) => c.label), ["Two-bedroom", "Three-bedroom", "Four-bedroom"]);
 });
+
+test("image descriptions follow the new slide titles and photos", () => {
+  const plans = applyCopyUpdates("floorPlans", { plans: [
+    { image: "https://media.example/new-4br.jpg", "image-alt": "Corridor with green marble walls" },
+    { image: "/images/renders/marble-corridor.jpg", "image-alt": "Corridor with green marble walls" },
+  ] }).plans;
+  assert.equal(plans[0]["image-alt"], "Four-bedroom living room with city views");
+  assert.equal(plans[1]["image-alt"], "Corridor with green marble walls");
+  assert.equal(applyCopyUpdates("interiors", { slides: [{}, { alt: "A Refined Material Palette" }] }).slides[1].alt, "Natural materials and geometric harmony");
+  assert.equal(applyCopyUpdates("place", { slides: [{ alt: "Aerial view of the buildings along the Dubai Water Canal" }] }).slides[0].alt, "The canal promenade");
+});
