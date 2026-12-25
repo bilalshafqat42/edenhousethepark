@@ -231,7 +231,7 @@ ul { list-style: none; }
   display: flex; align-items: center; justify-content: space-between;
   height: 101px; /* + the 1px hairline border = 102px, as in Figma */
 }
-.header .logo img { width: 69px; height: 50px; }
+.header .logo img { width: 110px; height: auto; } /* 110 x 79, the SVG's own 638:458 shape */
 .nav { display: flex; align-items: center; gap: 28px; }
 .menu-toggle { display: none; }
 .mobile-menu { display: none; }
@@ -959,7 +959,7 @@ html.has-cookie-bar .cookie { display: block; }
   .overview__stats > li:last-child { grid-column: 1 / -1; }
   .overview__fig { font-size: 24px; line-height: 32px; white-space: nowrap; }
   .header__inner { height: 76px; }
-  .header .logo img { height: 50px; }
+  .header .logo img { width: 80px; height: auto; } /* 80 x 57 */
   .hero { min-height: calc(100svh - 77px); }
   .hero__content { padding-top: 40px; padding-bottom: 24px; }
   [id] { scroll-margin-top: 77px; }
