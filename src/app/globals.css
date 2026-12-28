@@ -994,7 +994,7 @@ html.has-cookie-bar .cookie { display: block; }
    type, plus list markers and spacing for the panel's rich text. */
 /* A short page still puts the footer at the bottom of the screen (header 102px, footer about 162px). */
 .legal-main { min-height: calc(100svh - 264px); }
-.legal-body { margin-top: 30px; }
+.legal-body { margin-top: 30px; overflow-wrap: break-word; } /* a long address wraps on small phones */
 .legal-body > * + * { margin-top: 14px; }
 .legal-body ul, .legal-body ol { padding-left: 1.4em; }
 .legal-body ul { list-style: disc; }
@@ -1139,6 +1139,9 @@ html.has-cookie-bar .cookie { display: block; }
   .footer__contact-col { display: contents; }
   .footer__contact { grid-area: contact; }
   .footer__contact a { white-space: nowrap; font-size: 14px; }
+  /* The narrowest phones (320px): the contact lines may wrap rather than
+     push the page sideways */
+  @media (max-width: 359px) { .footer__contact a { white-space: normal; } }
   .footer__grid .footer__legal { grid-area: legal; margin-top: 0; }
   .footer__partners { grid-area: partners; }
 }
